@@ -18,7 +18,14 @@ import {
   buildDirectContactWhatsAppUrl,
   resolveDirectContactTopicId,
 } from '../utils/atlobLogic';
+import { buildRouteHref } from '../utils/routes';
 import { SocialBrandIcon } from './SocialIcons';
+
+import {
+  getRemainingCooldownSeconds,
+  isCooldownActive,
+  sanitizeText,
+} from '../utils/security';
 
 interface QuickQuoteSectionProps {
   preselectedNeedId?: string;
@@ -34,6 +41,9 @@ export function QuickQuoteSection({
   );
   const [contactName, setContactName] = useState('');
   const [briefMessage, setBriefMessage] = useState('');
+  const [honeypotField, setHoneypotField] = useState('');
+  const [lastSentMs, setLastSentMs] = useState<number | null>(null);
+  const [cooldownNotice, setCooldownNotice] = useState<string | null>(null);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
   useEffect(() => {
@@ -44,9 +54,27 @@ export function QuickQuoteSection({
 
   const whatsappUrl = buildDirectContactWhatsAppUrl({
     topicId: selectedTopicId,
-    contactName,
-    briefMessage,
+    contactName: sanitizeText(contactName, 120),
+    briefMessage: sanitizeText(briefMessage, 260),
   });
+
+  const handleWhatsAppClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Silently block if invisible honeypot was filled by a bot
+    if (honeypotField.trim().length > 0) {
+      e.preventDefault();
+      return;
+    }
+    if (isCooldownActive(lastSentMs)) {
+      e.preventDefault();
+      const remaining = getRemainingCooldownSeconds(lastSentMs);
+      setCooldownNotice(
+        `Por protección anti-spam, espera ${remaining} segundos antes de enviar una nueva solicitud.`
+      );
+      return;
+    }
+    setCooldownNotice(null);
+    setLastSentMs(Date.now());
+  };
 
   const handleCopyPhone = async () => {
     try {
@@ -159,12 +187,30 @@ export function QuickQuoteSection({
               </div>
             </div>
 
+            {/* Invisible AntiBot Honeypot */}
+            <div
+              aria-hidden="true"
+              className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden"
+            >
+              <label htmlFor="direct-contact-fax-hp">Fax corporativo</label>
+              <input
+                id="direct-contact-fax-hp"
+                type="text"
+                name="fax_hp"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypotField}
+                onChange={(e) => setHoneypotField(e.target.value)}
+              />
+            </div>
+
             {/* Single Vibrant Direct WhatsApp CTA + Privacy & Clave SOL Guarantee */}
             <div className="space-y-5 pt-2">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleWhatsAppClick}
                 data-testid="direct-whatsapp-cta"
                 className="inline-flex items-center justify-center gap-3.5 rounded-full bg-[#0B2B4C] text-white hover:bg-[#1E6B9E] hover:shadow-[0_18px_40px_rgba(11,43,76,0.2)] transition-all duration-250 pl-7 pr-2.5 py-2.5 text-sm sm:text-base font-semibold whitespace-nowrap"
               >
@@ -177,19 +223,25 @@ export function QuickQuoteSection({
                 </span>
               </a>
 
+              {cooldownNotice && (
+                <p role="status" className="text-xs font-medium text-[#1E6B9E]">
+                  {cooldownNotice}
+                </p>
+              )}
+
               <div className="flex items-start gap-2.5 text-xs text-[#475569] leading-relaxed max-w-xl">
                 <ShieldCheck className="w-4 h-4 text-[#1E6B9E] shrink-0 mt-0.5" aria-hidden="true" />
                 <p>
                   Tratamiento confidencial conforme a nuestra{' '}
                   <a
-                    href="/politica-de-privacidad"
+                    href={buildRouteHref('/politica-de-privacidad')}
                     onClick={(e) => {
                       e.preventDefault();
                       onOpenPrivacyPolicy();
                     }}
                     className="font-semibold text-[#1E6B9E] underline underline-offset-2 hover:text-[#08243E]"
                   >
-                    Política de Privacidad (Ley N.° 29733)
+                    Política de Privacidad (Ley N.° 29733 y D.S. N.° 016-2024-JUS)
                   </a>
                   . Nunca solicitamos tu Clave SOL principal; operamos únicamente con usuarios
                   secundarios autorizados.

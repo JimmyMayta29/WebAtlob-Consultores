@@ -1,11 +1,19 @@
-export type AtlobRoute =
+import { REVISTA_ARTICLES } from '../data/revistaData';
+
+export type StaticAtlobRoute =
   | '/'
   | '/diagnosticos'
   | '/servicios'
+  | '/revista'
   | '/panel'
   | '/metodologia'
   | '/cotizacion'
-  | '/politica-de-privacidad';
+  | '/politica-de-privacidad'
+  | '/terminos-y-condiciones'
+  | '/libro-de-reclamaciones'
+  | '/404';
+
+export type AtlobRoute = StaticAtlobRoute | `/revista/${string}`;
 
 export interface RouteMeta {
   path: AtlobRoute;
@@ -25,9 +33,9 @@ export const NAV_ROUTES: RouteMeta[] = [
   {
     path: '/diagnosticos',
     navLabel: 'Diagnósticos',
-    title: 'Diagnósticos Empresariales desde S/ 35 | ATLOB Consultores',
+    title: 'Diagnósticos Empresariales desde S/ 35 (Incluye IGV) | ATLOB Consultores',
     description:
-      'Conoce el estado real de tu empresa con nuestros diagnósticos Express (S/ 35), Operativo (S/ 65) e Integral Acotado (S/ 99). Revisión técnica preliminar en Huancayo y todo el Perú.',
+      'Conoce el estado real de tu empresa con nuestros diagnósticos Express (S/ 35), Operativo (S/ 65) e Integral Acotado (S/ 99). Precios totales con IGV incluido en Huancayo y todo el Perú.',
   },
   {
     path: '/servicios',
@@ -35,6 +43,13 @@ export const NAV_ROUTES: RouteMeta[] = [
     title: 'Portafolio de Servicios Contables y Laborales | ATLOB Consultores',
     description:
       'Servicios recurrentes de contabilidad SIRE/PLE y planillas PLAME/AFPNet, además de fiscalizaciones SUNAT/SUNAFIL, regularizaciones, auditoría interna y finanzas gerenciales.',
+  },
+  {
+    path: '/revista',
+    navLabel: 'Revista',
+    title: 'Revista Técnica Contable, Tributaria y Laboral | ATLOB Consultores',
+    description:
+      'Artículos técnicos con base normativa peruana, casos prácticos numéricos y asientos contables PCGE sobre NIIF 15, SUNAT, depreciación, PLAME y beneficios sociales.',
   },
   {
     path: '/panel',
@@ -53,38 +68,145 @@ export const NAV_ROUTES: RouteMeta[] = [
   {
     path: '/cotizacion',
     navLabel: 'Cotización',
-    title: 'Pre-Cotizador Rápido | ATLOB Consultores',
+    title: 'Contacto Directo y Pre-Cotizador | ATLOB Consultores',
     description:
-      'Configura tu resumen en 3 pasos según necesidad, régimen tributario y volumen mensual y coordina directamente por WhatsApp al +51 940 781 298.',
+      'Conversa directo con un especialista contable, tributario o laboral en un solo paso por WhatsApp al +51 940 781 298. Orientación comercial inicial sin costo.',
   },
 ];
 
 export const PRIVACY_ROUTE_META: RouteMeta = {
   path: '/politica-de-privacidad',
   navLabel: 'Política de Privacidad',
-  title: 'Política de Privacidad (Ley N.° 29733) | ATLOB Consultores',
+  title: 'Política de Privacidad (Ley N.° 29733 y D.S. N.° 016-2024-JUS) | ATLOB Consultores',
   description:
-    'Política de Privacidad y Protección de Datos Personales de ATLOB Consultores conforme a la Ley N.° 29733 del Perú y derechos ARCO.',
+    'Política de Privacidad y Protección de Datos Personales de ATLOB Consultores conforme a la Ley N.° 29733, el D.S. N.° 016-2024-JUS y ejercicio gratuito de derechos ARCO.',
 };
 
-export const ALL_ROUTES_MAP: Record<AtlobRoute, RouteMeta> = {
+export const TERMS_ROUTE_META: RouteMeta = {
+  path: '/terminos-y-condiciones',
+  navLabel: 'Términos y Condiciones',
+  title: 'Términos y Condiciones del Servicio | ATLOB Consultores',
+  description:
+    'Términos y condiciones de uso, alcance de los Diagnósticos Técnicos Preliminares, propiedad intelectual de la Revista ATLOB y política de seguridad con usuarios secundarios SOL.',
+};
+
+export const COMPLAINTS_ROUTE_META: RouteMeta = {
+  path: '/libro-de-reclamaciones',
+  navLabel: 'Libro de Reclamaciones',
+  title: 'Libro de Reclamaciones Virtual (Ley N.° 29571 · INDECOPI) | ATLOB Consultores',
+  description:
+    'Hoja de reclamación virtual de ATLOB Consultores conforme al Código de Protección y Defensa del Consumidor (Ley N.° 29571) y Reglamento del Libro de Reclamaciones de INDECOPI.',
+};
+
+export const NOT_FOUND_ROUTE_META: RouteMeta = {
+  path: '/404',
+  navLabel: 'Página no encontrada',
+  title: 'Página no disponible (404) | ATLOB Consultores',
+  description:
+    'La página que buscas no está disponible. Regresa al inicio, explora nuestros servicios contables o consulta la Revista Técnica ATLOB.',
+};
+
+export const ALL_ROUTES_MAP: Record<StaticAtlobRoute, RouteMeta> = {
   '/': NAV_ROUTES[0],
   '/diagnosticos': NAV_ROUTES[1],
   '/servicios': NAV_ROUTES[2],
-  '/panel': NAV_ROUTES[3],
-  '/metodologia': NAV_ROUTES[4],
-  '/cotizacion': NAV_ROUTES[5],
+  '/revista': NAV_ROUTES[3],
+  '/panel': NAV_ROUTES[4],
+  '/metodologia': NAV_ROUTES[5],
+  '/cotizacion': NAV_ROUTES[6],
   '/politica-de-privacidad': PRIVACY_ROUTE_META,
+  '/terminos-y-condiciones': TERMS_ROUTE_META,
+  '/libro-de-reclamaciones': COMPLAINTS_ROUTE_META,
+  '/404': NOT_FOUND_ROUTE_META,
 };
 
-export function normalizeRoutePath(rawUrl: string): AtlobRoute {
-  const cleanPath = (rawUrl.split('?')[0].split('#')[0] || '/').replace(/\/+$/, '') || '/';
-  if (cleanPath in ALL_ROUTES_MAP) {
-    return cleanPath as AtlobRoute;
+const KNOWN_BASE_PREFIXES = ['/WebAtlob-Consultores'];
+
+function stripBasePrefix(pathname: string, baseUrl?: string): string {
+  let path = pathname || '/';
+
+  const candidates: string[] = [];
+  if (baseUrl && baseUrl !== '/') {
+    candidates.push(baseUrl.replace(/\/+$/, ''));
   }
-  return '/';
+  const envBase =
+    typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+      ? import.meta.env.BASE_URL
+      : '/';
+  if (envBase && envBase !== '/') {
+    candidates.push(envBase.replace(/\/+$/, ''));
+  }
+  candidates.push(...KNOWN_BASE_PREFIXES);
+
+  for (const prefix of candidates) {
+    if (!prefix) continue;
+    if (path === prefix || path === `${prefix}/`) {
+      return '/';
+    }
+    if (path.startsWith(`${prefix}/`)) {
+      path = path.slice(prefix.length);
+      break;
+    }
+  }
+
+  return path || '/';
+}
+
+export function extractRevistaSlug(route: string): string | null {
+  const clean = route.replace(/\/+$/, '');
+  if (!clean.startsWith('/revista/')) return null;
+  const slug = clean.slice('/revista/'.length).trim();
+  return slug || null;
+}
+
+export function buildRevistaArticlePath(slug: string): `/revista/${string}` {
+  return `/revista/${slug.trim()}`;
+}
+
+export function normalizeRoutePath(rawUrl: string, baseUrl?: string): AtlobRoute {
+  const withoutQuery = rawUrl.split('?')[0].split('#')[0] || '/';
+  const stripped = stripBasePrefix(withoutQuery, baseUrl);
+  const cleanPath = stripped.replace(/\/+$/, '') || '/';
+
+  if (cleanPath in ALL_ROUTES_MAP) {
+    return cleanPath as StaticAtlobRoute;
+  }
+
+  if (cleanPath.startsWith('/revista/')) {
+    const slug = extractRevistaSlug(cleanPath);
+    if (slug && REVISTA_ARTICLES.some((article) => article.slug === slug)) {
+      return `/revista/${slug}`;
+    }
+    return '/404';
+  }
+
+  return '/404';
+}
+
+export function buildRouteHref(
+  route: AtlobRoute,
+  baseUrl: string = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/'
+): string {
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  if (route === '/') {
+    return normalizedBase;
+  }
+  return `${normalizedBase}${route.replace(/^\/+/, '')}`;
 }
 
 export function getRouteMeta(rawUrl: string): RouteMeta {
-  return ALL_ROUTES_MAP[normalizeRoutePath(rawUrl)];
+  const normalized = normalizeRoutePath(rawUrl);
+  if (normalized.startsWith('/revista/')) {
+    const slug = extractRevistaSlug(normalized);
+    const article = REVISTA_ARTICLES.find((a) => a.slug === slug);
+    if (article) {
+      return {
+        path: normalized,
+        navLabel: 'Revista',
+        title: `${article.title} | Revista ATLOB Consultores`,
+        description: article.subtitle,
+      };
+    }
+  }
+  return ALL_ROUTES_MAP[normalized as StaticAtlobRoute] ?? NOT_FOUND_ROUTE_META;
 }

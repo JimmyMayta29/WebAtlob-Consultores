@@ -1,13 +1,18 @@
 import { useState } from 'react';
 
-const ASSET_BASE = import.meta.env.BASE_URL || '/';
+const ASSET_BASE =
+  (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
 
 export const EDITORIAL_PHOTOS = {
+  heroNavyGoldArchitecture: `${ASSET_BASE}src/assets/images/corp_hero_navy_gold_architecture_1796136114072.jpg`,
   accountingDesk: `${ASSET_BASE}src/assets/images/corp_accounting_desk_1796087287268.jpg`,
   boardroomAdvisory: `${ASSET_BASE}src/assets/images/corp_boardroom_advisory_1796087299498.jpg`,
   financialArchitecture: `${ASSET_BASE}src/assets/images/corp_financial_architecture_1796087299988.jpg`,
   auditAnalysis: `${ASSET_BASE}src/assets/images/corp_audit_analysis_1796087299861.jpg`,
   executiveStrategy: `${ASSET_BASE}src/assets/images/corp_executive_strategy_1796087305275.jpg`,
+  revistaNiif15: `${ASSET_BASE}src/assets/images/revista_niif15_accounting_1796138238071.jpg`,
+  revistaSunatDepreciation: `${ASSET_BASE}src/assets/images/revista_sunat_depreciation_1796138237982.jpg`,
+  revistaPlamePayroll: `${ASSET_BASE}src/assets/images/revista_plame_payroll_1796138239993.jpg`,
 } as const;
 
 interface EditorialImageProps {

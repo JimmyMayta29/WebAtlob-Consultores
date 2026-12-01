@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AtlobHorizontalLogo, AtlobVerticalLogo } from './AtlobLogo';
+import { OfficialWhatsAppIcon } from './SocialIcons';
 import { buildGeneralOrientationUrl } from '../utils/atlobLogic';
-import { NAV_ROUTES, type AtlobRoute } from '../utils/routes';
+import { buildRouteHref, NAV_ROUTES, type AtlobRoute } from '../utils/routes';
 
 interface NavbarProps {
   currentRoute: AtlobRoute;
@@ -45,14 +46,14 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
     <>
       <header
         data-scrolled={scrolled ? 'true' : 'false'}
-        className={`fixed top-0 inset-x-0 z-50 bg-white/97 backdrop-blur-md border-b border-[#0B2B4C]/8 transition-shadow duration-300 ease-out ${
+        className={`fixed top-0 inset-x-0 z-50 bg-white/97 backdrop-blur-md border-b border-[#0B2B4C]/8 transition-shadow duration-300 ease-out print:hidden ${
           scrolled ? 'shadow-[0_12px_34px_rgba(11,43,76,0.08)]' : 'shadow-none'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
           {/* Zone 1: Clean Horizontal Institutional Brand Logo (uncropped, balanced proportions) */}
           <a
-            href="/"
+            href={buildRouteHref('/')}
             onClick={(e) => {
               e.preventDefault();
               handleRouteClick('/');
@@ -69,17 +70,19 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             className="hidden lg:flex items-center gap-1 rounded-full bg-[#F2F7FB]/90 p-1"
           >
             {NAV_ROUTES.map((route) => {
-              const isActive = currentRoute === route.path;
+              const isActive =
+                currentRoute === route.path ||
+                (route.path === '/revista' && currentRoute.startsWith('/revista/'));
               return (
                 <a
                   key={route.path}
-                  href={route.path}
+                  href={buildRouteHref(route.path)}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault();
                     handleRouteClick(route.path);
                   }}
-                  className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                  className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-[#0B2B4C] text-white font-semibold'
                       : 'text-[#334155] hover:text-[#0B2B4C] hover:bg-white/75'
@@ -142,11 +145,13 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
               <div className="flex flex-col space-y-1">
                 {NAV_ROUTES.map((route) => {
-                  const isActive = currentRoute === route.path;
+                  const isActive =
+                    currentRoute === route.path ||
+                    (route.path === '/revista' && currentRoute.startsWith('/revista/'));
                   return (
                     <a
                       key={route.path}
-                      href={route.path}
+                      href={buildRouteHref(route.path)}
                       aria-current={isActive ? 'page' : undefined}
                       onClick={(e) => {
                         e.preventDefault();
@@ -191,18 +196,22 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         </AnimatePresence>
       </header>
 
-      {/* Always-visible discreet floating WhatsApp CTA */}
+      {/* Always-visible official WhatsApp green (#25D366) floating CTA */}
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Escribir por WhatsApp a ATLOB Consultores"
+        aria-label="Escríbenos por WhatsApp"
         data-testid="floating-whatsapp-cta"
-        className="group fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#08243E] text-[#E5A924] border border-[#E5A924]/80 shadow-[0_10px_26px_rgba(8,36,62,0.34)] hover:bg-[#E5A924] hover:text-[#08243E] transition-all duration-200 focus-visible:outline-[#E5A924]"
+        className="group fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white ring-4 ring-[#25D366]/20 shadow-[0_12px_30px_rgba(37,211,102,0.42)] hover:scale-105 transition-all duration-200 focus-visible:outline-[#25D366]"
       >
-        <MessageCircle className="w-5 h-5" aria-hidden="true" />
-        <span className="pointer-events-none hidden sm:block absolute right-14 px-3 py-1.5 rounded-full bg-[#08243E] text-white border border-white/15 text-xs font-semibold whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg">
-          WhatsApp Directo · +51 940 781 298
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-full bg-[#25D366]/35 animate-ping [animation-duration:3.2s]"
+        />
+        <OfficialWhatsAppIcon className="relative z-10 w-7 h-7 text-white" />
+        <span className="pointer-events-none hidden sm:block absolute right-16 px-3.5 py-1.5 rounded-full bg-[#08243E] text-white text-xs font-semibold whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg">
+          Escríbenos por WhatsApp
         </span>
       </a>
     </>

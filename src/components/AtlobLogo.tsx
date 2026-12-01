@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { shouldUseVideoMedia } from '../utils/atlobLogic';
 
-const ASSET_BASE = import.meta.env.BASE_URL || '/';
+const ASSET_BASE =
+  (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
 
 export const BRAND_ASSETS = {
   isotipoColor: `${ASSET_BASE}assets/aistudio/Isotipo_b792a1ec.jpg`,
@@ -124,7 +125,9 @@ export function AtlobHorizontalLogo({
   return (
     <img
       src={BRAND_ASSETS.logoHorizontal}
-      alt="ATLOB Consultores"
+      alt="Logotipo institucional de ATLOB Consultores"
+      loading="lazy"
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setImgFailed(true)}
       className={`${className} block object-contain mix-blend-multiply contrast-[1.06] select-none`}
@@ -150,7 +153,9 @@ export function AtlobVerticalLogo({ className = 'h-24 w-auto' }: { className?: s
   return (
     <img
       src={BRAND_ASSETS.logoVertical}
-      alt="ATLOB Consultores — Logotipo institucional"
+      alt="ATLOB Consultores — Logotipo institucional vertical"
+      loading="lazy"
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setImgFailed(true)}
       className={`${className} object-contain mix-blend-multiply contrast-[1.06] brightness-[1.03] select-none`}
@@ -159,16 +164,18 @@ export function AtlobVerticalLogo({ className = 'h-24 w-auto' }: { className?: s
 }
 
 /**
- * Standalone color isotipo for loader/preloader and subtle Executive Dashboard watermark.
+ * Standalone color isotipo for Hero 3D capsule, loader/preloader, and 404 view.
  */
 export function AtlobColorIsotipo({
   className = 'w-14 h-14',
-  alt = 'Isotipo ATLOB Consultores',
+  alt = 'Isotipo oficial de ATLOB Consultores',
   decorative = false,
+  priority = false,
 }: {
   className?: string;
   alt?: string;
   decorative?: boolean;
+  priority?: boolean;
 }) {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -179,11 +186,17 @@ export function AtlobColorIsotipo({
   return (
     <img
       src={BRAND_ASSETS.isotipoColor}
-      alt={decorative ? '' : alt}
+      alt={decorative ? 'Isotipo decorativo ATLOB Consultores' : alt}
       aria-hidden={decorative ? 'true' : undefined}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setImgFailed(true)}
-      className={`${className} object-contain mix-blend-multiply select-none`}
+      style={{
+        WebkitMaskImage: 'radial-gradient(circle at center, #000 56%, transparent 74%)',
+        maskImage: 'radial-gradient(circle at center, #000 56%, transparent 74%)',
+      }}
+      className={`${className} block object-contain mix-blend-multiply contrast-[1.06] select-none`}
     />
   );
 }
@@ -321,6 +334,8 @@ export function BrandMediaSlot({
             <img
               src={BRAND_ASSETS.logoAppDark}
               alt="Isotipo oficial de ATLOB Consultores"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               onError={() => setAppIconFailed(true)}
               className="w-full h-full object-cover scale-[1.24]"

@@ -104,9 +104,9 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: 'facebook',
     name: 'Facebook',
-    handle: '/atlobconsultores',
+    handle: '/Altoconsultores',
     description: 'Novedades, alertas tributarias y contacto',
-    url: 'https://www.facebook.com/atlobconsultores',
+    url: 'https://www.facebook.com/Altoconsultores',
   },
   {
     id: 'tiktok',
@@ -524,26 +524,79 @@ export const QUOTE_MODALITIES = [
   { id: 'huancayo', label: 'Presencial coordinada en Huancayo' },
 ] as const;
 
+export interface LegalEntityInfo {
+  tradeName: string;
+  legalName: string;
+  ruc: string;
+  fiscalAddress: string;
+  city: string;
+  country: string;
+  email: string;
+  phoneDisplay: string;
+  whatsappNumber: string;
+  responseDaysBusiness: number;
+}
+
+export const LEGAL_ENTITY: LegalEntityInfo = {
+  tradeName: 'ATLOB Consultores',
+  legalName: 'ATLOB CONSULTORES CONTABLES Y EMPRESARIALES',
+  ruc: '20612489512',
+  fiscalAddress: 'Huancayo, Junín – Atención presencial previa coordinación y remota a nivel nacional',
+  city: 'Huancayo – Junín',
+  country: 'Perú',
+  email: 'contacto@atlobconsultores.pe',
+  phoneDisplay: '+51 940 781 298',
+  whatsappNumber: '51940781298',
+  responseDaysBusiness: 15,
+};
+
 export const PRIVACY_SECTIONS = [
   {
-    title: '1. Marco legal aplicable y responsable del tratamiento',
-    body: 'ATLOB Consultores, firma de asesoría contable, tributaria, laboral y de gestión empresarial con sede en Huancayo y atención remota a todo el Perú, garantiza la confidencialidad y protección de los datos personales proporcionados a través de este sitio web, en cumplimiento estricto de la Ley N.° 29733 — Ley de Protección de Datos Personales del Perú — y su Reglamento aprobado mediante Decreto Supremo N.° 003-2013-JUS.',
+    title: '1. Marco legal aplicable y responsable del tratamiento (Ley N.° 29733 y D.S. N.° 016-2024-JUS)',
+    body: 'ATLOB Consultores, firma de asesoría contable, tributaria, laboral y de gestión empresarial con sede en Huancayo y atención remota a todo el Perú, garantiza la confidencialidad, integridad y protección de los datos personales proporcionados a través de este sitio web, en cumplimiento estricto de la Ley N.° 29733 — Ley de Protección de Datos Personales del Perú — y su Nuevo Reglamento aprobado mediante Decreto Supremo N.° 016-2024-JUS.',
   },
   {
-    title: '2. Datos recopilados y finalidad del tratamiento',
-    body: 'A través del pre-cotizador rápido y los canales directos de orientación por WhatsApp (+51 940 781 298), recopilamos únicamente información básica de contacto y características operativas generales (nombre o razón social referencial, necesidad de servicio, régimen tributario, rango aproximado de comprobantes, tamaño de planilla y modalidad de atención). Estos datos se utilizan exclusivamente para preparar una orientación inicial sin costo, emitir propuestas de servicios y coordinar la atención solicitada.',
+    title: '2. Datos recopilados, finalidad y legitimación',
+    body: 'A través del módulo de Contacto Directo, el Libro de Reclamaciones Virtual y los canales oficiales de orientación por WhatsApp (+51 940 781 298), recopilamos únicamente los datos de identificación y contacto estrictamente necesarios (nombre o razón social, documento de identidad cuando aplique por mandato de INDECOPI, correo electrónico, teléfono y consulta técnica). Estos datos se tratan exclusivamente para brindar orientación inicial, emitir propuestas técnicas o atender hojas de reclamación conforme a ley.',
   },
   {
-    title: '3. Política de seguridad sobre credenciales (Clave SOL)',
-    body: 'ATLOB Consultores nunca solicita ni almacena la Clave SOL principal de sus clientes o prospectos a través de formularios web ni chats. Cuando se formaliza un acuerdo de servicio, el trabajo técnico se realiza únicamente mediante usuarios secundarios autorizados con permisos específicos, asegurando trazabilidad y control total del titular.',
+    title: '3. Política estricta sobre credenciales tributarias (Cero Clave SOL principal)',
+    body: 'ATLOB Consultores nunca solicita, recopila ni almacena la Clave SOL principal de sus clientes o prospectos mediante formularios web, correos ni mensajería instantánea. Toda gestión operativa ante SUNAT, SUNAFIL, AFPNet o PLAME bajo contrato se ejecuta exclusivamente mediante usuarios secundarios autorizados con privilegios acotados, garantizando trazabilidad y control absoluto del titular.',
   },
   {
-    title: '4. Conservación, confidencialidad y no cesión a terceros',
-    body: 'La información suministrada no es vendida, cedida ni compartida con terceros con fines comerciales o publicitarios. Los datos se conservan únicamente por el plazo necesario para atender tu solicitud o mientras exista una relación contractual vigente, bajo medidas técnicas y organizativas de confidencialidad.',
+    title: '4. Flujo transfronterizo de datos y servicios de infraestructura en la nube',
+    body: 'En cumplimiento del deber de transparencia del D.S. N.° 016-2024-JUS, informamos que este sitio web utiliza infraestructura de alojamiento web estático y distribución de contenidos en la nube (GitHub Pages / servidores internacionales con estándares ISO/IEC 27001), lo que puede implicar flujo transfronterizo técnico de metadatos de navegación únicamente para garantizar la disponibilidad, seguridad y entrega del portal.',
   },
   {
-    title: '5. Derechos ARCO del titular de los datos',
-    body: 'Conforme a la Ley N.° 29733, puedes ejercer en cualquier momento tus derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO), así como revocar tu consentimiento, escribiendo directamente a nuestro canal oficial de atención al +51 940 781 298 indicando tu solicitud y los datos a actualizar o suprimir.',
+    title: '5. Gestión y notificación de incidentes de seguridad (Plazo 48 horas)',
+    body: 'De conformidad con el Nuevo Reglamento de la Ley de Protección de Datos Personales (D.S. N.° 016-2024-JUS), ATLOB Consultores aplica medidas técnicas de sanitización, cifrado en tránsito (HTTPS) y control de accesos. Ante cualquier incidente de seguridad que afecte significativamente datos personales bajo nuestra custodia, nos comprometemos a notificar a la Autoridad Nacional de Protección de Datos Personales (ANPDP) dentro del plazo máximo de 48 horas y a los titulares afectados conforme a la normativa vigente.',
+  },
+  {
+    title: '6. Ejercicio gratuito de Derechos ARCO y portabilidad',
+    body: 'Como titular de tus datos personales, puedes ejercer de forma totalmente gratuita tus derechos de Acceso, Rectificación, Cancelación, Oposición (ARCO) y portabilidad, así como revocar tu consentimiento en cualquier momento, enviando tu solicitud a contacto@atlobconsultores.pe o a nuestro canal oficial de WhatsApp +51 940 781 298.',
+  },
+];
+
+export const TERMS_SECTIONS = [
+  {
+    title: '1. Naturaleza e identificación del servicio',
+    body: 'El presente portal web es operado por ATLOB Consultores (Huancayo – Perú), firma dedicada a la prestación de servicios profesionales de contabilidad, tributación, gestión de planillas laborales, auditoría preventiva y consultoría financiera para personas naturales con negocio, MYPE y empresas en todo el Perú.',
+  },
+  {
+    title: '2. Alcance de los Diagnósticos Técnicos Preliminares (Express, Operativo e Integral Acotado)',
+    body: 'Los Diagnósticos Empresariales publicados con precios totales de S/ 35, S/ 65 y S/ 99 (incluyen IGV conforme al Art. 4.1 del Código de Protección y Defensa del Consumidor — Ley N.° 29571) constituyen revisiones técnicas preliminares y acotadas al número de periodos indicados en cada plan. No equivalen a una auditoría financiera o tributaria integral, ni incluyen la elaboración de declaraciones rectificatorias, reconstrucción contable histórica o representación legal ante SUNAT/SUNAFIL, servicios que se cotizan y contratan por separado según los hallazgos.',
+  },
+  {
+    title: '3. Política de seguridad operativa y Usuarios Secundarios SOL',
+    body: 'Es política institucional inquebrantable de ATLOB Consultores no solicitar ni recibir la Clave SOL principal del contribuyente. Para la ejecución de servicios contratados, el cliente se compromete a habilitar un usuario secundario en SUNAT Operaciones en Línea con los perfiles estrictamente necesarios para el cumplimiento del encargo.',
+  },
+  {
+    title: '4. Propiedad intelectual y carácter referencial de la Revista Técnica ATLOB',
+    body: 'Los artículos, análisis normativos, cuadros comparativos y asientos contables PCGE publicados en la sección "Revista ATLOB" son propiedad intelectual de ATLOB Consultores y tienen carácter estrictamente académico, didáctico e informativo. Su lectura o exportación a hojas de cálculo no constituye asesoría vinculante para un caso particular sin la evaluación previa de la documentación fuente de cada contribuyente.',
+  },
+  {
+    title: '5. Condiciones de contratación, confidencialidad y jurisdicción',
+    body: 'Toda prestación de servicios recurrentes o especializados se formaliza mediante propuesta aprobada y acuerdo escrito que detalla entregables, cronograma, responsabilidades de entrega de información por parte del cliente y honorarios. Cualquier controversia derivada del uso de este portal se rige por las leyes de la República del Perú y la competencia de las autoridades y tribunales correspondientes.',
   },
 ];
 

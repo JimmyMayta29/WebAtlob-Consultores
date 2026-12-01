@@ -114,12 +114,14 @@ export function DiagnosticsSection({ asSection = false }: DiagnosticsSectionProp
                       <span className="text-xs text-[#475569]">{plan.audience}</span>
                     </div>
 
-                    {/* Price & Metadata */}
-                    <div className="mt-5 flex items-baseline gap-2">
+                    {/* Price & Metadata (Art. 4.1 Ley N.° 29571: Precio total incluye IGV) */}
+                    <div className="mt-5 flex flex-wrap items-baseline gap-2">
                       <span className="font-mono text-4xl sm:text-[2.65rem] font-bold tracking-tight tabular-nums text-[#08243E]">
                         S/ {plan.pricePen}
                       </span>
-                      <span className="text-xs font-medium text-[#475569]">pago único</span>
+                      <span className="text-xs font-semibold text-[#1E6B9E]">
+                        Precio total (incluye IGV)
+                      </span>
                     </div>
 
                     <p className="mt-2 text-xs sm:text-sm font-medium text-[#334155]">

@@ -3,12 +3,14 @@ import {
   ArrowUpRight,
   BellRing,
   Calculator,
+  Check,
   MessageCircle,
   Scale,
   Users,
 } from 'lucide-react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { AtlobMarkSvg, BRAND_ASSETS } from './AtlobLogo';
+import { AtlobColorIsotipo } from './AtlobLogo';
+import { EDITORIAL_PHOTOS } from './EditorialImage';
 import { buildGeneralOrientationUrl } from '../utils/atlobLogic';
 import type { AtlobRoute } from '../utils/routes';
 
@@ -24,17 +26,18 @@ export function HeroSection({
   onRequestQuoteForNeed,
 }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [isotipoFailed, setIsotipoFailed] = useState(false);
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, { stiffness: 55, damping: 24 });
-  const smoothY = useSpring(pointerY, { stiffness: 55, damping: 24 });
+  const smoothX = useSpring(pointerX, { stiffness: 60, damping: 24 });
+  const smoothY = useSpring(pointerY, { stiffness: 60, damping: 24 });
 
-  const emblemX = useTransform(smoothX, [-1, 1], [-14, 14]);
-  const emblemY = useTransform(smoothY, [-1, 1], [-12, 12]);
-  const outerRingX = useTransform(smoothX, [-1, 1], [10, -10]);
-  const outerRingY = useTransform(smoothY, [-1, 1], [8, -8]);
+  // Subtle 3D parallax reaction on the superimposed ATLOB isotipo capsule
+  const capsuleX = useTransform(smoothX, [-1, 1], [-12, 12]);
+  const capsuleY = useTransform(smoothY, [-1, 1], [-10, 10]);
+  const sceneX = useTransform(smoothX, [-1, 1], [6, -6]);
+  const sceneY = useTransform(smoothY, [-1, 1], [5, -5]);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
     const rect = sectionRef.current?.getBoundingClientRect();
@@ -222,80 +225,96 @@ export function HeroSection({
             </motion.div>
           </div>
 
-          {/* Right Column (5 cols): Free-Floating Animated 3D ATLOB Isotipo (Zero Box, Zero Card) */}
-          <div className="lg:col-span-5 flex items-center justify-center py-4 lg:py-0">
+          {/* Right Column (5 cols): Escena 2 — Escena Editorial + Isotipo 3D Superpuesto */}
+          <div className="lg:col-span-5 pt-6 lg:pt-4">
             <div
-              data-testid="hero-free-isotipo"
-              className="relative w-full max-w-[390px] sm:max-w-[440px] aspect-square flex items-center justify-center select-none"
+              data-testid="hero-editorial-scene"
+              className="relative w-full max-w-[490px] mx-auto lg:ml-auto"
             >
-              {/* Soft warm gold & ice-blue ambient aura behind free isotipo */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-6 rounded-full pointer-events-none"
-                style={{
-                  background:
-                    'radial-gradient(circle at 50% 48%, rgba(229, 169, 36, 0.16) 0%, rgba(30, 107, 158, 0.07) 48%, rgba(255, 255, 255, 0) 74%)',
-                }}
-              />
-
-              {/* Subtle golden sheen accent behind the emblem */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-14 overflow-hidden rounded-full opacity-75"
-              >
-                <div className="w-1/3 h-full bg-gradient-to-r from-transparent via-[#E5A924]/25 to-transparent atlob-sheen" />
-              </div>
-
-              {/* Two ultra-thin concentric orbital rings counter-rotating */}
+              {/* Superimposed Luminous Glassmorphism Capsule with 3D ATLOB Isotipo (Top-Left, slightly protruding) */}
               <motion.div
-                style={{ x: outerRingX, y: outerRingY }}
-                aria-hidden="true"
-                className="absolute inset-0 flex items-center justify-center pointer-events-none"
+                style={{ x: capsuleX, y: capsuleY }}
+                data-testid="hero-superimposed-isotipo-capsule"
+                className="relative sm:absolute sm:-top-6 sm:-left-6 z-20 mb-4 sm:mb-0 inline-flex items-center gap-3.5 bg-white/88 backdrop-blur-md rounded-3xl shadow-xl px-4 py-3 sm:px-5 sm:py-3.5 atlob-float"
               >
-                <div className="w-[92%] h-[92%] rounded-full border border-[#1E6B9E]/15 border-dashed atlob-orbit-slow relative">
-                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#E5A924]" />
-                </div>
-              </motion.div>
-
-              <motion.div
-                style={{ x: outerRingX, y: outerRingY }}
-                aria-hidden="true"
-                className="absolute inset-0 flex items-center justify-center pointer-events-none"
-              >
-                <div className="w-[70%] h-[70%] rounded-full border border-[#1E6B9E]/15 atlob-orbit-reverse relative">
-                  <span className="absolute bottom-3 right-6 w-1.5 h-1.5 rounded-full bg-[#1E6B9E]/60" />
-                  <span className="absolute top-3 left-6 w-1.5 h-1.5 rounded-full bg-[#E5A924]/80" />
-                </div>
-              </motion.div>
-
-              {/* Soft ambient floor shadow beneath floating isotipo (never outlines JPG bounds) */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-[16%] left-1/2 -translate-x-1/2 w-[42%] h-5 rounded-full bg-[#0B2B4C]/12 blur-lg"
-              />
-
-              {/* Free-floating ATLOB Isotipo: zero stacking isolation + mix-blend-multiply + circular mask removes JPG backdrop 100% */}
-              <motion.div
-                style={{ x: emblemX, y: emblemY }}
-                className="relative w-[68%] h-[68%] flex items-center justify-center mix-blend-multiply"
-              >
-                {!isotipoFailed ? (
-                  <img
-                    src={BRAND_ASSETS.isotipoColor}
+                <div className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 flex items-center justify-center">
+                  <AtlobColorIsotipo
+                    priority
+                    className="w-12 h-12 sm:w-14 sm:h-14"
                     alt="Isotipo 3D oficial de ATLOB Consultores"
+                  />
+                </div>
+                <div className="pr-1">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#1E6B9E]">
+                    FIRMA CORPORATIVA
+                  </p>
+                  <p className="mt-0.5 text-xs sm:text-[13px] font-bold text-[#08243E] leading-snug">
+                    ATLOB · Trazabilidad 100% · Sin Clave SOL principal
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Protagonist Architectural Visual Stage */}
+              <motion.div
+                style={{ x: sceneX, y: sceneY }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="relative h-[400px] sm:h-[440px] w-full rounded-[32px] overflow-hidden shadow-[0_28px_70px_rgba(11,43,76,0.18)] bg-gradient-to-br from-[#08243E] to-[#1E6B9E]"
+              >
+                {/* Continuous gentle Ken Burns zoom loop on architectural navy & warm gold photography */}
+                {!photoFailed ? (
+                  <motion.img
+                    src={EDITORIAL_PHOTOS.heroNavyGoldArchitecture}
+                    alt="Arquitectura corporativa moderna en tonos azul marino y luz cálida dorada"
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
-                    onError={() => setIsotipoFailed(true)}
-                    style={{
-                      WebkitMaskImage:
-                        'radial-gradient(circle at center, #000 54%, transparent 74%)',
-                      maskImage:
-                        'radial-gradient(circle at center, #000 54%, transparent 74%)',
+                    onError={() => setPhotoFailed(true)}
+                    animate={{ scale: [1, 1.08, 1] }}
+                    transition={{
+                      duration: 22,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
                     }}
-                    className="w-full h-full object-contain atlob-isotipo-3d mix-blend-multiply contrast-[1.06]"
+                    className="w-full h-full object-cover"
                   />
                 ) : (
-                  <AtlobMarkSvg className="w-full h-full atlob-isotipo-3d" variant="color" />
+                  <div
+                    aria-hidden="true"
+                    className="w-full h-full bg-gradient-to-br from-[#08243E] to-[#1E6B9E]"
+                  />
                 )}
+
+                {/* Subtle dark base gradient overlay */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08243E]/85 via-[#0B2B4C]/20 to-transparent"
+                />
+
+                {/* Bottom Glassmorphism Strip inside the image */}
+                <div className="absolute bottom-5 inset-x-5">
+                  <div
+                    data-testid="hero-bottom-glass-band"
+                    className="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3.5"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#E5A924]">
+                        ESTÁNDAR INSTITUCIONAL
+                      </p>
+                      <p className="mt-1 text-xs sm:text-sm font-medium text-white leading-snug">
+                        Huancayo presencial · Cobertura remota en todo el Perú
+                      </p>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#E5A924] text-[#08243E] shadow-[0_8px_20px_rgba(229,169,36,0.38)] shrink-0"
+                    >
+                      <Check className="w-4 h-4" strokeWidth={2.75} />
+                    </span>
+                  </div>
+                </div>
               </motion.div>
             </div>
           </div>
