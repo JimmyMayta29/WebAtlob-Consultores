@@ -1,5 +1,6 @@
 import { AtlobMarkSvg } from './AtlobLogo';
-import { WHATSAPP_DISPLAY } from '../data/atlobData';
+import { SocialBrandIcon } from './SocialIcons';
+import { SOCIAL_LINKS, WHATSAPP_DISPLAY } from '../data/atlobData';
 import { buildGeneralOrientationUrl } from '../utils/atlobLogic';
 import { NAV_ROUTES, type AtlobRoute } from '../utils/routes';
 
@@ -14,7 +15,7 @@ export function Footer({ onNavigate }: FooterProps) {
     <footer className="bg-[#08243E] text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          {/* Brand with White Isotipo & Coverage */}
+          {/* Brand with White Isotipo, Coverage & Official Social Links */}
           <div className="md:col-span-5 space-y-4">
             <a
               href="/"
@@ -50,6 +51,26 @@ export function Footer({ onNavigate }: FooterProps) {
               <p className="text-xs text-slate-400">
                 Horario: Lunes a Viernes 9:00 – 18:00 h · Sábados 9:00 – 13:00 h
               </p>
+            </div>
+
+            <div
+              data-testid="footer-social-links"
+              className="pt-2 flex items-center gap-2.5"
+              aria-label="Redes sociales oficiales de ATLOB Consultores"
+            >
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${social.name} oficial de ATLOB Consultores`}
+                  title={`${social.name} · ${social.handle}`}
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 text-slate-200 hover:bg-[#E5A924] hover:text-[#08243E] transition-colors"
+                >
+                  <SocialBrandIcon network={social.id} className="w-4 h-4" />
+                </a>
+              ))}
             </div>
           </div>
 

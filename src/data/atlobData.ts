@@ -79,8 +79,78 @@ export interface ServiceFaqItem {
   highlightNote?: string;
 }
 
+export interface SocialLinkItem {
+  id: 'facebook' | 'tiktok' | 'youtube';
+  name: string;
+  handle: string;
+  description: string;
+  url: string;
+}
+
+export interface DirectContactTopic {
+  id: 'diagnostico' | 'contabilidad' | 'planillas' | 'regularizacion' | 'finanzas';
+  label: string;
+  whatsappContext: string;
+}
+
 export const WHATSAPP_NUMBER = '51940781298';
 export const WHATSAPP_DISPLAY = '+51 940 781 298';
+
+/**
+ * Redes Sociales Oficiales de ATLOB Consultores.
+ * Actualiza las URLs y handles aquí para reflejarlos automáticamente en Contacto y Footer.
+ */
+export const SOCIAL_LINKS: SocialLinkItem[] = [
+  {
+    id: 'facebook',
+    name: 'Facebook',
+    handle: '/atlobconsultores',
+    description: 'Novedades, alertas tributarias y contacto',
+    url: 'https://www.facebook.com/atlobconsultores',
+  },
+  {
+    id: 'tiktok',
+    name: 'TikTok',
+    handle: '@atlobconsultores',
+    description: 'Tips diarios, casos prácticos y cultura ATLOB',
+    url: 'https://www.tiktok.com/@atlobconsultores',
+  },
+  {
+    id: 'youtube',
+    name: 'YouTube',
+    handle: '@atlobconsultores',
+    description: 'Guías paso a paso y demostraciones de nuestro ecosistema',
+    url: 'https://www.youtube.com/@atlobconsultores',
+  },
+];
+
+export const DIRECT_CONTACT_TOPICS: DirectContactTopic[] = [
+  {
+    id: 'diagnostico',
+    label: 'Diagnóstico (desde S/ 35)',
+    whatsappContext: 'un Diagnóstico Empresarial (desde S/ 35)',
+  },
+  {
+    id: 'contabilidad',
+    label: 'Contabilidad Mensual',
+    whatsappContext: 'el servicio de Contabilidad y Tributación Mensual',
+  },
+  {
+    id: 'planillas',
+    label: 'Planillas y Laboral',
+    whatsappContext: 'el servicio de Planillas y Gestión Laboral',
+  },
+  {
+    id: 'regularizacion',
+    label: 'Fiscalización / SUNAT',
+    whatsappContext: 'atención de Fiscalización, Buzón SOL o Regularización ante SUNAT',
+  },
+  {
+    id: 'finanzas',
+    label: 'Finanzas y Panel BI',
+    whatsappContext: 'asesoría en Finanzas Gerenciales o implementación de Panel Ejecutivo BI',
+  },
+];
 
 export const VALUE_PILLARS: ValuePillar[] = [
   {

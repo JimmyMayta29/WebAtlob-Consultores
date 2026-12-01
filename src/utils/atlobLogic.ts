@@ -1,6 +1,7 @@
 import {
   DASHBOARD_MONTHLY_SERIES,
   DIAGNOSTIC_PLANS,
+  DIRECT_CONTACT_TOPICS,
   POS_RECONCILIATION_ROWS,
   QUOTE_MODALITIES,
   QUOTE_NEEDS,
@@ -108,6 +109,42 @@ export function buildQuoteWhatsAppUrl(state: QuoteFormState): string {
     ...lines,
   ].join('\n');
   return buildWhatsAppUrl(message);
+}
+
+export interface DirectContactPayload {
+  topicId: string;
+  contactName?: string;
+  briefMessage?: string;
+}
+
+export function resolveDirectContactTopicId(
+  needId?: string
+): 'diagnostico' | 'contabilidad' | 'planillas' | 'regularizacion' | 'finanzas' {
+  if (!needId) return 'diagnostico';
+  if (needId === 'panel') return 'finanzas';
+  const match = DIRECT_CONTACT_TOPICS.find((item) => item.id === needId);
+  return match ? match.id : 'diagnostico';
+}
+
+export function buildDirectContactWhatsAppUrl(payload: DirectContactPayload): string {
+  const resolvedId = resolveDirectContactTopicId(payload.topicId);
+  const topic =
+    DIRECT_CONTACT_TOPICS.find((item) => item.id === resolvedId) ?? DIRECT_CONTACT_TOPICS[0];
+
+  const cleanName = payload.contactName?.trim() ?? '';
+  const cleanNote = payload.briefMessage?.trim() ?? '';
+
+  const parts: string[] = [
+    cleanName
+      ? `Hola ATLOB Consultores, soy ${cleanName} y deseo conversar con un especialista sobre ${topic.whatsappContext}.`
+      : `Hola ATLOB Consultores, deseo conversar con un especialista sobre ${topic.whatsappContext}.`,
+  ];
+
+  if (cleanNote) {
+    parts.push(`Detalle adicional: ${cleanNote}`);
+  }
+
+  return buildWhatsAppUrl(parts.join(' '));
 }
 
 export function shouldUseVideoMedia(signals: MediaPreferenceSignals): boolean {

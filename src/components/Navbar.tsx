@@ -1,11 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { Menu, MessageCircle, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  AtlobHorizontalLogo,
-  AtlobMarkSvg,
-  AtlobVerticalLogo,
-} from './AtlobLogo';
+import { AtlobHorizontalLogo, AtlobVerticalLogo } from './AtlobLogo';
 import { buildGeneralOrientationUrl } from '../utils/atlobLogic';
 import { NAV_ROUTES, type AtlobRoute } from '../utils/routes';
 
@@ -16,34 +12,17 @@ interface NavbarProps {
 
 export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const onScroll = () => {
-      const currentY = window.scrollY;
-      setScrolled(currentY > 40);
-
-      if (mobileOpen) {
-        setHidden(false);
-        lastScrollY.current = currentY;
-        return;
-      }
-
-      const delta = currentY - lastScrollY.current;
-      if (currentY > 220 && delta > 8) {
-        setHidden(true);
-      } else if (delta < -6 || currentY <= 120) {
-        setHidden(false);
-      }
-      lastScrollY.current = currentY;
+      setScrolled(window.scrollY > 18);
     };
 
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [mobileOpen]);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -66,17 +45,12 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
     <>
       <header
         data-scrolled={scrolled ? 'true' : 'false'}
-        data-hidden={hidden ? 'true' : 'false'}
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ease-out ${
-          hidden ? '-translate-y-full' : 'translate-y-0'
-        } ${
-          scrolled
-            ? 'bg-[#123A5E]/96 backdrop-blur-md border-b border-white/15 shadow-[0_10px_28px_rgba(8,36,62,0.22)]'
-            : 'bg-white/96 backdrop-blur-md border-b border-[#0B2B4C]/10'
+        className={`fixed top-0 inset-x-0 z-50 bg-white/97 backdrop-blur-md border-b border-[#0B2B4C]/8 transition-shadow duration-300 ease-out ${
+          scrolled ? 'shadow-[0_12px_34px_rgba(11,43,76,0.08)]' : 'shadow-none'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Brand Logo (Horizontal Logo on light normal state; White Isotipo on scrolled #123A5E state) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
+          {/* Zone 1: Clean Horizontal Institutional Brand Logo (uncropped, balanced proportions) */}
           <a
             href="/"
             onClick={(e) => {
@@ -84,22 +58,15 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               handleRouteClick('/');
             }}
             aria-label="ATLOB Consultores — Ir al inicio"
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-[#1E6B9E]"
+            className="flex items-center py-1 whitespace-nowrap shrink-0 focus-visible:outline-[#1E6B9E]"
           >
-            {scrolled ? (
-              <span className="inline-flex items-center gap-2.5 text-white font-bold text-base sm:text-lg tracking-tight">
-                <AtlobMarkSvg className="w-7 h-7 shrink-0" variant="white" />
-                <span>ATLOB Consultores</span>
-              </span>
-            ) : (
-              <AtlobHorizontalLogo className="h-10 w-[164px]" />
-            )}
+            <AtlobHorizontalLogo className="h-14 sm:h-[64px] w-auto max-w-[230px]" />
           </a>
 
-          {/* Zone 2: 6 Route Navigation Links */}
+          {/* Zone 2: Center Capsule Navigation Pill Container (Desktop) */}
           <nav
             aria-label="Navegación principal"
-            className="hidden lg:flex items-center gap-6 text-sm font-medium"
+            className="hidden lg:flex items-center gap-1 rounded-full bg-[#F2F7FB]/90 p-1"
           >
             {NAV_ROUTES.map((route) => {
               const isActive = currentRoute === route.path;
@@ -112,14 +79,10 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                     e.preventDefault();
                     handleRouteClick(route.path);
                   }}
-                  className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-[#E5A924] after:origin-left after:transition-transform after:duration-200 ${
-                    scrolled
-                      ? isActive
-                        ? 'text-white font-semibold after:scale-x-100'
-                        : 'text-slate-200 hover:text-white after:scale-x-0 hover:after:scale-x-100'
-                      : isActive
-                        ? 'text-[#0B2B4C] font-semibold after:scale-x-100'
-                        : 'text-[#334155] hover:text-[#0B2B4C] after:scale-x-0 hover:after:scale-x-100'
+                  className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'bg-[#0B2B4C] text-white font-semibold'
+                      : 'text-[#334155] hover:text-[#0B2B4C] hover:bg-white/75'
                   }`}
                 >
                   {route.navLabel}
@@ -128,21 +91,21 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             })}
           </nav>
 
-          {/* Zone 3: Single Primary Action + Mobile Trigger */}
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                scrolled
-                  ? 'bg-[#E5A924] text-[#08243E] hover:bg-[#F0BC44]'
-                  : 'bg-[#0B2B4C] text-white hover:bg-[#123A5E]'
-              }`}
+          {/* Zone 3: Primary Pill CTA ("Solicitar Diagnóstico") + Mobile Trigger */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => handleRouteClick('/diagnosticos')}
+              className="hidden sm:inline-flex items-center gap-2.5 rounded-full bg-[#0B2B4C] text-white hover:bg-[#1E6B9E] transition-colors duration-200 pl-4 pr-1.5 py-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Orientación WhatsApp</span>
-            </a>
+              <span>Solicitar Diagnóstico</span>
+              <span
+                className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#E5A924] text-[#08243E]"
+                aria-hidden="true"
+              >
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </button>
 
             <button
               type="button"
@@ -150,11 +113,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-              className={`lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg transition-colors cursor-pointer ${
-                scrolled
-                  ? 'text-white hover:bg-white/10'
-                  : 'text-[#0B2B4C] hover:bg-[#F2F7FB]'
-              }`}
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#0B2B4C] hover:bg-[#F2F7FB] transition-colors cursor-pointer"
             >
               {mobileOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -165,17 +124,17 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           </div>
         </div>
 
-        {/* Animated Mobile Navigation Drawer with Official Vertical Logo */}
+        {/* Clean Accessible Mobile Navigation Drawer with Vertical Logo */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.nav
               id="mobile-nav-drawer"
               aria-label="Navegación móvil"
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
+              exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:hidden bg-white border-t border-[#0B2B4C]/10 border-b-2 border-b-[#E5A924] px-5 pt-5 pb-6 shadow-[0_24px_48px_rgba(8,36,62,0.22)]"
+              className="lg:hidden bg-white border-t border-[#0B2B4C]/10 border-b-2 border-b-[#E5A924] px-5 pt-5 pb-6 shadow-[0_24px_48px_rgba(8,36,62,0.18)]"
             >
               <div className="flex justify-center pb-4 mb-4 border-b border-[#0B2B4C]/10">
                 <AtlobVerticalLogo className="h-20 w-auto" />
@@ -193,29 +152,37 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                         e.preventDefault();
                         handleRouteClick(route.path);
                       }}
-                      className={`py-3 px-3.5 rounded-lg text-base font-medium transition-colors flex items-center justify-between ${
+                      className={`py-3 px-4 rounded-full text-base font-medium transition-colors flex items-center justify-between ${
                         isActive
-                          ? 'bg-[#F2F7FB] text-[#0B2B4C] font-semibold'
+                          ? 'bg-[#0B2B4C] text-white font-semibold'
                           : 'text-[#334155] hover:bg-[#F2F7FB] hover:text-[#0B2B4C]'
                       }`}
                     >
                       <span>{route.navLabel}</span>
                       {isActive && (
-                        <span className="h-2 w-2 rounded-full bg-[#1E6B9E]" aria-hidden="true" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#E5A924]" aria-hidden="true" />
                       )}
                     </a>
                   );
                 })}
               </div>
 
-              <div className="mt-4 pt-4 border-t border-[#0B2B4C]/10">
+              <div className="mt-5 pt-4 border-t border-[#0B2B4C]/10 space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleRouteClick('/diagnosticos')}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold bg-[#0B2B4C] text-white hover:bg-[#1E6B9E] transition-colors cursor-pointer"
+                >
+                  <span>Solicitar Diagnóstico</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#E5A924]" aria-hidden="true" />
+                </button>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold bg-[#0B2B4C] text-white hover:bg-[#123A5E] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold border border-[#0B2B4C]/20 text-[#0B2B4C] hover:bg-[#F2F7FB] transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#E5A924]" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4 text-[#1E6B9E]" aria-hidden="true" />
                   <span>Orientación Inicial Gratuita</span>
                 </a>
               </div>
@@ -224,7 +191,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         </AnimatePresence>
       </header>
 
-      {/* Always-visible discreet floating WhatsApp CTA (independent of navbar auto-hide state) */}
+      {/* Always-visible discreet floating WhatsApp CTA */}
       <a
         href={whatsappUrl}
         target="_blank"
@@ -234,7 +201,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         className="group fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#08243E] text-[#E5A924] border border-[#E5A924]/80 shadow-[0_10px_26px_rgba(8,36,62,0.34)] hover:bg-[#E5A924] hover:text-[#08243E] transition-all duration-200 focus-visible:outline-[#E5A924]"
       >
         <MessageCircle className="w-5 h-5" aria-hidden="true" />
-        <span className="pointer-events-none hidden sm:block absolute right-14 px-3 py-1.5 rounded-md bg-[#08243E] text-white border border-white/15 text-xs font-semibold whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg">
+        <span className="pointer-events-none hidden sm:block absolute right-14 px-3 py-1.5 rounded-full bg-[#08243E] text-white border border-white/15 text-xs font-semibold whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shadow-lg">
           WhatsApp Directo · +51 940 781 298
         </span>
       </a>

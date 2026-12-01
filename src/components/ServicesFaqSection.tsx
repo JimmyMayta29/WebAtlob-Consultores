@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle, Plus } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SERVICES_FAQS } from '../data/atlobData';
 import { buildGeneralOrientationUrl } from '../utils/atlobLogic';
@@ -39,64 +39,75 @@ export function ServicesFaqSection({ onRequestQuote }: ServicesFaqSectionProps) 
     <section
       id="preguntas-frecuentes"
       aria-labelledby="faq-heading"
-      className="py-16 sm:py-24 bg-[#F2F7FB] border-t border-[#0B2B4C]/10"
+      className="py-20 sm:py-28 bg-[#F2F7FB]/55 border-t border-[#0B2B4C]/8"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Sticky Executive Summary Column */}
-          <div className="lg:col-span-4 lg:sticky lg:top-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Sticky Clean Editorial Column */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
             <div className="flex items-center gap-3 mb-4">
               <span className="h-[2px] w-8 bg-[#E5A924]" aria-hidden="true" />
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#1E6B9E] uppercase">
+              <p className="text-xs font-semibold tracking-[0.16em] text-[#1E6B9E] uppercase">
                 Preguntas Frecuentes
               </p>
             </div>
 
             <h2
               id="faq-heading"
-              className="text-[clamp(1.65rem,2.6vw,2.25rem)] font-bold leading-[1.16] tracking-[-0.02em] text-[#08243E] text-balance"
+              className="text-[clamp(1.75rem,2.7vw,2.45rem)] font-bold leading-[1.14] tracking-[-0.025em] text-[#08243E] text-balance"
             >
-              Respuestas claras sobre alcances, seguridad y modalidad de trabajo.
+              Respuestas claras sobre alcances y{' '}
+              <span className="font-editorial text-[#1E6B9E] text-[1.08em]">
+                modalidad de trabajo.
+              </span>
             </h2>
 
             <p className="mt-4 text-sm sm:text-base text-[#334155] leading-relaxed">
-              Resolvemos las consultas más frecuentes antes de iniciar una gestión mensual, un
-              diagnóstico previo o una regularización especializada.
+              Resolvemos las consultas clave antes de iniciar tu diagnóstico, gestión mensual o
+              regularización tributaria.
             </p>
 
-            <div className="mt-8 pt-6 border-t border-[#0B2B4C]/12 space-y-3">
+            <div className="mt-8 pt-6 border-t border-[#0B2B4C]/10 space-y-4">
               <p className="text-xs font-medium text-[#475569]">
-                ¿Tienes un caso particular en tu empresa o régimen tributario?
+                ¿Tienes un caso particular en tu empresa o régimen?
               </p>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#0B2B4C] text-white text-sm font-semibold hover:bg-[#123A5E] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-[#0B2B4C] text-white hover:bg-[#1E6B9E] transition-colors pl-5 pr-2 py-2 text-sm font-semibold whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4 text-[#E5A924] shrink-0" aria-hidden="true" />
                 <span>Orientación por WhatsApp</span>
+                <span
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#E5A924] text-[#08243E]"
+                  aria-hidden="true"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                </span>
               </a>
               <div>
                 <button
                   type="button"
                   onClick={onRequestQuote}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E6B9E] hover:text-[#08243E] transition-colors py-1.5 cursor-pointer"
+                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E6B9E] hover:text-[#08243E] transition-colors py-1 cursor-pointer"
                 >
-                  <span>Ir al Pre-Cotizador en 3 pasos</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Ir a contacto directo</span>
+                  <ArrowRight
+                    className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Right Accordion List Column */}
+          {/* Right Open Borderless Editorial Accordion Column */}
           <div className="lg:col-span-8">
-            {/* Clean Segmented Filter Tabs */}
+            {/* Fluid Borderless Category Pills with Animated layoutId Indicator */}
             <div
               role="tablist"
               aria-label="Filtrar preguntas frecuentes por tema"
-              className="flex flex-wrap sm:inline-flex items-center gap-1 p-1 rounded-lg bg-white border border-[#0B2B4C]/12 mb-6"
+              className="flex flex-wrap items-center gap-2 mb-8"
             >
               {FAQ_FILTER_TABS.map((tab) => {
                 const isActive = activeCategory === tab.id;
@@ -107,22 +118,30 @@ export function ServicesFaqSection({ onRequestQuote }: ServicesFaqSectionProps) 
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => handleCategoryChange(tab.id)}
-                    className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                       isActive
-                        ? 'bg-[#0B2B4C] text-white'
-                        : 'text-[#334155] hover:text-[#08243E] hover:bg-[#F2F7FB]'
+                        ? 'text-white'
+                        : 'text-[#334155] hover:text-[#08243E] hover:bg-white/80'
                     }`}
                   >
-                    {tab.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="faq-active-category-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-[#0B2B4C] shadow-[0_8px_22px_rgba(11,43,76,0.16)]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Accordion Container */}
+            {/* Open Hairline-Divided Editorial Accordion (Zero Card Box) */}
             <div
               data-testid="services-faq-list"
-              className="rounded-xl bg-white border border-[#0B2B4C]/12 divide-y divide-[#0B2B4C]/10 overflow-hidden"
+              className="border-t border-[#0B2B4C]/10"
             >
               {visibleFaqs.map((faq) => {
                 const isOpen = openFaqId === faq.id;
@@ -130,7 +149,24 @@ export function ServicesFaqSection({ onRequestQuote }: ServicesFaqSectionProps) 
                 const panelId = `faq-panel-${faq.id}`;
 
                 return (
-                  <div key={faq.id} data-faq-open={isOpen ? 'true' : 'false'}>
+                  <div
+                    key={faq.id}
+                    data-faq-open={isOpen ? 'true' : 'false'}
+                    className="relative border-b border-[#0B2B4C]/10 transition-colors"
+                  >
+                    {/* Subtle gold vertical accent line ONLY on the active open question */}
+                    <motion.span
+                      aria-hidden="true"
+                      initial={false}
+                      animate={{
+                        opacity: isOpen ? 1 : 0,
+                        scaleY: isOpen ? 1 : 0.4,
+                      }}
+                      transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                      style={{ transformOrigin: 'top center' }}
+                      className="pointer-events-none absolute left-0 top-5 bottom-5 w-[2px] rounded-full bg-[#E5A924]"
+                    />
+
                     <h3>
                       <button
                         type="button"
@@ -138,36 +174,43 @@ export function ServicesFaqSection({ onRequestQuote }: ServicesFaqSectionProps) 
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         onClick={() => setOpenFaqId((prev) => toggleAccordionId(prev, faq.id))}
-                        className="w-full text-left px-5 sm:px-7 py-5 flex items-start justify-between gap-4 hover:bg-[#F2F7FB]/65 transition-colors cursor-pointer focus-visible:outline-[#1E6B9E] focus-visible:outline-offset-[-2px]"
+                        className={`w-full text-left py-6 pr-2 flex items-start justify-between gap-5 transition-all duration-200 cursor-pointer focus-visible:outline-[#1E6B9E] ${
+                          isOpen ? 'pl-5' : 'pl-0 hover:pl-2'
+                        }`}
                       >
-                        <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
-                          <span className="font-mono text-xs sm:text-sm font-semibold text-[#1E6B9E] tabular-nums pt-0.5 shrink-0">
-                            {faq.number}.
+                        <div className="flex items-start gap-4 sm:gap-5 min-w-0">
+                          <span
+                            className={`font-mono text-xs sm:text-sm font-semibold tabular-nums pt-0.5 shrink-0 transition-colors ${
+                              isOpen ? 'text-[#0B2B4C]' : 'text-[#1E6B9E]/75'
+                            }`}
+                          >
+                            {faq.number}
                           </span>
                           <div className="min-w-0">
-                            <span className="block text-[11px] font-medium text-[#475569] mb-1">
+                            <span className="block text-[11px] font-medium tracking-wide text-[#475569] mb-1">
                               {faq.categoryLabel}
                             </span>
-                            <span className="block text-base sm:text-[1.05rem] font-semibold text-[#08243E] leading-snug">
+                            <span
+                              className={`block text-base sm:text-[1.08rem] font-semibold leading-snug transition-colors ${
+                                isOpen ? 'text-[#08243E]' : 'text-[#0B2B4C]/90'
+                              }`}
+                            >
                               {faq.question}
                             </span>
                           </div>
                         </div>
 
-                        <span
-                          className={`mt-1 inline-flex items-center justify-center w-8 h-8 rounded-lg border shrink-0 transition-colors duration-200 ${
-                            isOpen
-                              ? 'bg-[#0B2B4C] border-[#0B2B4C] text-white'
-                              : 'bg-[#F2F7FB] border-[#0B2B4C]/12 text-[#0B2B4C]'
+                        {/* Minimalist + rotating smoothly 45deg to × (zero square border box) */}
+                        <motion.span
+                          animate={{ rotate: isOpen ? 45 : 0 }}
+                          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                          className={`mt-1 inline-flex items-center justify-center w-7 h-7 shrink-0 transition-colors ${
+                            isOpen ? 'text-[#E5A924]' : 'text-[#1E6B9E]'
                           }`}
                           aria-hidden="true"
                         >
-                          <ChevronDown
-                            className={`w-4 h-4 transition-transform duration-250 ease-out ${
-                              isOpen ? 'rotate-180' : 'rotate-0'
-                            }`}
-                          />
-                        </span>
+                          <Plus className="w-5 h-5" strokeWidth={1.9} />
+                        </motion.span>
                       </button>
                     </h3>
 
@@ -187,7 +230,7 @@ export function ServicesFaqSection({ onRequestQuote }: ServicesFaqSectionProps) 
                           }}
                           className="overflow-hidden"
                         >
-                          <div className="px-5 sm:px-7 pb-6 pt-0.5 pl-[3.1rem] sm:pl-[4.25rem]">
+                          <div className="pb-6 pl-12 sm:pl-14 pr-4 sm:pr-8">
                             <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed">
                               {faq.answer}
                             </p>

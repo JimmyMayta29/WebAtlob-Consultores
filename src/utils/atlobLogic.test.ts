@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildDiagnosticWhatsAppUrl,
+  buildDirectContactWhatsAppUrl,
   buildGeneralOrientationUrl,
   buildLocalBusinessJsonLd,
   buildQuoteSummaryLines,
@@ -11,14 +12,16 @@ import {
   computeSunatComplianceSummary,
   formatPenCurrency,
   isQuoteComplete,
+  resolveDirectContactTopicId,
   shouldUseVideoMedia,
   validateQuoteStep,
   type QuoteFormState,
 } from './atlobLogic';
 import { computePolarCardPosition, lerpValue } from './orbitalMath';
 import { getRouteMeta, NAV_ROUTES, normalizeRoutePath } from './routes';
-import { SERVICES_FAQS } from '../data/atlobData';
+import { SERVICES_FAQS, SOCIAL_LINKS } from '../data/atlobData';
 import { filterServiceFaqs, toggleAccordionId } from './faqLogic';
+import { cycleShowcaseIndex, formatShowcaseCounter } from './showcaseLogic';
 
 test('buildGeneralOrientationUrl uses international Peruvian WhatsApp format without + or spaces', () => {
   const url = buildGeneralOrientationUrl();
@@ -257,4 +260,36 @@ test('Services FAQ filter and single-open accordion toggle work deterministicall
   );
   assert.equal(toggleAccordionId('diagnostico-vs-recurrente', 'diagnostico-vs-recurrente'), null);
 });
+
+test('Editorial specialty showcase cycles cleanly across 01/05 to 05/05', () => {
+  assert.equal(cycleShowcaseIndex(0, -1, 5), 4);
+  assert.equal(cycleShowcaseIndex(4, 1, 5), 0);
+  assert.equal(cycleShowcaseIndex(1, 1, 5), 2);
+  assert.equal(formatShowcaseCounter(0, 5), '01 / 05');
+  assert.equal(formatShowcaseCounter(4, 5), '05 / 05');
+});
+
+test('Direct contact WhatsApp builder and centralized SOCIAL_LINKS resolve cleanly', () => {
+  assert.equal(resolveDirectContactTopicId('panel'), 'finanzas');
+  assert.equal(resolveDirectContactTopicId('planillas'), 'planillas');
+  assert.equal(resolveDirectContactTopicId('desconocido'), 'diagnostico');
+
+  const url = buildDirectContactWhatsAppUrl({
+    topicId: 'contabilidad',
+    contactName: 'Grupo Junín SAC',
+    briefMessage: 'RMT con 80 comprobantes al mes',
+  });
+  assert.ok(url.startsWith('https://wa.me/51940781298?text='));
+  const decoded = decodeURIComponent(url);
+  assert.ok(decoded.includes('Grupo Junín SAC'));
+  assert.ok(decoded.includes('Contabilidad y Tributación Mensual'));
+  assert.ok(decoded.includes('RMT con 80 comprobantes al mes'));
+
+  assert.deepEqual(
+    SOCIAL_LINKS.map((s) => s.id),
+    ['facebook', 'tiktok', 'youtube']
+  );
+  assert.ok(SOCIAL_LINKS.every((s) => s.url.startsWith('https://')));
+});
+
 

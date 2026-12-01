@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ValuePropSection } from './components/ValuePropSection';
 import { DiagnosticsSection } from './components/DiagnosticsSection';
+import { TechEcosystemSection } from './components/TechEcosystemSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ServicesFaqSection } from './components/ServicesFaqSection';
 import { ExecutiveDashboardSection } from './components/ExecutiveDashboardSection';
@@ -12,6 +14,8 @@ import { QuickQuoteSection } from './components/QuickQuoteSection';
 import { PrivacyPolicyView } from './components/PrivacyPolicyView';
 import { Footer } from './components/Footer';
 import { AtlobColorIsotipo } from './components/AtlobLogo';
+import { WHATSAPP_DISPLAY } from './data/atlobData';
+import { buildGeneralOrientationUrl } from './utils/atlobLogic';
 import { getRouteMeta, normalizeRoutePath, type AtlobRoute } from './utils/routes';
 
 interface AppProps {
@@ -62,13 +66,15 @@ export default function App({ initialPath = '/' }: AppProps) {
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-    window.setTimeout(() => setRouteTransitioning(false), 300);
+    window.setTimeout(() => setRouteTransitioning(false), 280);
   };
 
   const handleRequestQuoteForNeed = (needId: string) => {
     setPreselectedNeedId(needId);
     navigateTo('/cotizacion');
   };
+
+  const whatsappUrl = buildGeneralOrientationUrl();
 
   const renderRouteContent = () => {
     switch (currentRoute) {
@@ -102,8 +108,84 @@ export default function App({ initialPath = '/' }: AppProps) {
       default:
         return (
           <>
-            <HeroSection onGoToDiagnostics={() => navigateTo('/diagnosticos')} />
-            <ValuePropSection onNavigate={navigateTo} />
+            <HeroSection
+              onGoToDiagnostics={() => navigateTo('/diagnosticos')}
+              onNavigate={navigateTo}
+              onRequestQuoteForNeed={handleRequestQuoteForNeed}
+            />
+            <ValuePropSection
+              onNavigate={navigateTo}
+              onRequestQuoteForNeed={handleRequestQuoteForNeed}
+            />
+            <DiagnosticsSection asSection />
+            <TechEcosystemSection
+              onNavigate={navigateTo}
+              onRequestQuoteForNeed={handleRequestQuoteForNeed}
+            />
+            <MethodologySection asSection />
+
+            {/* Compact Conversion Closing Band right before Footer */}
+            <section
+              aria-labelledby="cierre-conversion-heading"
+              className="py-14 sm:py-16 bg-white border-t border-[#0B2B4C]/10"
+            >
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="rounded-3xl bg-[#0B2B4C] text-white px-7 py-10 sm:px-12 sm:py-12 relative overflow-hidden">
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        'radial-gradient(ellipse 65% 80% at 90% 15%, rgba(30, 107, 158, 0.42) 0%, rgba(11, 43, 76, 0) 70%)',
+                    }}
+                    aria-hidden="true"
+                  />
+                  <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+                    <div className="max-w-2xl">
+                      <div className="flex items-center gap-3 mb-3">
+                        <span className="h-[2px] w-7 bg-[#E5A924]" aria-hidden="true" />
+                        <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#E5A924] uppercase">
+                          Siguiente paso sin compromiso
+                        </p>
+                      </div>
+                      <h2
+                        id="cierre-conversion-heading"
+                        className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug"
+                      >
+                        Ordena tu operación contable con respaldo{' '}
+                        <span className="font-editorial text-[#E5A924] text-[1.08em]">
+                          verificable.
+                        </span>
+                      </h2>
+                      <p className="mt-2.5 text-sm sm:text-base text-slate-200 leading-relaxed">
+                        Conversa directo con un especialista en un solo paso o coordina una
+                        orientación inicial gratuita por WhatsApp ({WHATSAPP_DISPLAY}).
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => navigateTo('/cotizacion')}
+                        className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#E5A924] text-[#08243E] hover:bg-[#F0BC44] transition-colors px-6 py-3.5 text-sm font-bold whitespace-nowrap cursor-pointer"
+                      >
+                        <span>Ir a Contacto Directo</span>
+                        <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      </button>
+
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/18 transition-colors px-6 py-3.5 text-sm font-semibold whitespace-nowrap"
+                      >
+                        <MessageCircle className="w-4 h-4 text-[#E5A924] shrink-0" aria-hidden="true" />
+                        <span>WhatsApp · 940 781 298</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
           </>
         );
     }
@@ -132,7 +214,7 @@ export default function App({ initialPath = '/' }: AppProps) {
         </AnimatePresence>
 
         {/* Independent Route Views with AnimatePresence Cross-Fade + Vertical Displacement (280ms) */}
-        <main className="flex-1 pt-16">
+        <main className="flex-1 pt-[72px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentRoute}

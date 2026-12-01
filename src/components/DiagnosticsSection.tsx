@@ -4,10 +4,16 @@ import { motion } from 'motion/react';
 import { DIAGNOSTIC_PLANS, type DiagnosticPlan } from '../data/atlobData';
 import { buildDiagnosticWhatsAppUrl } from '../utils/atlobLogic';
 
-export function DiagnosticsSection() {
+interface DiagnosticsSectionProps {
+  asSection?: boolean;
+}
+
+export function DiagnosticsSection({ asSection = false }: DiagnosticsSectionProps) {
   const [selectedId, setSelectedId] = useState<DiagnosticPlan['id']>('integral');
   const activePlan =
     DIAGNOSTIC_PLANS.find((plan) => plan.id === selectedId) ?? DIAGNOSTIC_PLANS[2];
+
+  const HeadingTag = asSection ? 'h2' : 'h1';
 
   return (
     <section id="diagnosticos" className="py-16 sm:py-24 bg-[#F2F7FB]">
@@ -21,9 +27,11 @@ export function DiagnosticsSection() {
                 Diagnósticos Empresariales
               </p>
             </div>
-            <h1 className="text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold leading-[1.14] tracking-[-0.02em] text-[#08243E]">
-              Conoce el estado real de tu empresa.
-            </h1>
+            <HeadingTag className="text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold leading-[1.14] tracking-[-0.02em] text-[#08243E]">
+              Conoce el{' '}
+              <span className="font-editorial text-[#1E6B9E] text-[1.08em]">estado real</span> de
+              tu empresa.
+            </HeadingTag>
             <p className="mt-4 text-base text-[#334155] leading-relaxed">
               Revisión técnica preliminar contable, tributaria y laboral con entregable acotado. Orientación comercial inicial sin costo.
             </p>
@@ -33,7 +41,7 @@ export function DiagnosticsSection() {
           <div
             role="group"
             aria-label="Comparar planes de diagnóstico"
-            className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-lg bg-white border border-[#0B2B4C]/12 w-full sm:w-auto"
+            className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-full bg-white shadow-[0_6px_20px_rgba(11,43,76,0.05)] w-full sm:w-auto"
           >
             {DIAGNOSTIC_PLANS.map((plan) => {
               const isSelected = plan.id === selectedId;
@@ -44,7 +52,7 @@ export function DiagnosticsSection() {
                   type="button"
                   onClick={() => setSelectedId(plan.id)}
                   aria-pressed={isSelected}
-                  className={`px-2 sm:px-3.5 py-2 rounded-md text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap text-center cursor-pointer ${
+                  className={`px-2.5 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap text-center cursor-pointer ${
                     isSelected
                       ? 'bg-[#0B2B4C] text-white'
                       : 'text-[#334155] hover:text-[#08243E]'
@@ -58,8 +66,8 @@ export function DiagnosticsSection() {
           </div>
         </div>
 
-        {/* 3 Diagnostic Cards — Light Executive Surfaces */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {/* 3 Diagnostic Cards — Borderless Light Executive Surfaces */}
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
           {DIAGNOSTIC_PLANS.map((plan, index) => {
             const isRecommended = Boolean(plan.recommended);
             const isSelected = plan.id === selectedId;
@@ -68,29 +76,30 @@ export function DiagnosticsSection() {
             return (
               <motion.article
                 key={plan.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
                   duration: 0.4,
-                  delay: index * 0.06,
+                  delay: index * 0.07,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 onClick={() => setSelectedId(plan.id)}
-                className={`relative flex flex-col justify-between rounded-xl overflow-hidden bg-white text-[#08243E] transition-all duration-200 ${
+                className={`relative flex flex-col justify-between rounded-2xl overflow-hidden bg-white text-[#08243E] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(11,43,76,0.1)] ${
                   isRecommended
-                    ? 'border-2 border-[#123A5E] shadow-[0_16px_36px_rgba(18,58,94,0.12)]'
+                    ? 'shadow-[0_20px_50px_rgba(11,43,76,0.1)] ring-1 ring-[#E5A924]/55'
                     : isSelected
-                      ? 'border-2 border-[#1E6B9E]'
-                      : 'border border-[#0B2B4C]/12 hover:border-[#1E6B9E]/55'
+                      ? 'shadow-[0_18px_44px_rgba(11,43,76,0.08)] ring-1 ring-[#1E6B9E]/35'
+                      : 'shadow-[0_8px_28px_rgba(11,43,76,0.04)]'
                 }`}
               >
-                {/* Top Mid-Blue Band for Recommended Plan */}
+                {/* Top Navy Band for Recommended Plan */}
                 {isRecommended && (
-                  <div className="bg-[#123A5E] px-7 sm:px-8 py-3 flex items-center justify-between gap-2">
+                  <div className="bg-[#0B2B4C] px-7 sm:px-8 py-3 flex items-center justify-between gap-2">
                     <span className="text-xs font-bold tracking-[0.12em] uppercase text-[#E5A924]">
                       Opción integral sugerida
                     </span>
-                    <span className="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wide bg-[#E5A924] text-[#08243E] whitespace-nowrap">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-[#E5A924] text-[#08243E] whitespace-nowrap">
                       Recomendado
                     </span>
                   </div>
@@ -99,9 +108,9 @@ export function DiagnosticsSection() {
                 <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <h2 className="text-sm font-bold tracking-[0.12em] uppercase text-[#1E6B9E]">
+                      <h3 className="text-sm font-bold tracking-[0.12em] uppercase text-[#1E6B9E]">
                         {plan.name}
-                      </h2>
+                      </h3>
                       <span className="text-xs text-[#475569]">{plan.audience}</span>
                     </div>
 
@@ -123,7 +132,7 @@ export function DiagnosticsSection() {
                       {plan.summary}
                     </p>
 
-                    <div className="my-6 h-px bg-[#0B2B4C]/10" />
+                    <div className="my-6 h-px bg-[#0B2B4C]/8" />
 
                     <ul className="space-y-3 text-sm">
                       {plan.deliverables.map((item) => (
@@ -146,10 +155,10 @@ export function DiagnosticsSection() {
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       aria-label={`Solicitar Diagnóstico ${plan.name} por WhatsApp`}
-                      className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap ${
+                      className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold transition-colors whitespace-nowrap ${
                         isRecommended
                           ? 'bg-[#E5A924] text-[#08243E] hover:bg-[#F0BC44]'
-                          : 'bg-[#0B2B4C] text-white hover:bg-[#123A5E]'
+                          : 'bg-[#0B2B4C] text-white hover:bg-[#1E6B9E]'
                       }`}
                     >
                       <span>Solicitar {plan.name}</span>
@@ -163,7 +172,7 @@ export function DiagnosticsSection() {
         </div>
 
         {/* Focused Recommendation Detail Strip */}
-        <div className="mt-6 rounded-xl bg-white border border-[#0B2B4C]/10 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="mt-7 rounded-2xl bg-white px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-[0_8px_28px_rgba(11,43,76,0.04)]">
           <div className="text-sm text-[#334155]">
             <span className="font-semibold text-[#08243E]">
               Selección activa ({activePlan.name} · S/ {activePlan.pricePen}):
@@ -178,7 +187,7 @@ export function DiagnosticsSection() {
         {/* Mandatory Rigor Footnote in Soft Cream (#FEF8E7) */}
         <div
           role="note"
-          className="mt-5 rounded-xl bg-[#FEF8E7] border border-[#E5A924]/55 px-5 py-4 flex items-start gap-3"
+          className="mt-5 rounded-2xl bg-[#FEF8E7] px-5 py-4 flex items-start gap-3"
         >
           <Info className="w-4 h-4 text-[#08243E] mt-0.5 shrink-0" aria-hidden="true" />
           <p className="text-xs sm:text-sm text-[#08243E] leading-relaxed">

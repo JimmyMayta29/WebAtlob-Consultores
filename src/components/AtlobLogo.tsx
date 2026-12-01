@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { shouldUseVideoMedia } from '../utils/atlobLogic';
 
+const ASSET_BASE = import.meta.env.BASE_URL || '/';
+
 export const BRAND_ASSETS = {
-  isotipoColor: '/assets/aistudio/Isotipo_b792a1ec.jpg',
-  logoHorizontal: '/assets/aistudio/Logo_Formato_1_4101a807.jpg',
-  logoVertical: '/assets/aistudio/Logo_formato_2_e92584ae.jpg',
-  logoAppDark: '/assets/aistudio/Logo_app_ee68f09d.jpg',
+  isotipoColor: `${ASSET_BASE}assets/aistudio/Isotipo_b792a1ec.jpg`,
+  logoHorizontal: `${ASSET_BASE}assets/aistudio/Logo_Formato_1_4101a807.jpg`,
+  logoVertical: `${ASSET_BASE}assets/aistudio/Logo_formato_2_e92584ae.jpg`,
+  logoAppDark: `${ASSET_BASE}assets/aistudio/Logo_app_ee68f09d.jpg`,
 } as const;
 
 interface AtlobMarkSvgProps {
@@ -101,8 +103,13 @@ export function AtlobMarkSvg({
 
 /**
  * Horizontal official ATLOB logo for light backgrounds (normal navbar).
+ * Uses object-contain with clean height and no aggressive cropping.
  */
-export function AtlobHorizontalLogo({ className = 'h-10 w-[164px]' }: { className?: string }) {
+export function AtlobHorizontalLogo({
+  className = 'h-14 sm:h-[64px] w-auto max-w-[230px]',
+}: {
+  className?: string;
+}) {
   const [imgFailed, setImgFailed] = useState(false);
 
   if (imgFailed) {
@@ -115,15 +122,13 @@ export function AtlobHorizontalLogo({ className = 'h-10 w-[164px]' }: { classNam
   }
 
   return (
-    <span className={`inline-flex items-center overflow-hidden ${className}`}>
-      <img
-        src={BRAND_ASSETS.logoHorizontal}
-        alt="ATLOB Consultores"
-        referrerPolicy="no-referrer"
-        onError={() => setImgFailed(true)}
-        className="w-full h-full object-cover object-center scale-[1.26] mix-blend-multiply contrast-[1.08] brightness-[1.04] select-none"
-      />
-    </span>
+    <img
+      src={BRAND_ASSETS.logoHorizontal}
+      alt="ATLOB Consultores"
+      referrerPolicy="no-referrer"
+      onError={() => setImgFailed(true)}
+      className={`${className} block object-contain mix-blend-multiply contrast-[1.06] select-none`}
+    />
   );
 }
 
@@ -188,6 +193,7 @@ interface BrandMediaSlotProps {
   videoWebmSrc?: string;
   posterSrc?: string;
   priority?: 'hero' | 'lazy';
+  tone?: 'dark' | 'light';
 }
 
 interface NavigatorConnection {
@@ -206,6 +212,7 @@ export function BrandMediaSlot({
   videoWebmSrc,
   posterSrc = BRAND_ASSETS.logoAppDark,
   priority = 'hero',
+  tone = 'light',
 }: BrandMediaSlotProps) {
   const [allowVideo, setAllowVideo] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
@@ -255,9 +262,11 @@ export function BrandMediaSlot({
     );
   }
 
+  const isLight = tone === 'light';
+
   return (
     <div
-      className="relative flex items-center justify-center w-full aspect-square max-w-[350px] mx-auto select-none"
+      className="relative flex items-center justify-center w-full aspect-square max-w-[330px] mx-auto select-none"
       data-testid="atlob-brand-emblem"
     >
       {/* Precision architectural rings & axis marks (animated SVG) */}
@@ -271,8 +280,8 @@ export function BrandMediaSlot({
           cx="180"
           cy="180"
           r="164"
-          stroke="#FFFFFF"
-          strokeOpacity="0.22"
+          stroke={isLight ? '#0B2B4C' : '#FFFFFF'}
+          strokeOpacity={isLight ? '0.16' : '0.22'}
           strokeWidth="1"
           strokeDasharray="3 7"
           className="origin-center atlob-orbit-slow"
@@ -281,8 +290,8 @@ export function BrandMediaSlot({
           cx="180"
           cy="180"
           r="134"
-          stroke="#FFFFFF"
-          strokeOpacity="0.14"
+          stroke={isLight ? '#1E6B9E' : '#FFFFFF'}
+          strokeOpacity={isLight ? '0.18' : '0.14'}
           strokeWidth="1"
         />
         <circle
@@ -290,19 +299,25 @@ export function BrandMediaSlot({
           cy="180"
           r="106"
           stroke="#E5A924"
-          strokeOpacity="0.34"
+          strokeOpacity={isLight ? '0.52' : '0.34'}
           strokeWidth="1"
         />
-        <line x1="180" y1="8" x2="180" y2="26" stroke="#E5A924" strokeOpacity="0.75" strokeWidth="1.5" />
-        <line x1="180" y1="334" x2="180" y2="352" stroke="#E5A924" strokeOpacity="0.75" strokeWidth="1.5" />
-        <line x1="8" y1="180" x2="26" y2="180" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="1.5" />
-        <line x1="334" y1="180" x2="352" y2="180" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="1.5" />
+        <line x1="180" y1="8" x2="180" y2="26" stroke="#E5A924" strokeOpacity="0.85" strokeWidth="1.5" />
+        <line x1="180" y1="334" x2="180" y2="352" stroke="#E5A924" strokeOpacity="0.85" strokeWidth="1.5" />
+        <line x1="8" y1="180" x2="26" y2="180" stroke={isLight ? '#0B2B4C' : '#FFFFFF'} strokeOpacity="0.32" strokeWidth="1.5" />
+        <line x1="334" y1="180" x2="352" y2="180" stroke={isLight ? '#0B2B4C' : '#FFFFFF'} strokeOpacity="0.32" strokeWidth="1.5" />
       </svg>
 
       {/* Core Uploaded Official App Icon Emblem cropped cleanly inside dark squircle */}
       <div className="relative z-10 atlob-float flex flex-col items-center">
         {!appIconFailed ? (
-          <div className="w-40 h-40 sm:w-44 sm:h-44 rounded-[28px] overflow-hidden border border-white/15 bg-[#071E35] shadow-[0_22px_38px_rgba(4,16,30,0.42)]">
+          <div
+            className={`w-36 h-36 sm:w-40 sm:h-40 rounded-[28px] overflow-hidden bg-[#071E35] ${
+              isLight
+                ? 'border border-[#0B2B4C]/15 shadow-[0_22px_40px_rgba(11,43,76,0.22)]'
+                : 'border border-white/15 shadow-[0_22px_38px_rgba(4,16,30,0.42)]'
+            }`}
+          >
             <img
               src={BRAND_ASSETS.logoAppDark}
               alt="Isotipo oficial de ATLOB Consultores"
@@ -312,14 +327,22 @@ export function BrandMediaSlot({
             />
           </div>
         ) : (
-          <AtlobMarkSvg className="w-40 h-40 sm:w-44 sm:h-44" variant="color" animated />
+          <AtlobMarkSvg className="w-36 h-36 sm:w-40 sm:h-40" variant="color" animated />
         )}
 
         <div className="mt-4 text-center">
-          <p className="text-xs font-mono tracking-[0.22em] text-[#E5A924] uppercase">
+          <p
+            className={`text-xs font-mono font-semibold tracking-[0.22em] uppercase ${
+              isLight ? 'text-[#0B2B4C]' : 'text-[#E5A924]'
+            }`}
+          >
             ATLOB CONSULTORES
           </p>
-          <p className="mt-1 text-xs text-slate-200 tracking-wide">
+          <p
+            className={`mt-1 text-xs tracking-wide ${
+              isLight ? 'text-[#475569]' : 'text-slate-200'
+            }`}
+          >
             Orden · Trazabilidad · Control Técnico
           </p>
         </div>
