@@ -1,0 +1,6 @@
+{
+  "name": "ATLOB Consultores — Contabilidad, Tributación y Gestión Empresarial",
+  "description": "Estudio contable, tributario, laboral y de gestión empresarial en Huancayo con atención presencial coordinada y cobertura remota a todo el Perú.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
