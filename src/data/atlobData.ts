@@ -539,8 +539,8 @@ export interface LegalEntityInfo {
 
 export const LEGAL_ENTITY: LegalEntityInfo = {
   tradeName: 'ATLOB Consultores',
-  legalName: 'ATLOB CONSULTORES CONTABLES Y EMPRESARIALES',
-  ruc: '20612489512',
+  legalName: 'JOSEPH JIMMY MAYTA CARHUANCHO',
+  ruc: '10722364002',
   fiscalAddress: 'Huancayo, Junín – Atención presencial previa coordinación y remota a nivel nacional',
   city: 'Huancayo – Junín',
   country: 'Perú',

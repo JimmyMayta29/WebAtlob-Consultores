@@ -307,6 +307,8 @@ test('Frontend security, sanitization, Peruvian document/phone validation, and 1
 
 test('Peru Legal compliance (D.S. 016-2024-JUS, INDECOPI LEGAL_ENTITY) and conditional analytics rules hold', () => {
   assert.equal(LEGAL_ENTITY.tradeName, 'ATLOB Consultores');
+  assert.equal(LEGAL_ENTITY.legalName, 'JOSEPH JIMMY MAYTA CARHUANCHO');
+  assert.equal(LEGAL_ENTITY.ruc, '10722364002');
   assert.equal(LEGAL_ENTITY.responseDaysBusiness, 15);
   assert.ok(PRIVACY_SECTIONS.some((s) => s.title.includes('016-2024-JUS')));
   assert.ok(PRIVACY_SECTIONS.some((s) => s.body.includes('48 horas')));

@@ -120,32 +120,47 @@ export const ALL_ROUTES_MAP: Record<StaticAtlobRoute, RouteMeta> = {
   '/404': NOT_FOUND_ROUTE_META,
 };
 
-const KNOWN_BASE_PREFIXES = ['/WebAtlob-Consultores'];
+const KNOWN_BASE_PREFIXES = ['/WebAtlob-Consultores', '/webatlob-consultores'];
 
 function stripBasePrefix(pathname: string, baseUrl?: string): string {
   let path = pathname || '/';
 
   const candidates: string[] = [];
-  if (baseUrl && baseUrl !== '/') {
+  if (baseUrl && baseUrl !== '/' && baseUrl !== './') {
     candidates.push(baseUrl.replace(/\/+$/, ''));
   }
   const envBase =
     typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
       ? import.meta.env.BASE_URL
       : '/';
-  if (envBase && envBase !== '/') {
+  if (envBase && envBase !== '/' && envBase !== './') {
     candidates.push(envBase.replace(/\/+$/, ''));
   }
   candidates.push(...KNOWN_BASE_PREFIXES);
 
   for (const prefix of candidates) {
     if (!prefix) continue;
-    if (path === prefix || path === `${prefix}/`) {
+    if (path.toLowerCase() === prefix.toLowerCase() || path.toLowerCase() === `${prefix.toLowerCase()}/`) {
       return '/';
     }
-    if (path.startsWith(`${prefix}/`)) {
+    if (path.toLowerCase().startsWith(`${prefix.toLowerCase()}/`)) {
       path = path.slice(prefix.length);
-      break;
+      return path || '/';
+    }
+  }
+
+  // Automatic GitHub Pages repository subpath detection (e.g. https://<user>.github.io/<repo-name>/...)
+  if (
+    typeof window !== 'undefined' &&
+    window.location?.hostname?.endsWith('github.io')
+  ) {
+    const segments = path.split('/').filter(Boolean);
+    if (segments.length >= 1) {
+      const firstSegPath = `/${segments[0]}`;
+      if (!(firstSegPath in ALL_ROUTES_MAP) && segments[0] !== 'revista') {
+        const rest = segments.slice(1).join('/');
+        return rest ? `/${rest}` : '/';
+      }
     }
   }
 
@@ -187,7 +202,30 @@ export function buildRouteHref(
   route: AtlobRoute,
   baseUrl: string = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/'
 ): string {
-  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  let effectiveBase = baseUrl;
+
+  if (!effectiveBase || effectiveBase === './') {
+    if (
+      typeof window !== 'undefined' &&
+      window.location?.hostname?.endsWith('github.io')
+    ) {
+      const segments = window.location.pathname.split('/').filter(Boolean);
+      if (segments.length >= 1) {
+        const firstSegPath = `/${segments[0]}`;
+        if (!(firstSegPath in ALL_ROUTES_MAP) && segments[0] !== 'revista') {
+          effectiveBase = `/${segments[0]}/`;
+        } else {
+          effectiveBase = '/';
+        }
+      } else {
+        effectiveBase = '/';
+      }
+    } else {
+      effectiveBase = '/';
+    }
+  }
+
+  const normalizedBase = effectiveBase.endsWith('/') ? effectiveBase : `${effectiveBase}/`;
   if (route === '/') {
     return normalizedBase;
   }
