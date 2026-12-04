@@ -43,7 +43,7 @@ const EDITORIAL_KPIS: EditorialKpi[] = [
   {
     metric: '5 Sistemas',
     label: 'Ecosistema propio',
-    detail: 'Sync, Buzón, ERP, Sanciones Pro y Fiscal AI',
+    detail: 'Buzón, Sync, ERP, Panel y Planillas',
   },
   {
     metric: '100%',

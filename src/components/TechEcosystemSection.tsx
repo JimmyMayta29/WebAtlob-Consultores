@@ -1,19 +1,17 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowRight,
+  BarChart3,
   Bell,
   Check,
-  Cpu,
   Database,
-  FileCheck2,
   Layers,
   Play,
-  ShieldAlert,
   Sparkles,
+  Users,
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { EDITORIAL_PHOTOS, EditorialImage } from './EditorialImage';
 import type { AtlobRoute } from '../utils/routes';
 
 interface TechEcosystemSectionProps {
@@ -22,137 +20,156 @@ interface TechEcosystemSectionProps {
 }
 
 interface EcosystemSystem {
-  id: string;
+  id: 'buzon' | 'sync' | 'erp' | 'panel' | 'planillas';
   code: string;
   name: string;
+  versionBadge: string;
   role: string;
   description: string;
   benefits: [string, string];
-  photo: string;
-  photoAlt: string;
+  videoFile: string;
+  posterFile: string;
+  posterAlt: string;
   statusLabel: string;
   statusMetric: string;
   secondaryMetric: string;
   icon: typeof Bell;
 }
 
+function resolvePublicAssetUrl(relativePath: string): string {
+  const rawBase =
+    (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/';
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+  return `${base}${relativePath.replace(/^\/+/, '')}`;
+}
+
 const ECOSYSTEM_SYSTEMS: EcosystemSystem[] = [
   {
-    id: 'atlob-buzon',
+    id: 'buzon',
     code: '01',
     name: 'ATLOB Buzón',
-    role: 'Monitoreo preventivo SUNAT y SUNAFIL',
+    versionBadge: 'v1.8 · Windows',
+    role: 'Monitoreo masivo de Buzón SOL (SUNAT)',
     description:
-      'Supervisión continua de notificaciones electrónicas para clasificar alertas tributarias y laborales antes de cualquier vencimiento.',
+      'Monitoreo diario masivo de Buzón SOL (SUNAT) con clasificación de actos críticos, vista previa PDF integrada y descarga estructurada en ZIP por RUC y periodo.',
     benefits: [
-      'Revisión diaria de Buzón SOL y Casilla SUNAFIL',
-      'Escalamiento oportuno para descargos sustentados',
+      'Semáforo multi-RUC de salud SOL y alertas críticas',
+      'Bandeja unificada de Coactivas, Esquelas y descarga ZIP',
     ],
-    photo: EDITORIAL_PHOTOS.financialArchitecture,
-    photoAlt: 'Arquitectura institucional simbolizando vigilancia tributaria preventiva',
-    statusLabel: 'Buzón SOL · Casilla SUNAFIL',
+    videoFile: 'videos/atlob-buzon.mp4',
+    posterFile: 'posters/atlob-buzon.webp',
+    posterAlt: 'Interfaz real de ATLOB Buzón mostrando monitoreo multi-RUC de Buzón SOL',
+    statusLabel: 'v1.8 · Monitoreo SUNAT',
     statusMetric: 'Buzón SOL: 0 alertas vencidas',
-    secondaryMetric: 'Monitoreo activo por RUC',
+    secondaryMetric: 'Lectura masiva, PDF integrado y bitácora ZIP',
     icon: Bell,
   },
   {
-    id: 'atlob-sync',
+    id: 'sync',
     code: '02',
     name: 'ATLOB Sync',
-    role: 'Validación cruzada SIRE y comprobantes',
+    versionBadge: 'v2.0 · Windows',
+    role: 'Validación cruzada SIRE, CPE y Detracciones SPOT',
     description:
-      'Contraste estructurado entre comprobantes electrónicos, compras/ventas SIRE y conciliación bancaria antes del cierre mensual.',
+      'Descarga y validación masiva de propuestas SIRE (RVIE/RCE), bóveda XML/PDF/CDR, cruce automático de Detracciones SPOT y Pre-Liquidación PDT 621 en vivo.',
     benefits: [
-      'Cruce automatizado Compras / Ventas SIRE',
-      'Detección temprana de diferencias antes del PDT 621',
+      'Sincronización directa RCE/RVIE y bóveda XML/PDF/CDR',
+      'Cruce de Detracciones SPOT y Pre-Liquidación PDT 621',
     ],
-    photo: EDITORIAL_PHOTOS.auditAnalysis,
-    photoAlt: 'Panel financiero con métricas conciliadas en estación de trabajo ejecutiva',
-    statusLabel: 'Motor de Conciliación SIRE',
+    videoFile: 'videos/atlob-sync.mp4',
+    posterFile: 'posters/atlob-sync.webp',
+    posterAlt: 'Interfaz real de ATLOB Sync con propuestas SIRE, bóveda CPE y cruce SPOT',
+    statusLabel: 'v2.0 · Motor SIRE y SPOT',
     statusMetric: 'SIRE: 100% conciliado',
-    secondaryMetric: 'Cruce CPE vs. bancos sin brechas',
+    secondaryMetric: 'Bóveda CPE, SPOT y simulador PDT 621',
     icon: Database,
   },
   {
-    id: 'atlob-erp',
+    id: 'erp',
     code: '03',
     name: 'ATLOB ERP',
-    role: 'Repositorio y trazabilidad documental',
+    versionBadge: 'ERP 2026',
+    role: 'Contabilidad PCGE, SIRE 8.4/14.4 y EEFF NIIF',
     description:
-      'Archivo digital modular que centraliza constancias oficiales, estados financieros y expediente contable histórico por periodo.',
+      'Sistema contable y tributario de alta densidad: alta guiada multiempresa, compras y ventas conciliadas automáticamente con Libro Diario y Estados Financieros comparativos.',
     benefits: [
-      'Constancias ordenadas por RUC y periodo fiscal',
-      'Base lista para proyectos de Panel Ejecutivo BI',
+      'Compras (8.4) y Ventas (14.4) integradas al Libro Diario',
+      'Estados Financieros NIIF · Formato 3.1 SUNAT',
     ],
-    photo: EDITORIAL_PHOTOS.accountingDesk,
-    photoAlt: 'Escritorio corporativo con archivadores organizados y reportes ejecutivos',
-    statusLabel: 'Archivo Auditable de Constancias',
+    videoFile: 'videos/atlob-erp.mp4',
+    posterFile: 'posters/atlob-erp.webp',
+    posterAlt: 'Interfaz real de ATLOB ERP mostrando libros contables PCGE y Estados Financieros',
+    statusLabel: 'ERP 2026 · PCGE y NIIF',
     statusMetric: 'Archivo ERP: 12/12 periodos al día',
-    secondaryMetric: 'Constancias SIRE · PDT · PLAME',
+    secondaryMetric: 'SIRE 8.4/14.4 · Libro Diario · EEFF NIIF',
     icon: Layers,
   },
   {
-    id: 'atlob-sanciones',
+    id: 'panel',
     code: '04',
-    name: 'ATLOB Sanciones Pro 2026',
-    role: 'Cálculo de gradualidad y contingencias',
+    name: 'ATLOB Panel',
+    versionBadge: 'Web SaaS',
+    role: 'Control operativo y CRM para estudios contables',
     description:
-      'Motor normativo interno para simular multas, rebajas por gradualidad e intereses referenciales antes de regularizar periodos.',
+      'Centro de mando para estudios contables: distribución de carga laboral, vencimientos por dígito RUC, KPIs del equipo, biblioteca documental por cliente y pipeline comercial.',
     benefits: [
-      'Simulación comparativa de rebajas por gradualidad',
-      'Criterio cuantitativo antes de rectificar ante SUNAT',
+      'Seguimiento mensual de SIRE y PDT 621 por dígito RUC 0–9',
+      'KPIs del equipo, cronómetro en vivo y biblioteca documental',
     ],
-    photo: EDITORIAL_PHOTOS.boardroomAdvisory,
-    photoAlt: 'Directivos revisando cálculos tributarios y estrategia de regularización',
-    statusLabel: 'Simulador Tributario 2026',
-    statusMetric: 'UIT 2026: S/ 5,500',
-    secondaryMetric: 'Cálculo de gradualidad verificado',
-    icon: ShieldAlert,
+    videoFile: 'videos/atlob-panel.mp4',
+    posterFile: 'posters/atlob-panel.webp',
+    posterAlt: 'Interfaz real de ATLOB Panel con control de vencimientos por RUC y KPIs',
+    statusLabel: 'Web SaaS · Control Operativo',
+    statusMetric: 'Panel: Trazabilidad por RUC 0–9',
+    secondaryMetric: 'Supervisión, carga laboral y CRM Kanban',
+    icon: BarChart3,
   },
   {
-    id: 'atlob-fiscal-ai',
+    id: 'planillas',
     code: '05',
-    name: 'ATLOB Fiscal AI',
-    role: 'Asistencia analítica supervisada',
+    name: 'ATLOB Planillas',
+    versionBadge: 'Multi-Empresa 2026',
+    role: 'Planillas multiempresa, boletas y exportación PLAME',
     description:
-      'Apoyo interno de contraste normativo y consistencia documental que agiliza revisiones siempre bajo filtro de contadores colegiados.',
+      'Gestión integral de planillas multiempresa (General, MYPE y Construcción Civil) con Tabla 22 editable, importador TXT de 4ta Categoría, boletas D.S. 001-98-TR y exportación PLAME.',
     benefits: [
-      'Revisión preliminar acelerada de expedientes',
-      'Validación final obligatoria por equipo colegiado',
+      'Tabla 22 multiempresa y boletas oficiales D.S. 001-98-TR',
+      'Importador 4ta Categoría y exportación .rem / .jor / PLAME',
     ],
-    photo: EDITORIAL_PHOTOS.executiveStrategy,
-    photoAlt: 'Oficina ejecutiva contemporánea para análisis normativo y estratégico',
-    statusLabel: 'Contraste Normativo Asistido',
-    statusMetric: 'Fiscal AI: Revisión colegiada activa',
-    secondaryMetric: 'Criterio técnico humano al cierre',
-    icon: Cpu,
+    videoFile: 'videos/atlob-planillas.mp4',
+    posterFile: 'posters/atlob-planillas.webp',
+    posterAlt: 'Interfaz real de ATLOB Planillas con cálculo Tabla 22 y exportación PLAME',
+    statusLabel: 'Multi-Empresa · PLAME y T-Registro',
+    statusMetric: 'PLAME / T-Registro: Validación 100%',
+    secondaryMetric: 'General, MYPE y Construcción Civil',
+    icon: Users,
   },
 ];
 
 const WORKFLOW_MODAL_STEPS = [
   {
     step: '01',
-    title: 'Acceso seguro con usuario secundario',
+    title: 'Monitoreo preventivo (ATLOB Buzón)',
     detail:
-      'Configuramos permisos acotados sin solicitar tu Clave SOL principal y activamos el calendario por último dígito de RUC.',
+      'Operamos con usuario secundario autorizado (sin solicitar Clave SOL principal) y vigilamos diariamente notificaciones y actos críticos multi-RUC.',
   },
   {
     step: '02',
-    title: 'Validación cruzada (ATLOB Sync + Buzón)',
+    title: 'Validación SIRE y SPOT (ATLOB Sync)',
     detail:
-      'Contrastamos comprobantes electrónicos SIRE, movimientos bancarios y notificaciones de SUNAT/SUNAFIL para identificar brechas.',
+      'Contrastamos propuestas RCE/RVIE, bóveda XML/PDF/CDR y detracciones SPOT para elaborar la pre-liquidación PDT 621 sin brechas.',
   },
   {
     step: '03',
-    title: 'Simulación y pre-liquidación (Sanciones Pro + criterio técnico)',
+    title: 'Contabilidad y planillas (ATLOB ERP + Planillas)',
     detail:
-      'Evaluamos impuestos, gradualidad aplicable si hay regularización y compartimos el preliminar antes de cualquier envío oficial.',
+      'Integramos Compras 8.4, Ventas 14.4, Libro Diario, Estados Financieros NIIF y planillas multiempresa con exportación validada para PLAME.',
   },
   {
     step: '04',
-    title: 'Presentación y archivo auditable (ATLOB ERP)',
+    title: 'Control y trazabilidad (ATLOB Panel)',
     detail:
-      'Declaramos con conformidad previa y entregamos constancias verificables organizadas por periodo para control gerencial.',
+      'Supervisamos vencimientos por último dígito de RUC, carga operativa y entrega de constancias verificables organizadas por periodo.',
   },
 ];
 
@@ -163,22 +180,27 @@ export function TechEcosystemSection({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAutoPaused, setIsAutoPaused] = useState(false);
   const [workflowModalOpen, setWorkflowModalOpen] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const activeSystem = ECOSYSTEM_SYSTEMS[activeIndex];
+  const activePosterUrl = resolvePublicAssetUrl(activeSystem.posterFile);
+  const activeVideoUrl = resolvePublicAssetUrl(activeSystem.videoFile);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
 
   // Discreet auto-cycle that pauses on interaction or prefers-reduced-motion
   useEffect(() => {
-    if (isAutoPaused || workflowModalOpen) return;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
+    if (isAutoPaused || workflowModalOpen || prefersReducedMotion) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % ECOSYSTEM_SYSTEMS.length);
     }, 5200);
 
     return () => window.clearInterval(timer);
-  }, [isAutoPaused, workflowModalOpen]);
+  }, [isAutoPaused, workflowModalOpen, prefersReducedMotion]);
 
   useEffect(() => {
     if (!workflowModalOpen) return;
@@ -210,7 +232,7 @@ export function TechEcosystemSection({
             <div className="flex items-center gap-3 mb-4">
               <span className="h-[2px] w-8 bg-[#E5A924]" aria-hidden="true" />
               <p className="text-xs font-semibold tracking-[0.16em] text-[#1E6B9E] uppercase">
-                Suite Operativa Interna · 5 Sistemas
+                Suite Operativa Propia · 5 Sistemas
               </p>
             </div>
             <h2
@@ -318,37 +340,55 @@ export function TechEcosystemSection({
             })}
           </div>
 
-          {/* Right Column (7 cols): Dynamic Visual Stage */}
+          {/* Right Column (7 cols): Real System Poster Stage + Direct Reference Video Trigger */}
           <div id="tech-ecosystem-stage" role="tabpanel" className="lg:col-span-7">
             <motion.div
               key={activeSystem.id}
               initial={{ opacity: 0.25, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="rounded-3xl bg-[#F2F7FB]/80 overflow-hidden shadow-[0_24px_60px_rgba(11,43,76,0.06)]"
             >
-              {/* Modern Editorial Visual Composition with Animated Live-Status Bar */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden">
-                <EditorialImage
-                  src={activeSystem.photo}
-                  alt={activeSystem.photoAlt}
-                  priority
-                  className="w-full h-full"
-                  imgClassName="scale-[1.01]"
-                  overlayClassName="bg-gradient-to-t from-[#08243E]/85 via-[#0B2B4C]/35 to-[#0B2B4C]/10"
+              {/* Real System Screenshot Preview with Click-to-Play Reference Video */}
+              <div
+                onClick={() => setWorkflowModalOpen(true)}
+                className="relative aspect-[16/9] w-full overflow-hidden bg-[#08243E] cursor-pointer group"
+              >
+                <img
+                  src={activePosterUrl}
+                  alt={activeSystem.posterAlt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#08243E]/90 via-[#08243E]/30 to-[#08243E]/55"
+                  aria-hidden="true"
                 />
 
                 {/* Top minimal system label */}
-                <div className="absolute top-5 left-6 right-6 flex items-center justify-between text-[11px] font-mono text-white/90">
-                  <span className="uppercase tracking-[0.14em] text-[#E5A924] font-semibold">
+                <div className="absolute top-4 sm:top-5 left-5 sm:left-6 right-5 sm:right-6 flex items-center justify-between text-[11px] font-mono text-white/95 gap-3">
+                  <span className="uppercase tracking-[0.14em] text-[#E5A924] font-semibold truncate">
                     {activeSystem.code} · {activeSystem.name}
                   </span>
-                  <span className="tabular-nums opacity-85">{activeSystem.statusLabel}</span>
+                  <span className="tabular-nums opacity-90 shrink-0">
+                    {activeSystem.statusLabel}
+                  </span>
                 </div>
 
-                {/* Sleek Minimalist Status Micro-Indicator Overlay */}
-                <div className="absolute bottom-5 left-6 right-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-                  <div className="rounded-2xl bg-[#08243E]/85 backdrop-blur-md px-4 py-3 text-white">
+                {/* Centered Play Hint */}
+                <div
+                  className="absolute inset-0 flex items-center justify-center pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#E5A924]/95 text-[#08243E] shadow-[0_12px_32px_rgba(8,36,62,0.45)] group-hover:scale-105 transition-transform">
+                    <Play className="w-6 h-6 fill-current ml-0.5" />
+                  </span>
+                </div>
+
+                {/* Bottom Status Micro-Indicator Overlay */}
+                <div className="absolute bottom-4 sm:bottom-5 left-5 sm:left-6 right-5 sm:right-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+                  <div className="rounded-2xl bg-[#08243E]/88 backdrop-blur-md px-4 py-2.5 text-white border border-white/10">
                     <p className="font-mono text-xs sm:text-sm font-semibold text-[#E5A924] tabular-nums">
                       {activeSystem.statusMetric}
                     </p>
@@ -359,12 +399,15 @@ export function TechEcosystemSection({
 
                   <button
                     type="button"
-                    onClick={() => setWorkflowModalOpen(true)}
-                    aria-label="Reproducir vista del flujo operativo ATLOB"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#E5A924] text-[#08243E] hover:bg-[#F0BC44] px-4 py-2.5 text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer whitespace-nowrap"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setWorkflowModalOpen(true);
+                    }}
+                    aria-label={`Reproducir video referencial de ${activeSystem.name}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#E5A924] text-[#08243E] hover:bg-[#F0BC44] px-4 py-2.5 text-xs font-bold transition-colors self-start sm:self-auto cursor-pointer whitespace-nowrap shadow-sm"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                    <span>Ver flujo operativo</span>
+                    <span>Ver video referencial</span>
                   </button>
                 </div>
               </div>
@@ -372,9 +415,14 @@ export function TechEcosystemSection({
               {/* Concise Summary + 2 Key Benefits + Direct Modal Trigger */}
               <div className="p-7 sm:p-9 space-y-6">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#08243E]">
-                    {activeSystem.name}
-                  </h3>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#08243E]">
+                      {activeSystem.name}
+                    </h3>
+                    <span className="inline-flex items-center rounded-full bg-white border border-[#0B2B4C]/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1E6B9E]">
+                      {activeSystem.versionBadge}
+                    </span>
+                  </div>
                   <p className="mt-2 text-sm sm:text-base text-[#334155] leading-relaxed">
                     {activeSystem.description}
                   </p>
@@ -400,11 +448,11 @@ export function TechEcosystemSection({
                     className="inline-flex items-center gap-2.5 rounded-full bg-[#0B2B4C] text-white hover:bg-[#1E6B9E] transition-colors px-5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap"
                   >
                     <Play className="w-3.5 h-3.5 text-[#E5A924] fill-[#E5A924]" aria-hidden="true" />
-                    <span>Ver flujo operativo</span>
+                    <span>Ver video y flujo operativo</span>
                   </button>
 
                   <span className="text-xs text-[#475569]">
-                    Aplicado según alcance contratado · BI a medida por proyecto
+                    Suite ATLOB · Disponible en servicio o licencia
                   </span>
                 </div>
               </div>
@@ -413,97 +461,110 @@ export function TechEcosystemSection({
         </div>
       </div>
 
-      {/* Interactive Workflow Modal (Ready for 16:9 Explanatory Video + Step-by-Step Traceability) */}
+      {/* Interactive Workflow Modal with Real Reference Videos for All 5 Updated Systems */}
       <AnimatePresence>
         {workflowModalOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.2 }}
             onClick={() => setWorkflowModalOpen(false)}
             role="dialog"
             aria-modal="true"
             aria-labelledby="workflow-modal-title"
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#08243E]/60 backdrop-blur-xs overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#08243E]/65 backdrop-blur-xs overflow-y-auto"
           >
             <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
+              initial={{ opacity: 0, y: 14, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.98 }}
-              transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-3xl rounded-3xl bg-white shadow-[0_28px_70px_rgba(8,36,62,0.34)] overflow-hidden my-auto"
             >
               {/* Modal Header */}
               <div className="px-6 sm:px-8 py-5 border-b border-[#0B2B4C]/8 flex items-center justify-between gap-4 bg-[#F2F7FB]">
-                <div>
+                <div className="min-w-0">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1E6B9E]">
-                    Flujo Operativo ATLOB · Trazabilidad y Regularización
+                    Video Referencial · {activeSystem.code} {activeSystem.name}
                   </p>
                   <h3
                     id="workflow-modal-title"
-                    className="mt-1 text-lg sm:text-xl font-bold text-[#08243E]"
+                    className="mt-1 text-lg sm:text-xl font-bold text-[#08243E] truncate"
                   >
-                    Del levantamiento inicial a las constancias verificables
+                    {activeSystem.role}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setWorkflowModalOpen(false)}
-                  aria-label="Cerrar modal de flujo de trabajo"
+                  aria-label="Cerrar modal de video y flujo operativo"
                   className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white text-[#0B2B4C] hover:bg-[#0B2B4C] hover:text-white transition-colors cursor-pointer shrink-0 shadow-xs"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-6 max-h-[78vh] overflow-y-auto">
-                {/* 16:9 Explanatory Video Ready Container */}
-                <div className="aspect-video w-full rounded-2xl bg-[#08243E] p-6 sm:p-8 text-white flex flex-col justify-between relative overflow-hidden">
-                  <div
-                    className="absolute inset-0 pointer-events-none"
-                    style={{
-                      background:
-                        'radial-gradient(circle at 85% 20%, rgba(30, 107, 158, 0.45) 0%, rgba(8, 36, 62, 0.94) 70%)',
-                    }}
-                    aria-hidden="true"
-                  />
-                  <div className="relative z-10 flex items-center justify-between text-xs font-mono text-slate-300">
-                    <span className="inline-flex items-center gap-2 text-[#E5A924]">
-                      <FileCheck2 className="w-4 h-4" aria-hidden="true" />
-                      ESPACIO 16:9 PREPARADO PARA VIDEO EXPLICATIVO
-                    </span>
-                    <span className="tabular-nums">ATLOB 2026</span>
-                  </div>
-
-                  <div className="relative z-10 max-w-xl">
-                    <p className="text-xl sm:text-2xl font-bold leading-snug text-white">
-                      Circuito verificado en 4 etapas con usuarios secundarios y respaldo por periodo.
-                    </p>
-                    <p className="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
-                      Cuando incorpores el archivo MP4/WebM institucional 16:9, este contenedor
-                      reproducirá el video explicativo respetando{' '}
-                      <span className="font-mono text-[#E5A924]">prefers-reduced-motion</span> y{' '}
-                      <span className="font-mono text-[#E5A924]">prefers-reduced-data</span>.
-                    </p>
-                  </div>
-
-                  <div className="relative z-10 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono text-slate-300">
-                    <span>ATLOB Buzón</span>
-                    <span>·</span>
-                    <span>ATLOB Sync</span>
-                    <span>·</span>
-                    <span>ATLOB ERP</span>
-                    <span>·</span>
-                    <span>Sanciones Pro 2026</span>
-                    <span>·</span>
-                    <span>Fiscal AI</span>
-                  </div>
+              <div className="p-6 sm:p-8 space-y-5 max-h-[80vh] overflow-y-auto">
+                {/* Interactive System Switcher Pills for All 5 Videos */}
+                <div
+                  role="tablist"
+                  aria-label="Seleccionar video referencial del sistema ATLOB"
+                  className="flex flex-wrap items-center gap-2"
+                >
+                  {ECOSYSTEM_SYSTEMS.map((sys, idx) => {
+                    const selected = idx === activeIndex;
+                    return (
+                      <button
+                        key={sys.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        onClick={() => setActiveIndex(idx)}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          selected
+                            ? 'bg-[#0B2B4C] text-white shadow-xs'
+                            : 'bg-[#F2F7FB] text-[#334155] hover:bg-[#0B2B4C]/10 hover:text-[#08243E]'
+                        }`}
+                      >
+                        <span
+                          className={`font-mono text-[10px] ${
+                            selected ? 'text-[#E5A924]' : 'text-[#1E6B9E]'
+                          }`}
+                        >
+                          {sys.code}
+                        </span>
+                        <span>{sys.name}</span>
+                      </button>
+                    );
+                  })}
                 </div>
 
-                {/* Step-by-Step Regularization & Traceability Breakdown */}
-                <ol className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Real 16:9 Reference Video Player */}
+                <div className="aspect-video w-full rounded-2xl bg-[#08243E] overflow-hidden relative shadow-[0_14px_36px_rgba(8,36,62,0.18)]">
+                  <video
+                    key={activeSystem.id}
+                    src={activeVideoUrl}
+                    poster={activePosterUrl}
+                    controls
+                    autoPlay={!prefersReducedMotion}
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-contain bg-[#08243E]"
+                  >
+                    Tu navegador no soporta la reproducción de video HTML5.
+                  </video>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                  <strong className="text-[#08243E]">{activeSystem.name}:</strong>{' '}
+                  {activeSystem.description}
+                </p>
+
+                {/* Step-by-Step Operational Flow Breakdown */}
+                <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {WORKFLOW_MODAL_STEPS.map((item) => (
                     <li key={item.step} className="rounded-2xl bg-[#F2F7FB] p-4">
                       <span className="font-mono text-xs font-bold text-[#1E6B9E] tabular-nums">
@@ -523,13 +584,23 @@ export function TechEcosystemSection({
                     <Sparkles className="w-3.5 h-3.5 text-[#1E6B9E] shrink-0" aria-hidden="true" />
                     <span>Puedes iniciar con un Diagnóstico Express desde S/ 35.</span>
                   </p>
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => setWorkflowModalOpen(false)}
                       className="px-4 py-2 rounded-full bg-[#F2F7FB] text-xs font-semibold text-[#0B2B4C] hover:bg-[#0B2B4C]/10 transition-colors cursor-pointer"
                     >
                       Cerrar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setWorkflowModalOpen(false);
+                        onNavigate?.('/software');
+                      }}
+                      className="px-4 py-2 rounded-full border border-[#0B2B4C]/20 text-xs font-semibold text-[#0B2B4C] hover:bg-[#F2F7FB] transition-colors cursor-pointer"
+                    >
+                      Ver planes de Software
                     </button>
                     <button
                       type="button"
