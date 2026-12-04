@@ -8,7 +8,7 @@ import { DiagnosticsSection } from './components/DiagnosticsSection';
 import { TechEcosystemSection } from './components/TechEcosystemSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ServicesFaqSection } from './components/ServicesFaqSection';
-import { ExecutiveDashboardSection } from './components/ExecutiveDashboardSection';
+import { SoftwareHubSection } from './components/SoftwareHubSection';
 import { MethodologySection } from './components/MethodologySection';
 import { QuickQuoteSection } from './components/QuickQuoteSection';
 import { RevistaSection } from './components/RevistaSection';
@@ -21,7 +21,7 @@ import { CookieBanner } from './components/CookieBanner';
 import { EditorialImage } from './components/EditorialImage';
 import { Footer } from './components/Footer';
 import { AtlobColorIsotipo } from './components/AtlobLogo';
-import { WHATSAPP_DISPLAY } from './data/atlobData';
+import { WHATSAPP_DISPLAY, type SoftwareStationId } from './data/atlobData';
 import { REVISTA_ARTICLES } from './data/revistaData';
 import { buildGeneralOrientationUrl } from './utils/atlobLogic';
 import { findArticleBySlug } from './utils/revistaLogic';
@@ -30,6 +30,7 @@ import {
   buildRouteHref,
   extractRevistaSlug,
   getRouteMeta,
+  isLegacyPanelPath,
   normalizeRoutePath,
   type AtlobRoute,
 } from './utils/routes';
@@ -46,12 +47,41 @@ export default function App({ initialPath = '/' }: AppProps) {
     return normalizeRoutePath(initialPath);
   });
 
+  const [softwareInitialStation, setSoftwareInitialStation] = useState<
+    SoftwareStationId | undefined
+  >(() => {
+    if (typeof window !== 'undefined') {
+      return isLegacyPanelPath(window.location.pathname, import.meta.env?.BASE_URL)
+        ? 'panel-bi'
+        : undefined;
+    }
+    return isLegacyPanelPath(initialPath) ? 'panel-bi' : undefined;
+  });
+
   const [preselectedNeedId, setPreselectedNeedId] = useState<string | undefined>(undefined);
   const [routeTransitioning, setRouteTransitioning] = useState(false);
+
+  // Redirect legacy /panel visits cleanly to /software with Panel Ejecutivo BI selected
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (isLegacyPanelPath(window.location.pathname, import.meta.env?.BASE_URL)) {
+      setSoftwareInitialStation('panel-bi');
+      const targetHref = buildRouteHref('/software', import.meta.env?.BASE_URL);
+      window.history.replaceState({}, '', targetHref);
+    }
+  }, []);
 
   // Sync browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
+      if (isLegacyPanelPath(window.location.pathname, import.meta.env?.BASE_URL)) {
+        setSoftwareInitialStation('panel-bi');
+        setCurrentRoute('/software');
+        const targetHref = buildRouteHref('/software', import.meta.env?.BASE_URL);
+        window.history.replaceState({}, '', targetHref);
+        return;
+      }
+      setSoftwareInitialStation(undefined);
       setCurrentRoute(normalizeRoutePath(window.location.pathname, import.meta.env?.BASE_URL));
     };
     window.addEventListener('popstate', onPopState);
@@ -69,6 +99,9 @@ export default function App({ initialPath = '/' }: AppProps) {
   }, [currentRoute]);
 
   const navigateTo = (targetRoute: AtlobRoute) => {
+    if (targetRoute !== '/software') {
+      setSoftwareInitialStation(undefined);
+    }
     if (targetRoute === currentRoute) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -115,9 +148,10 @@ export default function App({ initialPath = '/' }: AppProps) {
         );
       case '/revista':
         return <RevistaSection onNavigate={navigateTo} />;
-      case '/panel':
+      case '/software':
         return (
-          <ExecutiveDashboardSection
+          <SoftwareHubSection
+            initialStationId={softwareInitialStation}
             onRequestProjectQuote={() => handleRequestQuoteForNeed('panel')}
           />
         );

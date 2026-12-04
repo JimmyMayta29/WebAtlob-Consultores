@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://atlobconsultores.pe/sitemap.xml
+Sitemap: https://atlobconsultores.com/sitemap.xml

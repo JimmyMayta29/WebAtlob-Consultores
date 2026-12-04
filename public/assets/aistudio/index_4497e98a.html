@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATLOB Software · Ecosistema Propio — Seis soluciones conectadas</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --atlob-navy: #0B2B4C;
+      --atlob-steel: #1E6B9E;
+      --atlob-gold: #E5A924;
+      --atlob-ice: #F2F7FB;
+      --atlob-cream: #FEF8E7;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(202, 228, 248, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 92% 72%, rgba(254, 240, 205, 0.65) 0%, transparent 44%),
+        linear-gradient(180deg, #F5F9FD 0%, #FFFFFF 48%, #FAFBFD 100%);
+      color: var(--atlob-navy);
+      min-height: 100vh;
+    }
+
+    .font-serif-italic {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 64px -20px rgba(11, 43, 76, 0.11),
+        0 2px 8px rgba(11, 43, 76, 0.04);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.45s ease,
+                  box-shadow 0.45s ease,
+                  color 0.35s ease;
+    }
+
+    .glass-card.dark-mode {
+      background:
+        radial-gradient(circle at 88% 15%, rgba(30, 107, 158, 0.35) 0%, transparent 48%),
+        radial-gradient(circle at 12% 88%, rgba(229, 169, 36, 0.16) 0%, transparent 44%),
+        linear-gradient(145deg, #071D35 0%, #0B2B4C 55%, #0F355B 100%);
+      border-color: rgba(229, 169, 36, 0.32);
+      box-shadow:
+        0 30px 70px -18px rgba(7, 29, 53, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      color: #F8FAFC;
+    }
+
+    .bento-tile {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bento-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(30, 107, 158, 0.45);
+      background-color: #F8FBFE;
+    }
+
+    .bento-tile.active {
+      border-color: #0B2B4C;
+      background: linear-gradient(135deg, #F4F9FD 0%, #FFFFFF 100%);
+      box-shadow: 0 10px 24px -12px rgba(11, 43, 76, 0.22);
+    }
+
+    .video-fade {
+      transition: opacity 0.28s ease;
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .live-dot {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    .rotator-text {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .rotator-text.switching {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1E6B9E]/20 selection:text-[#0B2B4C]">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <!-- Encabezado Editorial -->
+    <header class="text-center max-w-3xl mx-auto mb-9">
+      <div class="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#1E6B9E] mb-3.5">
+        <span class="w-7 h-[1.5px] bg-[#E5A924] rounded-full"></span>
+        <span>ATLOB Software · Ecosistema Propio</span>
+        <span class="w-7 h-[1.5px] bg-[#E5A924] rounded-full"></span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0B2B4C] leading-[1.12] mb-3.5">
+        Seis soluciones<br class="hidden sm:inline" />
+        conectadas en un <span class="font-serif-italic font-semibold text-[#1E6B9E]">flujo vivo</span><span class="text-[#0B2B4C]">.</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+        Desde el monitoreo diario de Buzón SOL y sincronización SIRE hasta gestión del estudio, planillas, ERP contable y desarrollo de sistemas a medida.
+      </p>
+    </header>
+
+    <!-- Stepper Superior 01 - 06 -->
+    <nav aria-label="Estaciones del ecosistema ATLOB" class="relative max-w-4xl mx-auto mb-8 px-1">
+      <!-- Línea base conectora (desktop) -->
+      <div class="hidden sm:block absolute top-5 left-10 right-10 h-[1.5px] bg-slate-200/90 -z-10">
+        <div id="stepper-progress" class="h-full bg-gradient-to-r from-[#0B2B4C] to-[#E5A924] transition-all duration-500 ease-out" style="width: 0%;"></div>
+      </div>
+
+      <ol id="stepper-list" class="grid grid-cols-3 sm:grid-cols-6 gap-y-4 gap-x-2">
+        <!-- Renderizado dinámicamente -->
+      </ol>
+    </nav>
+
+    <!-- Tarjeta Principal Interactiva (Vitrina Bento + Cierre Dark) -->
+    <section id="showcase-card" class="glass-card rounded-[28px] p-5 sm:p-8 lg:p-9 relative overflow-hidden">
+      <!-- Barra superior de estación -->
+      <div id="card-topbar" class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-200/75 text-[11px] sm:text-xs">
+        <div class="flex items-center gap-2 font-semibold tracking-[0.14em] uppercase">
+          <span id="station-label" class="text-[#1E6B9E]">ESTACIÓN 01 / 06 · VIGILAR</span>
+        </div>
+        <div id="hint-label" class="text-slate-400 font-medium hidden md:flex items-center gap-1.5">
+          <i data-lucide="mouse" class="w-3.5 h-3.5"></i>
+          <span>Haz scroll sobre el cuadro o usa ← → para cambiar de aplicativo</span>
+        </div>
+      </div>
+
+      <!-- Contenedor Dinámico: Estaciones 01 - 05 (Software con Video + Bento) -->
+      <div id="software-view" class="fade-in-up">
+        <!-- Identidad de la herramienta -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span id="app-status" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                DISPONIBLE
+              </span>
+              <span id="app-meta" class="text-xs font-medium text-slate-500">
+                v1.8 · Escritorio Windows · Monitoreo
+              </span>
+            </div>
+            <h2 id="app-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B2B4C]">
+              ATLOB Buzón
+            </h2>
+            <p id="app-desc" class="text-sm text-slate-600 mt-1.5 max-w-2xl leading-relaxed">
+              Monitoreo diario masivo de Buzón SOL (SUNAT) con clasificación de actos críticos, vista previa PDF integrada y descarga estructurada en ZIP.
+            </p>
+          </div>
+
+          <!-- Indicador compacto de acceso -->
+          <div class="hidden lg:flex items-center gap-2 text-xs text-slate-500 bg-slate-50 border border-slate-200/80 px-3 py-1.5 rounded-full shrink-0">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#1E6B9E]"></i>
+            <span id="app-url-badge" class="font-mono text-[11px] text-slate-600">atlobconsultores.pe/app/buzon</span>
+          </div>
+        </div>
+
+        <!-- Vitrina Bento: 70% Video Protagonista + 30% Tarjetas de Módulos -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch mb-7">
+          <!-- Marco de Ventana con Video Real (8 cols ~67%) -->
+          <div class="lg:col-span-8 flex flex-col rounded-2xl border border-slate-200/90 bg-slate-50/70 shadow-sm overflow-hidden">
+            <!-- Chrome superior de ventana -->
+            <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-white border-b border-slate-200/80">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>
+                </div>
+                <span class="h-3.5 w-[1px] bg-slate-200"></span>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0B2B4C] truncate">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot shrink-0"></span>
+                  <span id="video-chapter-pill" class="truncate">Demo real · Cartera Multi-RUC</span>
+                </span>
+              </div>
+
+              <!-- Controles limpios -->
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btn-play-pause" type="button" title="Pausar o reanudar" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-[#0B2B4C] hover:bg-slate-100 transition">
+                  <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+                  <span class="hidden sm:inline" id="play-pause-text">Pausa</span>
+                </button>
+                <button id="btn-speed" type="button" title="Cambiar velocidad" class="px-2 py-1 rounded-lg text-[11px] font-bold text-[#1E6B9E] bg-[#F2F7FB] hover:bg-[#E2EFF9] transition">
+                  1x
+                </button>
+                <button id="btn-fullscreen" type="button" title="Ampliar demo" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-white bg-[#0B2B4C] hover:bg-[#133D66] transition">
+                  <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                  <span class="hidden sm:inline">Ampliar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Contenedor de Video -->
+            <div class="relative bg-slate-900/5 aspect-[16/10] w-full flex items-center justify-center overflow-hidden">
+              <video
+                id="main-video"
+                class="w-full h-full object-contain bg-white video-fade"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+
+              <!-- Barra de progreso inferior del video -->
+              <div class="absolute bottom-0 left-0 right-0 h-1 bg-slate-200/80">
+                <div id="video-progress-bar" class="h-full bg-gradient-to-r from-[#1E6B9E] to-[#E5A924] transition-all duration-150" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Bento de 3 Módulos Clave (4 cols ~33%) -->
+          <div class="lg:col-span-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Explora en el video</span>
+              <span id="video-timecode" class="text-[11px] font-mono text-slate-400">0:00</span>
+            </div>
+            <div id="bento-chapters" class="flex flex-col gap-3 flex-1 justify-center">
+              <!-- 3 tarjetas Bento generadas dinámicamente -->
+            </div>
+          </div>
+        </div>
+
+        <!-- CTAs de la herramienta -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+          <a id="cta-primary" href="#contacto" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-[#0B2B4C] hover:bg-[#143D69] text-white text-sm font-semibold shadow-md shadow-[#0B2B4C]/15 transition">
+            <span id="cta-primary-label">Acceder a ATLOB Buzón</span>
+            <span class="w-6 h-6 rounded-full bg-[#E5A924] text-[#0B2B4C] inline-flex items-center justify-center">
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+            </span>
+          </a>
+
+          <a id="cta-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white text-sm font-semibold shadow-md shadow-emerald-500/15 transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Consultar por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contenedor Dinámico: Estación 06 (Sistemas a Medida — Contraste Institucional Dark) -->
+      <div id="custom-view" class="hidden fade-in-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-7">
+          <!-- Izquierda: Propuesta Dinámica + Escenarios Interactivos -->
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5A924]/15 border border-[#E5A924]/40 text-[#F7C95C] text-[11px] font-bold tracking-wider uppercase mb-3.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Ingeniería Contable &amp; Software a Medida</span>
+              </div>
+
+              <!-- Titular rotativo dinámico -->
+              <div class="min-h-[82px] sm:min-h-[88px] mb-3">
+                <p id="rotator-question" class="rotator-text text-sm sm:text-base font-medium text-sky-200/90 mb-1">
+                  ¿Concilias 10 hojas de Excel cada mes?
+                </p>
+                <h2 id="rotator-answer" class="rotator-text text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+                  Lo convertimos en tu propio sistema.
+                </h2>
+              </div>
+
+              <p class="text-sm text-slate-300 leading-relaxed mb-5 max-w-xl">
+                Diseñamos herramientas propias conectadas a tus reglas tributarias, bancos, puntos de venta y ERP. Sin licencias rígidas ni procesos manuales repetitivos.
+              </p>
+
+              <!-- Selector de 3 Escenarios Reales -->
+              <div class="mb-4">
+                <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-2.5">
+                  Selecciona un caso para ver la arquitectura
+                </span>
+                <div id="custom-scenario-tabs" class="flex flex-wrap gap-2">
+                  <!-- Botones generados por JS -->
+                </div>
+              </div>
+
+              <!-- Diagrama de Flujo Dinámico en Texto (3 pasos) -->
+              <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-4 sm:p-5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+                  <div class="rounded-xl bg-white/[0.05] border border-white/10 p-3">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">01 · Entrada actual</div>
+                    <div id="flow-input" class="text-xs sm:text-[13px] font-semibold text-white leading-snug"></div>
+                  </div>
+                  <div class="rounded-xl bg-[#1E6B9E]/25 border border-[#38BDF8]/30 p-3">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1">02 · Motor ATLOB</div>
+                    <div id="flow-engine" class="text-xs sm:text-[13px] font-semibold text-white leading-snug"></div>
+                  </div>
+                  <div class="rounded-xl bg-[#E5A924]/15 border border-[#E5A924]/40 p-3">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-[#F7C95C] mb-1">03 · Resultado</div>
+                    <div id="flow-output" class="text-xs sm:text-[13px] font-semibold text-white leading-snug"></div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-3.5 pt-3 border-t border-white/10 text-xs text-slate-300">
+                  <span id="flow-deliverable" class="inline-flex items-center gap-1.5"></span>
+                  <span id="flow-timeline" class="font-semibold text-[#F7C95C]"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Derecha: Metodología 4 Fases + Configurador Rápido WhatsApp -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4 rounded-2xl bg-white/[0.06] border border-white/10 p-5">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#F7C95C] mb-3">
+                Cómo lo construimos contigo
+              </div>
+              <ol class="space-y-2.5">
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-white/10 text-[#F7C95C] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Diagnóstico operativo</div>
+                    <div class="text-[11px] text-slate-300">Mapeamos tus archivos, cuellos de botella y reglas SUNAT.</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-white/10 text-[#F7C95C] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Prototipo funcional rápido</div>
+                    <div class="text-[11px] text-slate-300">Validas pantallas reales antes de pasar a producción.</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-white/10 text-[#F7C95C] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Integración y despliegue</div>
+                    <div class="text-[11px] text-slate-300">Conexión con Excel, ERP, SUNAT o nube con trazabilidad.</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-white/10 text-[#F7C95C] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                  <div>
+                    <div class="text-xs font-bold text-white">Acompañamiento directo</div>
+                    <div class="text-[11px] text-slate-300">Capacitación a tu equipo y soporte en Huancayo o remoto.</div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Selector de plataforma deseada -->
+            <div class="pt-3 border-t border-white/10">
+              <div class="text-[11px] font-semibold text-slate-300 mb-2">¿Qué formato prefieres? (personaliza tu consulta)</div>
+              <div id="custom-format-chips" class="flex flex-wrap gap-1.5 mb-4">
+                <!-- Chips dinámicos -->
+              </div>
+
+              <a id="cta-custom-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#E5A924] hover:bg-[#F0B836] text-[#0B2B4C] text-sm font-bold shadow-lg shadow-black/20 transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Solicitar diagnóstico a medida</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Navegación Inferior -->
+      <footer id="card-footer" class="flex items-center justify-between pt-5 mt-2 border-t border-slate-200/75">
+        <button id="btn-prev" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 hover:border-[#0B2B4C] hover:text-[#0B2B4C] transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Anterior</span>
+        </button>
+
+        <div id="pagination-dots" class="flex items-center gap-2">
+          <!-- 6 dots dinámicos -->
+        </div>
+
+        <button id="btn-next" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 text-xs sm:text-sm font-semibold text-[#0B2B4C] hover:bg-[#0B2B4C] hover:text-white hover:border-[#0B2B4C] transition">
+          <span>Siguiente</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </footer>
+    </section>
+
+    <!-- Barra de Confianza Inferior -->
+    <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 mt-6 text-xs text-slate-500">
+      <div class="inline-flex items-center gap-2">
+        <i data-lucide="lock" class="w-3.5 h-3.5 text-[#1E6B9E]"></i>
+        <span>Usuarios secundarios autorizados · Cero Clave SOL principal</span>
+      </div>
+      <div class="inline-flex items-center gap-2">
+        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#E5A924]"></i>
+        <span>Soporte directo en Huancayo y remoto en todo el Perú</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Lightbox de Pantalla Completa para Video -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#071A2F]/85 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-5xl rounded-2xl bg-white overflow-hidden shadow-2xl border border-white/20">
+      <div class="flex items-center justify-between px-4 py-3 bg-[#0B2B4C] text-white">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#E5A924]"></span>
+          <span id="modal-title" class="text-sm font-bold">ATLOB Buzón · Vista ampliada</span>
+        </div>
+        <button id="btn-close-modal" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span>Cerrar</span>
+        </button>
+      </div>
+      <div class="bg-black aspect-[16/10] w-full">
+        <video id="modal-video" class="w-full h-full object-contain" controls autoplay muted loop playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "51940781298";
+
+    const STATIONS = [
+      {
+        id: "buzon",
+        num: "01",
+        stepLabel: "Vigilar",
+        verb: "VIGILAR",
+        type: "video",
+        status: "DISPONIBLE",
+        meta: "v1.8 · Escritorio Windows · Monitoreo SUNAT",
+        title: "ATLOB Buzón",
+        desc: "Monitoreo diario masivo de Buzón SOL (SUNAT) con clasificación de actos críticos, vista previa PDF integrada y descarga estructurada en ZIP.",
+        urlLabel: "atlobconsultores.pe/app/buzon",
+        urlHref: "https://atlobconsultores.pe/app/buzon",
+        ctaLabel: "Acceder a ATLOB Buzón",
+        waText: "Hola ATLOB Consultores, quisiera conocer más sobre ATLOB Buzón para monitoreo masivo de Buzón SOL.",
+        videoSrc: "./videos/atlob-buzon.mp4",
+        posterSrc: "./posters/atlob-buzon.jpg",
+        chapters: [
+          {
+            time: 0,
+            tag: "0:00",
+            icon: "layout-dashboard",
+            title: "Resumen Multi-RUC",
+            desc: "Semáforo de salud SOL, críticas y alertas por empresa en una sola vista."
+          },
+          {
+            time: 2,
+            tag: "0:02",
+            icon: "file-warning",
+            title: "Bandeja Unificada y PDF",
+            desc: "Filtra Coactivas, Esquelas y Órdenes de Pago con vista previa integrada."
+          },
+          {
+            time: 25,
+            tag: "0:25",
+            icon: "folder-archive",
+            title: "Lectura Masiva y ZIP",
+            desc: "Descarga ordenada por RUC/periodo con bitácora completa de auditoría."
+          }
+        ]
+      },
+      {
+        id: "sync",
+        num: "02",
+        stepLabel: "Sincronizar",
+        verb: "SINCRONIZAR SIRE",
+        type: "video",
+        status: "DISPONIBLE",
+        meta: "v2.0 · Escritorio Windows · SIRE, CPE y SPOT",
+        title: "ATLOB Sync",
+        desc: "Descarga y validación masiva de propuestas SIRE (RVIE/RCE), bóveda XML/PDF/CDR, cruce de Detracciones SPOT y Pre-Liquidación PDT 621.",
+        urlLabel: "atlobconsultores.pe/app/sync",
+        urlHref: "https://atlobconsultores.pe/app/sync",
+        ctaLabel: "Acceder a ATLOB Sync",
+        waText: "Hola ATLOB Consultores, deseo información sobre ATLOB Sync para SIRE, Detracciones SPOT y PDT 621.",
+        videoSrc: "./videos/atlob-sync.mp4",
+        posterSrc: "./posters/atlob-sync.jpg",
+        chapters: [
+          {
+            time: 0,
+            tag: "0:00",
+            icon: "refresh-cw",
+            title: "Propuestas SIRE (RCE/RVIE)",
+            desc: "Sincronización directa con SUNAT y descarga masiva de comprobantes."
+          },
+          {
+            time: 13,
+            tag: "0:13",
+            icon: "shield-check",
+            title: "Bóveda CPE y Cruce SPOT",
+            desc: "Valida validez/condición RUC y detecta facturas pendientes de detracción."
+          },
+          {
+            time: 23,
+            tag: "0:23",
+            icon: "calculator",
+            title: "Pre-Liquidación PDT 621",
+            desc: "Simulador de crédito fiscal en vivo y resumen listo para enviar por WhatsApp."
+          }
+        ]
+      },
+      {
+        id: "panel",
+        num: "03",
+        stepLabel: "Gestionar",
+        verb: "GESTIONAR ESTUDIO",
+        type: "video",
+        status: "DISPONIBLE",
+        meta: "Web SaaS · Control Operativo & CRM Contable",
+        title: "ATLOB Panel",
+        desc: "Centro de mando para estudios contables: distribución de carga laboral, vencimientos por dígito RUC, KPIs del equipo, biblioteca documental y pipeline comercial.",
+        urlLabel: "atlobconsultores.pe/app/panel",
+        urlHref: "https://atlobconsultores.pe/app/panel",
+        ctaLabel: "Acceder a ATLOB Panel",
+        waText: "Hola ATLOB Consultores, me interesa conocer ATLOB Panel para controlar mi estudio contable y cartera de clientes.",
+        videoSrc: "./videos/atlob-panel.mp4",
+        posterSrc: "./posters/atlob-panel.jpg",
+        chapters: [
+          {
+            time: 0,
+            tag: "0:00",
+            icon: "timer",
+            title: "Supervisión y Mi Día",
+            desc: "Control de pendientes por colaborador con cronómetro de tiempo real."
+          },
+          {
+            time: 10,
+            tag: "0:10",
+            icon: "calendar-check",
+            title: "Declaraciones por Dígito",
+            desc: "Seguimiento mensual de Preliminares, SIRE y PDT 621 filtrado por RUC 0–9."
+          },
+          {
+            time: 19,
+            tag: "0:19",
+            icon: "bar-chart-3",
+            title: "KPIs, Biblioteca y Kanban",
+            desc: "Radar de equilibrio del equipo, repositorio por cliente y captación CRM."
+          }
+        ]
+      },
+      {
+        id: "planillas",
+        num: "04",
+        stepLabel: "Planillas",
+        verb: "REMUNERAR",
+        type: "video",
+        status: "DISPONIBLE",
+        meta: "Multi-Empresa 2026 · General, MYPE y Construcción",
+        title: "ATLOB Planillas",
+        desc: "Gestión integral de planillas multiempresa con Tabla 22 editable, importador TXT de 4ta Categoría, boletas oficiales D.S. 001-98-TR y exportación PLAME/T-Registro.",
+        urlLabel: "atlobconsultores.pe/app/planillas",
+        urlHref: "https://atlobconsultores.pe/app/planillas",
+        ctaLabel: "Acceder a ATLOB Planillas",
+        waText: "Hola ATLOB Consultores, quisiera información sobre ATLOB Planillas multiempresa y exportación PLAME.",
+        videoSrc: "./videos/atlob-planillas.mp4",
+        posterSrc: "./posters/atlob-planillas.jpg",
+        chapters: [
+          {
+            time: 0,
+            tag: "0:00",
+            icon: "users",
+            title: "Planilla Extendida Tabla 22",
+            desc: "Control multiempresa (General, MYPE, Construcción Civil) con duplicación mensual."
+          },
+          {
+            time: 14,
+            tag: "0:14",
+            icon: "file-spreadsheet",
+            title: "4ta Categoría y Boletas",
+            desc: "Importación directa de TXT SUNAT y boletas oficiales con logo del cliente."
+          },
+          {
+            time: 23,
+            tag: "0:23",
+            icon: "check-circle-2",
+            title: "Validador y Exportación",
+            desc: "Genera archivos .rem, .jor, .snl, .4ta y .ps4 validados para PDT PLAME."
+          }
+        ]
+      },
+      {
+        id: "erp",
+        num: "05",
+        stepLabel: "Contabilizar",
+        verb: "CONTABILIZAR",
+        type: "video",
+        status: "DISPONIBLE",
+        meta: "ERP 2026 · PCGE, SIRE 8.4/14.4 y EEFF NIIF",
+        title: "ATLOB ERP",
+        desc: "Sistema contable y tributario de alta densidad: alta guiada de empresas, registros de compras y ventas conciliados con Libro Diario y Estados Financieros comparativos.",
+        urlLabel: "atlobconsultores.pe/app/erp",
+        urlHref: "https://atlobconsultores.pe/app/erp",
+        ctaLabel: "Acceder a ATLOB ERP",
+        waText: "Hola ATLOB Consultores, deseo conocer más sobre ATLOB ERP 2026 para mi operación contable.",
+        videoSrc: "./videos/atlob-erp.mp4",
+        posterSrc: "./posters/atlob-erp.jpg",
+        chapters: [
+          {
+            time: 0,
+            tag: "0:00",
+            icon: "building-2",
+            title: "Alta Guiada Multiempresa",
+            desc: "Configura RUC, régimen tributario, moneda y PCGE en segundos."
+          },
+          {
+            time: 10,
+            tag: "0:10",
+            icon: "book-open-check",
+            title: "SIRE + Libro Diario",
+            desc: "Compras (8.4) y Ventas (14.4) conciliadas automáticamente con asientos."
+          },
+          {
+            time: 18,
+            tag: "0:18",
+            icon: "scale",
+            title: "Estados Financieros NIIF",
+            desc: "Estado de Situación Financiera Formato 3.1 SUNAT comparativo anual."
+          }
+        ]
+      },
+      {
+        id: "amedida",
+        num: "06",
+        stepLabel: "A Medida",
+        verb: "SISTEMAS A MEDIDA",
+        type: "custom"
+      }
+    ];
+
+    const CUSTOM_ROTATOR = [
+      {
+        q: "¿Concilias 10 hojas de Excel cada mes?",
+        a: "Lo convertimos en tu propio sistema."
+      },
+      {
+        q: "¿Necesitas conectar tu POS, bancos y SUNAT?",
+        a: "Automatizamos tu flujo de extremo a extremo."
+      },
+      {
+        q: "¿Tu gerencia pide reportes en tiempo real?",
+        a: "Creamos tableros y apps a la medida de tu negocio."
+      }
+    ];
+
+    const CUSTOM_SCENARIOS = [
+      {
+        id: "conciliacion",
+        label: "Conciliación POS–Bancos",
+        input: "Extractos bancarios, reportes Niubiz/Izipay y registro de ventas.",
+        engine: "Cruce automático por fecha, comisión, lote y comprobante.",
+        output: "Reporte de diferencias en segundos y asiento contable listo.",
+        deliverable: "App web o escritorio + exportación Excel/ERP",
+        timeline: "Entrega estimada: 2 a 3 semanas"
+      },
+      {
+        id: "sunat",
+        label: "Integraciones API / SUNAT",
+        input: "Consultas manuales de RUC, tipo de cambio, CPE o SIRE.",
+        engine: "Conectores seguros con validación en lote y alertas automáticas.",
+        output: "Base de datos limpia sincronizada con tu flujo diario.",
+        deliverable: "Microservicio / conector + panel de control",
+        timeline: "Entrega estimada: 2 a 4 semanas"
+      },
+      {
+        id: "bi",
+        label: "Apps Internas y Tableros BI",
+        input: "Datos dispersos entre contabilidad, planillas y cobranzas.",
+        engine: "Modelo centralizado de indicadores financieros y tributarios.",
+        output: "Tablero ejecutivo con márgenes, IGV proyectado y alertas.",
+        deliverable: "Plataforma web privada con roles por usuario",
+        timeline: "Entrega estimada: 3 a 5 semanas"
+      }
+    ];
+
+    const CUSTOM_FORMATS = ["Web / SaaS", "Escritorio Windows", "Automatización Excel", "Integración API"];
+
+    let currentIndex = 0;
+    let activeChapterIndex = 0;
+    let playbackRate = 1;
+    let wheelLock = false;
+    let selectedScenarioId = CUSTOM_SCENARIOS[0].id;
+    let selectedFormat = CUSTOM_FORMATS[0];
+    let rotatorIdx = 0;
+    let rotatorInterval = null;
+
+    // DOM refs
+    const stepperList = document.getElementById("stepper-list");
+    const stepperProgress = document.getElementById("stepper-progress");
+    const showcaseCard = document.getElementById("showcase-card");
+    const cardTopbar = document.getElementById("card-topbar");
+    const cardFooter = document.getElementById("card-footer");
+    const stationLabel = document.getElementById("station-label");
+    const hintLabel = document.getElementById("hint-label");
+
+    const softwareView = document.getElementById("software-view");
+    const customView = document.getElementById("custom-view");
+
+    const appStatus = document.getElementById("app-status");
+    const appMeta = document.getElementById("app-meta");
+    const appTitle = document.getElementById("app-title");
+    const appDesc = document.getElementById("app-desc");
+    const appUrlBadge = document.getElementById("app-url-badge");
+    const videoChapterPill = document.getElementById("video-chapter-pill");
+    const videoTimecode = document.getElementById("video-timecode");
+    const mainVideo = document.getElementById("main-video");
+    const videoProgressBar = document.getElementById("video-progress-bar");
+    const bentoChapters = document.getElementById("bento-chapters");
+    const ctaPrimary = document.getElementById("cta-primary");
+    const ctaPrimaryLabel = document.getElementById("cta-primary-label");
+    const ctaWhatsapp = document.getElementById("cta-whatsapp");
+
+    const btnPlayPause = document.getElementById("btn-play-pause");
+    const playPauseText = document.getElementById("play-pause-text");
+    const btnSpeed = document.getElementById("btn-speed");
+    const btnFullscreen = document.getElementById("btn-fullscreen");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const paginationDots = document.getElementById("pagination-dots");
+
+    const videoModal = document.getElementById("video-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalVideo = document.getElementById("modal-video");
+    const btnCloseModal = document.getElementById("btn-close-modal");
+
+    // Custom view refs
+    const rotatorQuestion = document.getElementById("rotator-question");
+    const rotatorAnswer = document.getElementById("rotator-answer");
+    const customScenarioTabs = document.getElementById("custom-scenario-tabs");
+    const flowInput = document.getElementById("flow-input");
+    const flowEngine = document.getElementById("flow-engine");
+    const flowOutput = document.getElementById("flow-output");
+    const flowDeliverable = document.getElementById("flow-deliverable");
+    const flowTimeline = document.getElementById("flow-timeline");
+    const customFormatChips = document.getElementById("custom-format-chips");
+    const ctaCustomWhatsapp = document.getElementById("cta-custom-whatsapp");
+
+    function formatTime(sec) {
+      if (!isFinite(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function renderStepper() {
+      stepperList.innerHTML = "";
+      STATIONS.forEach((st, idx) => {
+        const isActive = idx === currentIndex;
+        const isPast = idx < currentIndex;
+        const isCustom = st.type === "custom";
+
+        const li = document.createElement("li");
+        li.className = "flex flex-col items-center";
+
+        let circleClass = "bg-white text-slate-400 border border-slate-200 hover:border-[#1E6B9E] hover:text-[#0B2B4C]";
+        if (isActive) {
+          circleClass = isCustom
+            ? "bg-[#E5A924] text-[#0B2B4C] border-2 border-[#0B2B4C] shadow-lg shadow-[#E5A924]/30 scale-105"
+            : "bg-[#0B2B4C] text-white ring-4 ring-[#0B2B4C]/12 shadow-md scale-105";
+        } else if (isPast) {
+          circleClass = "bg-[#F2F7FB] text-[#0B2B4C] border border-[#1E6B9E]/40";
+        }
+
+        li.innerHTML = `
+          <button type="button" data-step="${idx}" class="group flex flex-col items-center focus:outline-none">
+            <span class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${circleClass}">
+              ${st.num}
+            </span>
+            <span class="mt-2 text-[11px] sm:text-xs font-semibold transition-colors ${isActive ? "text-[#0B2B4C]" : "text-slate-400 group-hover:text-slate-600"}">
+              ${st.stepLabel}
+            </span>
+          </button>
+        `;
+        stepperList.appendChild(li);
+      });
+
+      const pct = (currentIndex / (STATIONS.length - 1)) * 100;
+      stepperProgress.style.width = `${pct}%`;
+
+      stepperList.querySelectorAll("button[data-step]").forEach((btn) => {
+        btn.addEventListener("click", () => goToStation(Number(btn.dataset.step)));
+      });
+    }
+
+    function renderPagination() {
+      const isDark = STATIONS[currentIndex].type === "custom";
+      paginationDots.innerHTML = "";
+
+      STATIONS.forEach((st, idx) => {
+        const active = idx === currentIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", `Ir a estación ${st.num}`);
+        btn.className = `h-2 rounded-full transition-all duration-300 ${
+          active
+            ? "w-7 bg-[#E5A924]"
+            : isDark
+              ? "w-2 bg-white/25 hover:bg-white/50"
+              : "w-2 bg-slate-200 hover:bg-slate-400"
+        }`;
+        btn.addEventListener("click", () => goToStation(idx));
+        paginationDots.appendChild(btn);
+      });
+
+      if (isDark) {
+        btnPrev.className = "inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/20 text-xs sm:text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white transition";
+        btnNext.className = "inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E5A924]/50 text-xs sm:text-sm font-semibold text-[#F7C95C] hover:bg-[#E5A924] hover:text-[#0B2B4C] transition";
+      } else {
+        btnPrev.className = "inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 hover:border-[#0B2B4C] hover:text-[#0B2B4C] transition";
+        btnNext.className = "inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 text-xs sm:text-sm font-semibold text-[#0B2B4C] hover:bg-[#0B2B4C] hover:text-white hover:border-[#0B2B4C] transition";
+      }
+    }
+
+    function renderBentoChapters(station) {
+      bentoChapters.innerHTML = "";
+      station.chapters.forEach((ch, idx) => {
+        const isActive = idx === activeChapterIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.chapter = idx;
+        btn.className = `bento-tile text-left rounded-2xl border p-3.5 relative overflow-hidden ${
+          isActive ? "active" : "border-slate-200/85 bg-white"
+        }`;
+
+        btn.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-1">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                isActive ? "bg-[#0B2B4C] text-[#E5A924]" : "bg-[#F2F7FB] text-[#1E6B9E]"
+              }">
+                <i data-lucide="${ch.icon}" class="w-3.5 h-3.5"></i>
+              </span>
+              <span class="text-xs sm:text-[13px] font-bold text-[#0B2B4C] leading-tight">${ch.title}</span>
+            </div>
+            <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded ${
+              isActive ? "bg-[#E5A924]/20 text-[#0B2B4C]" : "bg-slate-100 text-slate-500"
+            }">${ch.tag}</span>
+          </div>
+          <p class="text-[11.5px] text-slate-600 leading-relaxed pl-9">${ch.desc}</p>
+          ${isActive ? '<span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#0B2B4C] to-[#E5A924]"></span>' : ""}
+        `;
+
+        btn.addEventListener("click", () => {
+          activeChapterIndex = idx;
+          if (mainVideo.readyState >= 1) {
+            mainVideo.currentTime = ch.time;
+          }
+          mainVideo.play().catch(() => {});
+          updatePlayButtonUI(false);
+          videoChapterPill.textContent = `Demo real · ${ch.title}`;
+          renderBentoChapters(station);
+          lucide.createIcons();
+        });
+
+        bentoChapters.appendChild(btn);
+      });
+    }
+
+    function updatePlayButtonUI(isPaused) {
+      playPauseText.textContent = isPaused ? "Reproducir" : "Pausa";
+      const icon = btnPlayPause.querySelector("i, svg");
+      if (icon) {
+        icon.setAttribute("data-lucide", isPaused ? "play" : "pause");
+        lucide.createIcons();
+      }
+    }
+
+    function renderCustomStation() {
+      // Scenario tabs
+      customScenarioTabs.innerHTML = "";
+      CUSTOM_SCENARIOS.forEach((sc) => {
+        const active = sc.id === selectedScenarioId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+          active
+            ? "bg-[#E5A924] text-[#0B2B4C] shadow-sm"
+            : "bg-white/10 text-slate-200 hover:bg-white/20"
+        }`;
+        btn.textContent = sc.label;
+        btn.addEventListener("click", () => {
+          selectedScenarioId = sc.id;
+          renderCustomStation();
+        });
+        customScenarioTabs.appendChild(btn);
+      });
+
+      const activeSc = CUSTOM_SCENARIOS.find((s) => s.id === selectedScenarioId) || CUSTOM_SCENARIOS[0];
+      flowInput.textContent = activeSc.input;
+      flowEngine.textContent = activeSc.engine;
+      flowOutput.textContent = activeSc.output;
+      flowDeliverable.innerHTML = `<i data-lucide="layers" class="w-3.5 h-3.5 text-sky-300"></i><span>${activeSc.deliverable}</span>`;
+      flowTimeline.textContent = activeSc.timeline;
+
+      // Format chips
+      customFormatChips.innerHTML = "";
+      CUSTOM_FORMATS.forEach((fmt) => {
+        const active = fmt === selectedFormat;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
+          active
+            ? "bg-white text-[#0B2B4C] border-white"
+            : "bg-white/5 text-slate-300 border-white/15 hover:border-white/40"
+        }`;
+        btn.textContent = fmt;
+        btn.addEventListener("click", () => {
+          selectedFormat = fmt;
+          renderCustomStation();
+        });
+        customFormatChips.appendChild(btn);
+      });
+
+      const waMsg = `Hola ATLOB Consultores, quisiera solicitar un diagnóstico para un sistema a medida enfocado en "${activeSc.label}" en formato ${selectedFormat}.`;
+      ctaCustomWhatsapp.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+      lucide.createIcons();
+    }
+
+    function startRotator() {
+      if (rotatorInterval) clearInterval(rotatorInterval);
+      rotatorInterval = setInterval(() => {
+        if (STATIONS[currentIndex].type !== "custom") return;
+        rotatorQuestion.classList.add("switching");
+        rotatorAnswer.classList.add("switching");
+        setTimeout(() => {
+          rotatorIdx = (rotatorIdx + 1) % CUSTOM_ROTATOR.length;
+          rotatorQuestion.textContent = CUSTOM_ROTATOR[rotatorIdx].q;
+          rotatorAnswer.textContent = CUSTOM_ROTATOR[rotatorIdx].a;
+          rotatorQuestion.classList.remove("switching");
+          rotatorAnswer.classList.remove("switching");
+        }, 320);
+      }, 4500);
+    }
+
+    function goToStation(index) {
+      currentIndex = (index + STATIONS.length) % STATIONS.length;
+      const st = STATIONS[currentIndex];
+      const isCustom = st.type === "custom";
+
+      stationLabel.textContent = `ESTACIÓN ${st.num} / 06 · ${st.verb}`;
+
+      if (isCustom) {
+        mainVideo.pause();
+        showcaseCard.classList.add("dark-mode");
+        cardTopbar.classList.replace("border-slate-200/75", "border-white/10");
+        cardFooter.classList.replace("border-slate-200/75", "border-white/10");
+        stationLabel.className = "text-[#F7C95C]";
+        hintLabel.className = "text-slate-300/70 font-medium hidden md:flex items-center gap-1.5";
+
+        softwareView.classList.add("hidden");
+        customView.classList.remove("hidden");
+        renderCustomStation();
+        startRotator();
+      } else {
+        if (rotatorInterval) clearInterval(rotatorInterval);
+        showcaseCard.classList.remove("dark-mode");
+        cardTopbar.classList.replace("border-white/10", "border-slate-200/75");
+        cardFooter.classList.replace("border-white/10", "border-slate-200/75");
+        stationLabel.className = "text-[#1E6B9E]";
+        hintLabel.className = "text-slate-400 font-medium hidden md:flex items-center gap-1.5";
+
+        customView.classList.add("hidden");
+        softwareView.classList.remove("hidden");
+
+        appStatus.textContent = st.status;
+        appMeta.textContent = st.meta;
+        appTitle.textContent = st.title;
+        appDesc.textContent = st.desc;
+        appUrlBadge.textContent = st.urlLabel;
+        ctaPrimary.href = st.urlHref;
+        ctaPrimaryLabel.textContent = st.ctaLabel;
+        ctaWhatsapp.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(st.waText)}`;
+
+        activeChapterIndex = 0;
+        videoChapterPill.textContent = `Demo real · ${st.chapters[0].title}`;
+        videoProgressBar.style.width = "0%";
+        videoTimecode.textContent = "0:00";
+
+        mainVideo.style.opacity = "0";
+        setTimeout(() => {
+          mainVideo.poster = st.posterSrc || "";
+          mainVideo.src = st.videoSrc;
+          mainVideo.playbackRate = playbackRate;
+          mainVideo.load();
+          mainVideo.play().catch(() => {});
+          mainVideo.style.opacity = "1";
+          updatePlayButtonUI(false);
+        }, 140);
+
+        renderBentoChapters(st);
+      }
+
+      renderStepper();
+      renderPagination();
+      lucide.createIcons();
+    }
+
+    // Sincronización en tiempo real entre video y tarjetas Bento
+    mainVideo.addEventListener("timeupdate", () => {
+      const st = STATIONS[currentIndex];
+      if (!st || st.type !== "video") return;
+
+      const t = mainVideo.currentTime || 0;
+      const dur = isFinite(mainVideo.duration) && mainVideo.duration > 1 ? mainVideo.duration : 0;
+      videoProgressBar.style.width = dur ? `${Math.min(100, (t / dur) * 100)}%` : "0%";
+      videoTimecode.textContent = dur ? `${formatTime(t)} / ${formatTime(dur)}` : formatTime(t);
+
+      let detectedIdx = 0;
+      for (let i = 0; i < st.chapters.length; i++) {
+        if (t >= st.chapters[i].time - 0.3) detectedIdx = i;
+      }
+
+      if (detectedIdx !== activeChapterIndex) {
+        activeChapterIndex = detectedIdx;
+        videoChapterPill.textContent = `Demo real · ${st.chapters[detectedIdx].title}`;
+        renderBentoChapters(st);
+        lucide.createIcons();
+      }
+    });
+
+    // Controles del reproductor
+    btnPlayPause.addEventListener("click", () => {
+      if (mainVideo.paused) {
+        mainVideo.play().catch(() => {});
+        updatePlayButtonUI(false);
+      } else {
+        mainVideo.pause();
+        updatePlayButtonUI(true);
+      }
+    });
+
+    const SPEEDS = [1, 1.25, 1.5];
+    btnSpeed.addEventListener("click", () => {
+      const next = (SPEEDS.indexOf(playbackRate) + 1) % SPEEDS.length;
+      playbackRate = SPEEDS[next];
+      mainVideo.playbackRate = playbackRate;
+      btnSpeed.textContent = `${playbackRate}x`;
+    });
+
+    btnFullscreen.addEventListener("click", () => {
+      const st = STATIONS[currentIndex];
+      if (st.type !== "video") return;
+      modalTitle.textContent = `${st.title} · Vista ampliada`;
+      modalVideo.src = st.videoSrc;
+      modalVideo.currentTime = mainVideo.currentTime || 0;
+      modalVideo.playbackRate = playbackRate;
+      videoModal.classList.remove("hidden");
+      videoModal.classList.add("flex");
+      modalVideo.play().catch(() => {});
+    });
+
+    function closeModal() {
+      modalVideo.pause();
+      videoModal.classList.add("hidden");
+      videoModal.classList.remove("flex");
+    }
+
+    btnCloseModal.addEventListener("click", closeModal);
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeModal();
+    });
+
+    // Navegación botones, teclado y scroll sobre tarjeta
+    btnPrev.addEventListener("click", () => goToStation(currentIndex - 1));
+    btnNext.addEventListener("click", () => goToStation(currentIndex + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (!videoModal.classList.contains("hidden")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if (e.key === "ArrowRight") goToStation(currentIndex + 1);
+      if (e.key === "ArrowLeft") goToStation(currentIndex - 1);
+    });
+
+    showcaseCard.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) < 28 || wheelLock) return;
+      if ((e.deltaY > 0 && currentIndex < STATIONS.length - 1) || (e.deltaY < 0 && currentIndex > 0)) {
+        e.preventDefault();
+        wheelLock = true;
+        goToStation(e.deltaY > 0 ? currentIndex + 1 : currentIndex - 1);
+        setTimeout(() => { wheelLock = false; }, 650);
+      }
+    }, { passive: false });
+
+    // Inicialización
+    goToStation(0);
+  </script>
+</body>
+</html>

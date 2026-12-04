@@ -1,11 +1,39 @@
-import { REVISTA_ARTICLES } from '../data/revistaData';
+export interface RevistaSeoSummary {
+  slug: string;
+  title: string;
+  subtitle: string;
+}
+
+export const REVISTA_ARTICLE_META: readonly RevistaSeoSummary[] = [
+  {
+    slug: 'devoluciones-ventas-niif-15-pcge',
+    title:
+      'Tratamiento contable de devoluciones de ventas estimadas bajo NIIF 15 y su impacto en PCGE',
+    subtitle:
+      'Guía práctica sobre contraprestación variable (párrafos B20–B27 de NIIF 15), pasivos por reembolso, activo por derecho a recuperar mercaderías y conciliación con el IGV e Impuesto a la Renta.',
+  },
+  {
+    slug: 'reparos-sunat-depreciacion-activo-fijo',
+    title:
+      'Cómo evitar reparos de SUNAT en la depreciación de activos fijos y sustento del costo computable',
+    subtitle:
+      'Análisis de requisitos sustanciales y formales bajo la Ley del Impuesto a la Renta, contabilización obligatoria en libros, tasas máximas reglamentarias y expediente de defensa.',
+  },
+  {
+    slug: 'provision-gratificaciones-cts-plame',
+    title:
+      'Provisión mensual de Gratificaciones y CTS: registro contable PCGE y conciliación con PLAME',
+    subtitle:
+      'Metodología para devengar mes a mes los beneficios sociales bajo NIC 19, evitando distorsiones en el resultado operativo y contingencias inspectivas ante SUNAFIL.',
+  },
+] as const;
 
 export type StaticAtlobRoute =
   | '/'
   | '/diagnosticos'
   | '/servicios'
   | '/revista'
-  | '/panel'
+  | '/software'
   | '/metodologia'
   | '/cotizacion'
   | '/politica-de-privacidad'
@@ -52,11 +80,11 @@ export const NAV_ROUTES: RouteMeta[] = [
       'Artículos técnicos con base normativa peruana, casos prácticos numéricos y asientos contables PCGE sobre NIIF 15, SUNAT, depreciación, PLAME y beneficios sociales.',
   },
   {
-    path: '/panel',
-    navLabel: 'Panel',
-    title: 'Panel Ejecutivo Interactivo | ATLOB Consultores',
+    path: '/software',
+    navLabel: 'Software',
+    title: 'Software Propio y Sistemas a Medida | ATLOB Consultores',
     description:
-      'Demostración de tablero gerencial por proyecto: Ventas vs. Gastos, Conciliación POS–Bancos y Control de Obligaciones SUNAT sobre datos contables reales.',
+      'Ecosistema propio de ATLOB Consultores: ATLOB Buzón, ATLOB Sync SIRE, ATLOB ERP, Panel Ejecutivo BI y desarrollo de sistemas y automatizaciones a medida.',
   },
   {
     path: '/metodologia',
@@ -111,7 +139,7 @@ export const ALL_ROUTES_MAP: Record<StaticAtlobRoute, RouteMeta> = {
   '/diagnosticos': NAV_ROUTES[1],
   '/servicios': NAV_ROUTES[2],
   '/revista': NAV_ROUTES[3],
-  '/panel': NAV_ROUTES[4],
+  '/software': NAV_ROUTES[4],
   '/metodologia': NAV_ROUTES[5],
   '/cotizacion': NAV_ROUTES[6],
   '/politica-de-privacidad': PRIVACY_ROUTE_META,
@@ -157,7 +185,11 @@ function stripBasePrefix(pathname: string, baseUrl?: string): string {
     const segments = path.split('/').filter(Boolean);
     if (segments.length >= 1) {
       const firstSegPath = `/${segments[0]}`;
-      if (!(firstSegPath in ALL_ROUTES_MAP) && segments[0] !== 'revista') {
+      if (
+        !(firstSegPath in ALL_ROUTES_MAP) &&
+        segments[0] !== 'revista' &&
+        segments[0] !== 'panel'
+      ) {
         const rest = segments.slice(1).join('/');
         return rest ? `/${rest}` : '/';
       }
@@ -165,6 +197,13 @@ function stripBasePrefix(pathname: string, baseUrl?: string): string {
   }
 
   return path || '/';
+}
+
+export function isLegacyPanelPath(rawUrl: string, baseUrl?: string): boolean {
+  const withoutQuery = rawUrl.split('?')[0].split('#')[0] || '/';
+  const stripped = stripBasePrefix(withoutQuery, baseUrl);
+  const cleanPath = stripped.replace(/\/+$/, '') || '/';
+  return cleanPath === '/panel';
 }
 
 export function extractRevistaSlug(route: string): string | null {
@@ -183,13 +222,17 @@ export function normalizeRoutePath(rawUrl: string, baseUrl?: string): AtlobRoute
   const stripped = stripBasePrefix(withoutQuery, baseUrl);
   const cleanPath = stripped.replace(/\/+$/, '') || '/';
 
+  if (cleanPath === '/panel') {
+    return '/software';
+  }
+
   if (cleanPath in ALL_ROUTES_MAP) {
     return cleanPath as StaticAtlobRoute;
   }
 
   if (cleanPath.startsWith('/revista/')) {
     const slug = extractRevistaSlug(cleanPath);
-    if (slug && REVISTA_ARTICLES.some((article) => article.slug === slug)) {
+    if (slug && REVISTA_ARTICLE_META.some((article) => article.slug === slug)) {
       return `/revista/${slug}`;
     }
     return '/404';
@@ -236,7 +279,7 @@ export function getRouteMeta(rawUrl: string): RouteMeta {
   const normalized = normalizeRoutePath(rawUrl);
   if (normalized.startsWith('/revista/')) {
     const slug = extractRevistaSlug(normalized);
-    const article = REVISTA_ARTICLES.find((a) => a.slug === slug);
+    const article = REVISTA_ARTICLE_META.find((a) => a.slug === slug);
     if (article) {
       return {
         path: normalized,

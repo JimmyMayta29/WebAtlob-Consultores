@@ -135,7 +135,7 @@ const SPECIALTIES_SHOWCASE: SpecialtyItem[] = [
       'Conciliación POS–Bancos y flujo proyectado',
       'Panel Ejecutivo BI implementado por proyecto',
     ],
-    targetRoute: '/panel',
+    targetRoute: '/software',
     quoteNeedId: 'finanzas',
   },
 ];

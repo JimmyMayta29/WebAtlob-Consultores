@@ -544,7 +544,7 @@ export const LEGAL_ENTITY: LegalEntityInfo = {
   fiscalAddress: 'Huancayo, Junín – Atención presencial previa coordinación y remota a nivel nacional',
   city: 'Huancayo – Junín',
   country: 'Perú',
-  email: 'contacto@atlobconsultores.pe',
+  email: 'contacto@atlobconsultores.com',
   phoneDisplay: '+51 940 781 298',
   whatsappNumber: '51940781298',
   responseDaysBusiness: 15,
@@ -573,7 +573,7 @@ export const PRIVACY_SECTIONS = [
   },
   {
     title: '6. Ejercicio gratuito de Derechos ARCO y portabilidad',
-    body: 'Como titular de tus datos personales, puedes ejercer de forma totalmente gratuita tus derechos de Acceso, Rectificación, Cancelación, Oposición (ARCO) y portabilidad, así como revocar tu consentimiento en cualquier momento, enviando tu solicitud a contacto@atlobconsultores.pe o a nuestro canal oficial de WhatsApp +51 940 781 298.',
+    body: 'Como titular de tus datos personales, puedes ejercer de forma totalmente gratuita tus derechos de Acceso, Rectificación, Cancelación, Oposición (ARCO) y portabilidad, así como revocar tu consentimiento en cualquier momento, enviando tu solicitud a contacto@atlobconsultores.com o a nuestro canal oficial de WhatsApp +51 940 781 298.',
   },
 ];
 
@@ -669,4 +669,821 @@ export const SERVICES_FAQS: ServiceFaqItem[] = [
       'No de forma automática. Nuestra premisa técnica es la transparencia: el Panel Ejecutivo interactivo sobre datos contables reales se implementa como servicio adicional por proyecto según las necesidades gerenciales de tu empresa. El Sistema de Facturación ATLOB se encuentra actualmente en desarrollo, sujeto a validación técnica y disponibilidad progresiva.',
   },
 ];
+
+export type SoftwareStationId =
+  | 'buzon'
+  | 'sync'
+  | 'panel'
+  | 'planillas'
+  | 'erp'
+  | 'a-medida'
+  | 'panel-bi';
+
+export type SoftwareStatus = 'DISPONIBLE' | 'EN DESARROLLO' | 'POR PROYECTO' | 'A MEDIDA';
+
+export type SoftwareChapterIconName =
+  | 'layout-dashboard'
+  | 'file-warning'
+  | 'folder-archive'
+  | 'refresh-cw'
+  | 'shield-check'
+  | 'calculator'
+  | 'timer'
+  | 'calendar-check'
+  | 'bar-chart-3'
+  | 'users'
+  | 'file-spreadsheet'
+  | 'check-circle-2'
+  | 'building-2'
+  | 'book-open-check'
+  | 'scale';
+
+export interface SoftwareVideoChapter {
+  time: number;
+  tag: string;
+  icon: SoftwareChapterIconName;
+  title: string;
+  desc: string;
+}
+
+export interface SoftwareStation {
+  id: SoftwareStationId;
+  step: string;
+  stageLabel: string;
+  verb: string;
+  type: 'video' | 'custom';
+  name: string;
+  versionBadge: string;
+  platform: string;
+  meta: string;
+  status: SoftwareStatus;
+  summary: string;
+  /**
+   * URL de acceso directo al aplicativo o destino principal.
+   * Actualiza este campo cuando publiques un nuevo dominio, instalador o entorno productivo.
+   */
+  accessUrl: string;
+  accessDisplayLabel: string;
+  ctaLabel: string;
+  isInternalAnchor?: boolean;
+  isWhatsAppPrimary?: boolean;
+  whatsappPrompt: string;
+  videoFile?: string;
+  posterFile?: string;
+  chapters?: SoftwareVideoChapter[];
+}
+
+export interface CustomRotatorItem {
+  q: string;
+  a: string;
+}
+
+export interface CustomScenarioItem {
+  id: 'conciliacion' | 'sunat' | 'bi';
+  label: string;
+  input: string;
+  engine: string;
+  output: string;
+  deliverable: string;
+  timeline: string;
+}
+
+export interface ErpModuleItem {
+  id: string;
+  code: string;
+  label: string;
+  progressPct: number;
+  detail: string;
+}
+
+export interface CustomSoftwareChip {
+  id: 'automatizacion' | 'sistema-web' | 'integracion-api';
+  label: string;
+  deliverable: string;
+  modality: string;
+}
+
+/**
+ * CATÁLOGO CENTRALIZADO DE SOFTWARE ATLOB (6 ESTACIONES · PROPUESTA 3 VITRINA BENTO + CIERRE DARK)
+ * Para cambiar el enlace real de cualquier aplicativo, edita únicamente su propiedad `accessUrl`.
+ */
+export const SOFTWARE_CATALOG: SoftwareStation[] = [
+  {
+    id: 'buzon',
+    step: '01',
+    stageLabel: 'Vigilar',
+    verb: 'VIGILAR',
+    type: 'video',
+    name: 'ATLOB Buzón',
+    versionBadge: 'v1.8',
+    platform: 'Escritorio Windows · Monitoreo SUNAT',
+    meta: 'v1.8 · Escritorio Windows · Monitoreo SUNAT',
+    status: 'DISPONIBLE',
+    summary:
+      'Monitoreo diario masivo de Buzón SOL (SUNAT) con clasificación de actos críticos, vista previa PDF integrada y descarga estructurada en ZIP.',
+    // ACTUALIZAR AQUÍ EL ENLACE REAL DE ATLOB BUZÓN
+    accessUrl: 'https://atlobconsultores.pe/app/buzon',
+    accessDisplayLabel: 'atlobconsultores.pe/app/buzon',
+    ctaLabel: 'Acceder a ATLOB Buzón',
+    whatsappPrompt:
+      'Hola ATLOB Consultores, quisiera conocer más sobre ATLOB Buzón para monitoreo masivo de Buzón SOL.',
+    videoFile: 'videos/atlob-buzon.mp4',
+    posterFile: 'posters/atlob-buzon.jpg',
+    chapters: [
+      {
+        time: 0,
+        tag: '0:00',
+        icon: 'layout-dashboard',
+        title: 'Resumen Multi-RUC',
+        desc: 'Semáforo de salud SOL, críticas y alertas por empresa en una sola vista.',
+      },
+      {
+        time: 2,
+        tag: '0:02',
+        icon: 'file-warning',
+        title: 'Bandeja Unificada y PDF',
+        desc: 'Filtra Coactivas, Esquelas y Órdenes de Pago con vista previa integrada.',
+      },
+      {
+        time: 25,
+        tag: '0:25',
+        icon: 'folder-archive',
+        title: 'Lectura Masiva y ZIP',
+        desc: 'Descarga ordenada por RUC/periodo con bitácora completa de auditoría.',
+      },
+    ],
+  },
+  {
+    id: 'sync',
+    step: '02',
+    stageLabel: 'Sincronizar',
+    verb: 'SINCRONIZAR SIRE',
+    type: 'video',
+    name: 'ATLOB Sync',
+    versionBadge: 'v2.0',
+    platform: 'Escritorio Windows · SIRE, CPE y SPOT',
+    meta: 'v2.0 · Escritorio Windows · SIRE, CPE y SPOT',
+    status: 'DISPONIBLE',
+    summary:
+      'Descarga y validación masiva de propuestas SIRE (RVIE/RCE), bóveda XML/PDF/CDR, cruce de Detracciones SPOT y Pre-Liquidación PDT 621.',
+    // ACTUALIZAR AQUÍ EL ENLACE REAL / INSTALADOR DE ATLOB SYNC
+    accessUrl: 'https://atlobconsultores.pe/app/sync',
+    accessDisplayLabel: 'atlobconsultores.pe/app/sync',
+    ctaLabel: 'Acceder a ATLOB Sync',
+    whatsappPrompt:
+      'Hola ATLOB Consultores, deseo información sobre ATLOB Sync para SIRE, Detracciones SPOT y PDT 621.',
+    videoFile: 'videos/atlob-sync.mp4',
+    posterFile: 'posters/atlob-sync.jpg',
+    chapters: [
+      {
+        time: 0,
+        tag: '0:00',
+        icon: 'refresh-cw',
+        title: 'Propuestas SIRE (RCE/RVIE)',
+        desc: 'Sincronización directa con SUNAT y descarga masiva de comprobantes.',
+      },
+      {
+        time: 13,
+        tag: '0:13',
+        icon: 'shield-check',
+        title: 'Bóveda CPE y Cruce SPOT',
+        desc: 'Valida validez/condición RUC y detecta facturas pendientes de detracción.',
+      },
+      {
+        time: 23,
+        tag: '0:23',
+        icon: 'calculator',
+        title: 'Pre-Liquidación PDT 621',
+        desc: 'Simulador de crédito fiscal en vivo y resumen listo para enviar por WhatsApp.',
+      },
+    ],
+  },
+  {
+    id: 'panel',
+    step: '03',
+    stageLabel: 'Gestionar',
+    verb: 'GESTIONAR ESTUDIO',
+    type: 'video',
+    name: 'ATLOB Panel',
+    versionBadge: 'Web SaaS',
+    platform: 'Control Operativo & CRM Contable',
+    meta: 'Web SaaS · Control Operativo & CRM Contable',
+    status: 'DISPONIBLE',
+    summary:
+      'Centro de mando para estudios contables: distribución de carga laboral, vencimientos por dígito RUC, KPIs del equipo, biblioteca documental y pipeline comercial.',
+    // ACTUALIZAR AQUÍ EL ENLACE REAL DE ATLOB PANEL
+    accessUrl: 'https://atlobconsultores.pe/app/panel',
+    accessDisplayLabel: 'atlobconsultores.pe/app/panel',
+    ctaLabel: 'Acceder a ATLOB Panel',
+    whatsappPrompt:
+      'Hola ATLOB Consultores, me interesa conocer ATLOB Panel para controlar mi estudio contable y cartera de clientes.',
+    videoFile: 'videos/atlob-panel.mp4',
+    posterFile: 'posters/atlob-panel.jpg',
+    chapters: [
+      {
+        time: 0,
+        tag: '0:00',
+        icon: 'timer',
+        title: 'Supervisión y Mi Día',
+        desc: 'Control de pendientes por colaborador con cronómetro de tiempo real.',
+      },
+      {
+        time: 10,
+        tag: '0:10',
+        icon: 'calendar-check',
+        title: 'Declaraciones por Dígito',
+        desc: 'Seguimiento mensual de Preliminares, SIRE y PDT 621 filtrado por RUC 0–9.',
+      },
+      {
+        time: 19,
+        tag: '0:19',
+        icon: 'bar-chart-3',
+        title: 'KPIs, Biblioteca y Kanban',
+        desc: 'Radar de equilibrio del equipo, repositorio por cliente y captación CRM.',
+      },
+    ],
+  },
+  {
+    id: 'planillas',
+    step: '04',
+    stageLabel: 'Planillas',
+    verb: 'REMUNERAR',
+    type: 'video',
+    name: 'ATLOB Planillas',
+    versionBadge: 'Multi-Empresa 2026',
+    platform: 'General, MYPE y Construcción',
+    meta: 'Multi-Empresa 2026 · General, MYPE y Construcción',
+    status: 'DISPONIBLE',
+    summary:
+      'Gestión integral de planillas multiempresa con Tabla 22 editable, importador TXT de 4ta Categoría, boletas oficiales D.S. 001-98-TR y exportación PLAME/T-Registro.',
+    // ACTUALIZAR AQUÍ EL ENLACE REAL DE ATLOB PLANILLAS
+    accessUrl: 'https://atlobconsultores.pe/app/planillas',
+    accessDisplayLabel: 'atlobconsultores.pe/app/planillas',
+    ctaLabel: 'Acceder a ATLOB Planillas',
+    whatsappPrompt:
+      'Hola ATLOB Consultores, quisiera información sobre ATLOB Planillas multiempresa y exportación PLAME.',
+    videoFile: 'videos/atlob-planillas.mp4',
+    posterFile: 'posters/atlob-planillas.jpg',
+    chapters: [
+      {
+        time: 0,
+        tag: '0:00',
+        icon: 'users',
+        title: 'Planilla Extendida Tabla 22',
+        desc: 'Control multiempresa (General, MYPE, Construcción Civil) con duplicación mensual.',
+      },
+      {
+        time: 14,
+        tag: '0:14',
+        icon: 'file-spreadsheet',
+        title: '4ta Categoría y Boletas',
+        desc: 'Importación directa de TXT SUNAT y boletas oficiales con logo del cliente.',
+      },
+      {
+        time: 23,
+        tag: '0:23',
+        icon: 'check-circle-2',
+        title: 'Validador y Exportación',
+        desc: 'Genera archivos .rem, .jor, .snl, .4ta y .ps4 validados para PDT PLAME.',
+      },
+    ],
+  },
+  {
+    id: 'erp',
+    step: '05',
+    stageLabel: 'Contabilizar',
+    verb: 'CONTABILIZAR',
+    type: 'video',
+    name: 'ATLOB ERP',
+    versionBadge: 'ERP 2026',
+    platform: 'PCGE, SIRE 8.4/14.4 y EEFF NIIF',
+    meta: 'ERP 2026 · PCGE, SIRE 8.4/14.4 y EEFF NIIF',
+    status: 'DISPONIBLE',
+    summary:
+      'Sistema contable y tributario de alta densidad: alta guiada de empresas, registros de compras y ventas conciliados con Libro Diario y Estados Financieros comparativos.',
+    // ACTUALIZAR AQUÍ EL ENLACE REAL DE ATLOB ERP
+    accessUrl: 'https://atlobconsultores.pe/app/erp',
+    accessDisplayLabel: 'atlobconsultores.pe/app/erp',
+    ctaLabel: 'Acceder a ATLOB ERP',
+    whatsappPrompt:
+      'Hola ATLOB Consultores, deseo conocer más sobre ATLOB ERP 2026 para mi operación contable.',
+    videoFile: 'videos/atlob-erp.mp4',
+    posterFile: 'posters/atlob-erp.jpg',
+    chapters: [
+      {
+        time: 0,
+        tag: '0:00',
+        icon: 'building-2',
+        title: 'Alta Guiada Multiempresa',
+        desc: 'Configura RUC, régimen tributario, moneda y PCGE en segundos.',
+      },
+      {
+        time: 10,
+        tag: '0:10',
+        icon: 'book-open-check',
+        title: 'SIRE + Libro Diario',
+        desc: 'Compras (8.4) y Ventas (14.4) conciliadas automáticamente con asientos.',
+      },
+      {
+        time: 18,
+        tag: '0:18',
+        icon: 'scale',
+        title: 'Estados Financieros NIIF',
+        desc: 'Estado de Situación Financiera Formato 3.1 SUNAT comparativo anual.',
+      },
+    ],
+  },
+  {
+    id: 'a-medida',
+    step: '06',
+    stageLabel: 'A Medida',
+    verb: 'SISTEMAS A MEDIDA',
+    type: 'custom',
+    name: 'Sistemas a Medida',
+    versionBadge: 'Desarrollo exclusivo',
+    platform: 'Web / Escritorio / Integraciones',
+    meta: 'Ingeniería Contable & Software a Medida',
+    status: 'A MEDIDA',
+    summary:
+      'Diseñamos herramientas propias conectadas a tus reglas tributarias, bancos, puntos de venta y ERP. Sin licencias rígidas ni procesos manuales repetitivos.',
+    // ENLACE DIRECTO A WHATSAPP CON MENSAJE PRECARGADO DE COTIZACIÓN A MEDIDA
+    accessUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      'Hola ATLOB Consultores, quisiera solicitar un diagnóstico para un sistema a medida enfocado en "Conciliación POS–Bancos" en formato Web / SaaS.'
+    )}`,
+    accessDisplayLabel: `WhatsApp Directo · ${WHATSAPP_DISPLAY}`,
+    ctaLabel: 'Solicitar diagnóstico a medida',
+    isWhatsAppPrimary: true,
+    whatsappPrompt:
+      'Hola ATLOB Consultores, quisiera solicitar un diagnóstico para un sistema a medida enfocado en "Conciliación POS–Bancos" en formato Web / SaaS.',
+  },
+];
+
+export const CUSTOM_ROTATOR: CustomRotatorItem[] = [
+  {
+    q: '¿Concilias 10 hojas de Excel cada mes?',
+    a: 'Lo convertimos en tu propio sistema.',
+  },
+  {
+    q: '¿Necesitas conectar tu POS, bancos y SUNAT?',
+    a: 'Automatizamos tu flujo de extremo a extremo.',
+  },
+  {
+    q: '¿Tu gerencia pide reportes en tiempo real?',
+    a: 'Creamos tableros y apps a la medida de tu negocio.',
+  },
+];
+
+export const CUSTOM_SCENARIOS: CustomScenarioItem[] = [
+  {
+    id: 'conciliacion',
+    label: 'Conciliación POS–Bancos',
+    input: 'Extractos bancarios, reportes Niubiz/Izipay y registro de ventas.',
+    engine: 'Cruce automático por fecha, comisión, lote y comprobante.',
+    output: 'Reporte de diferencias en segundos y asiento contable listo.',
+    deliverable: 'App web o escritorio + exportación Excel/ERP',
+    timeline: 'Entrega estimada: 2 a 3 semanas',
+  },
+  {
+    id: 'sunat',
+    label: 'Integraciones API / SUNAT',
+    input: 'Consultas manuales de RUC, tipo de cambio, CPE o SIRE.',
+    engine: 'Conectores seguros con validación en lote y alertas automáticas.',
+    output: 'Base de datos limpia sincronizada con tu flujo diario.',
+    deliverable: 'Microservicio / conector + panel de control',
+    timeline: 'Entrega estimada: 2 a 4 semanas',
+  },
+  {
+    id: 'bi',
+    label: 'Apps Internas y Tableros BI',
+    input: 'Datos dispersos entre contabilidad, planillas y cobranzas.',
+    engine: 'Modelo centralizado de indicadores financieros y tributarios.',
+    output: 'Tablero ejecutivo con márgenes, IGV proyectado y alertas.',
+    deliverable: 'Plataforma web privada con roles por usuario',
+    timeline: 'Entrega estimada: 3 a 5 semanas',
+  },
+];
+
+export const CUSTOM_FORMATS = [
+  'Web / SaaS',
+  'Escritorio Windows',
+  'Automatización Excel',
+  'Integración API',
+] as const;
+
+export type CustomFormatOption = (typeof CUSTOM_FORMATS)[number];
+
+export const ERP_MODULES: ErpModuleItem[] = [
+  {
+    id: 'rce',
+    code: 'RCE 8.4',
+    label: 'Compras RCE 8.4',
+    progressPct: 95,
+    detail: 'Registro estructurado SIRE con validación automática de comprobantes y notas.',
+  },
+  {
+    id: 'ubl',
+    code: 'UBL 2.1',
+    label: 'Facturación UBL 2.1',
+    progressPct: 88,
+    detail: 'Emisión electrónica XML/CDR alineada a catálogos SUNAT y asiento automático.',
+  },
+  {
+    id: 'prorrata',
+    code: 'IGV',
+    label: 'Prorrata IGV',
+    progressPct: 82,
+    detail: 'Cálculo automatizado de coeficiente para operaciones gravadas y no gravadas.',
+  },
+  {
+    id: 'planillas',
+    code: 'PLAME',
+    label: 'Planillas',
+    progressPct: 76,
+    detail: 'Boletas, provisiones de gratificaciones/CTS e integración directa de asientos.',
+  },
+  {
+    id: 'tesoreria',
+    code: 'CAJA',
+    label: 'Tesorería',
+    progressPct: 74,
+    detail: 'Conciliación bancaria, cuentas por cobrar/pagar y trazabilidad de detracciones.',
+  },
+  {
+    id: 'eeff',
+    code: 'PCGE',
+    label: 'EEFF PCGE',
+    progressPct: 68,
+    detail: 'Balance de comprobación, Estado de Situación Financiera y Resultados PCGE.',
+  },
+];
+
+export const CUSTOM_SOFTWARE_CHIPS: CustomSoftwareChip[] = [
+  {
+    id: 'automatizacion',
+    label: 'Automatización SUNAT/Excel',
+    deliverable: 'Scripts, macros avanzadas o utilitarios Windows sin tareas manuales repetitivas.',
+    modality: 'Entrega acotada · Capacitación incluida',
+  },
+  {
+    id: 'sistema-web',
+    label: 'Sistema Web / ERP interno',
+    deliverable: 'Aplicación web privada para ventas, inventarios, caja, reportes y control gerencial.',
+    modality: 'Arquitectura modular · Propiedad del cliente',
+  },
+  {
+    id: 'integracion-api',
+    label: 'Integración API / Facturación',
+    deliverable: 'Conexión entre tu punto de venta, facturador OSE/SUNAT, bancos y contabilidad.',
+    modality: 'Flujo trazable · Soporte técnico directo',
+  },
+];
+
+export type BillingCycle = 'monthly' | 'annual';
+
+export interface SoftwarePackTier {
+  id: string;
+  label: string;
+  capacityNote: string;
+  monthlyPrice: number;
+  referenceMonthlyPrice: number;
+  annualPrice: number;
+}
+
+export interface SoftwarePackItem {
+  id: 'duo-sunat' | 'estudio-operativo' | 'ecosistema-total';
+  name: string;
+  subtitle: string;
+  savingsBadge: string;
+  featured?: boolean;
+  featuredLabel?: string;
+  annualBonusNote?: string;
+  tiers: SoftwarePackTier[];
+  included: string[];
+}
+
+export interface IndividualSubscriptionTier {
+  id: string;
+  label: string;
+  capacity: string;
+  monthlyPrice: number;
+  annualPrice: number;
+}
+
+export interface IndividualProjectOption {
+  id: string;
+  label: string;
+  pricePrefix?: string;
+  priceAmount: number;
+  priceSuffix: string;
+  scopeDetail: string;
+}
+
+export interface SoftwareIndividualPlan {
+  id: SoftwareStationId;
+  step: string;
+  name: string;
+  badge?: string;
+  tagline: string;
+  pricingMode: 'subscription' | 'project';
+  subscriptionTiers?: IndividualSubscriptionTier[];
+  projectOptions?: IndividualProjectOption[];
+  footerNote?: string;
+}
+
+/**
+ * TARIFARIO CENTRALIZADO DE PACKS ATLOB SOFTWARE (PRECIOS EN SOLES CON IGV 18% INCLUIDO)
+ * Modifica aquí los importes, capacidades o notas y se actualizarán automáticamente en /software.
+ */
+export const SOFTWARE_PACKS: SoftwarePackItem[] = [
+  {
+    id: 'duo-sunat',
+    name: 'Pack Dúo SUNAT',
+    subtitle: 'ATLOB Buzón + ATLOB Sync v2.0',
+    savingsBadge: 'Ahorro ~20%',
+    tiers: [
+      {
+        id: 'independiente',
+        label: 'Independiente',
+        capacityNote: 'Hasta 15–20 RUCs · 1 PC',
+        monthlyPrice: 95,
+        referenceMonthlyPrice: 118,
+        annualPrice: 950,
+      },
+      {
+        id: 'estudio',
+        label: 'Estudio',
+        capacityNote: 'Hasta 60–70 RUCs · 2 PCs',
+        monthlyPrice: 189,
+        referenceMonthlyPrice: 238,
+        annualPrice: 1890,
+      },
+      {
+        id: 'estudio-pro',
+        label: 'Estudio Pro',
+        capacityNote: 'Hasta 150 RUCs · 5 PCs',
+        monthlyPrice: 319,
+        referenceMonthlyPrice: 399,
+        annualPrice: 3190,
+      },
+    ],
+    included: [
+      'Monitoreo diario masivo de Buzón SOL y clasificación de actos críticos',
+      'Vista previa PDF integrada y descarga estructurada en ZIP con bitácora',
+      'Propuestas SIRE RVIE/RCE, bóveda XML/PDF/CDR y validador CPE v2.0',
+      'Cruce SPOT de detracciones y Pre-Liquidación PDT 621 en vivo',
+    ],
+  },
+  {
+    id: 'estudio-operativo',
+    name: 'Pack Estudio Operativo',
+    subtitle: 'Buzón + Sync + Panel + Planillas',
+    savingsBadge: 'Ahorro ~26%',
+    featured: true,
+    featuredLabel: 'MÁS ELEGIDO',
+    tiers: [
+      {
+        id: 'independiente',
+        label: 'Independiente',
+        capacityNote: 'Hasta 15–20 RUCs · 40 clientes Panel · 5 emp. Planillas',
+        monthlyPrice: 219,
+        referenceMonthlyPrice: 296,
+        annualPrice: 2190,
+      },
+      {
+        id: 'estudio',
+        label: 'Estudio',
+        capacityNote: 'Hasta 60–70 RUCs · 120 clientes Panel · 25 emp. Planillas',
+        monthlyPrice: 429,
+        referenceMonthlyPrice: 576,
+        annualPrice: 4290,
+      },
+    ],
+    included: [
+      'Todo el alcance de ATLOB Buzón + ATLOB Sync v2.0',
+      'ATLOB Panel: control de pendientes, vencimientos por dígito RUC y CRM',
+      'ATLOB Planillas: Tabla 22 editable, 4ta Categoría TXT y exportación PLAME',
+      'Soporte técnico directo y actualizaciones normativas incluidas',
+    ],
+  },
+  {
+    id: 'ecosistema-total',
+    name: 'Pack Ecosistema Total ATLOB',
+    subtitle: 'Los 5 sistemas: Buzón + Sync + Panel + Planillas + ERP + 15% dcto. en sistemas a medida',
+    savingsBadge: 'Ahorro ~31%',
+    annualBonusNote: 'Incluye 15% de descuento preferencial en desarrollos a medida',
+    tiers: [
+      {
+        id: 'estudio',
+        label: 'Estudio',
+        capacityNote: 'Hasta 60–70 RUCs · 30 ERP · 4 usuarios',
+        monthlyPrice: 559,
+        referenceMonthlyPrice: 805,
+        annualPrice: 5590,
+      },
+      {
+        id: 'estudio-pro',
+        label: 'Estudio Pro',
+        capacityNote: 'Hasta 150 RUCs · 100 ERP · 8 usuarios',
+        monthlyPrice: 899,
+        referenceMonthlyPrice: 1296,
+        annualPrice: 8990,
+      },
+    ],
+    included: [
+      'ATLOB Buzón + ATLOB Sync v2.0 + ATLOB Panel + ATLOB Planillas',
+      'ATLOB ERP 2026: PCGE, Compras/Ventas SIRE 8.4/14.4 y EEFF NIIF',
+      '15% de descuento preferencial en desarrollos y automatizaciones a medida',
+      'Despliegue acompañado y soporte prioritario en Huancayo y remoto',
+    ],
+  },
+];
+
+/**
+ * TARIFARIO CENTRALIZADO POR APLICATIVO INDIVIDUAL (6 SOLUCIONES · PRECIOS EN SOLES CON IGV 18% INCLUIDO)
+ * En licencias por suscripción, el plan anual equivale a 10 meses por 12 meses de servicio (-17% · 2 meses gratis).
+ */
+export const SOFTWARE_INDIVIDUAL_PLANS: SoftwareIndividualPlan[] = [
+  {
+    id: 'buzon',
+    step: '01',
+    name: 'ATLOB Buzón',
+    tagline: 'Monitoreo diario masivo de Buzón SOL (SUNAT) con clasificación de actos críticos, vista previa PDF y descarga ZIP.',
+    pricingMode: 'subscription',
+    subscriptionTiers: [
+      {
+        id: 'independiente',
+        label: 'Independiente',
+        capacity: 'Hasta 20 RUCs',
+        monthlyPrice: 49,
+        annualPrice: 490,
+      },
+      {
+        id: 'estudio',
+        label: 'Estudio',
+        capacity: 'Hasta 70 RUCs',
+        monthlyPrice: 99,
+        annualPrice: 990,
+      },
+      {
+        id: 'corporativo',
+        label: 'Corporativo',
+        capacity: 'Hasta 150 RUCs',
+        monthlyPrice: 169,
+        annualPrice: 1690,
+      },
+    ],
+  },
+  {
+    id: 'sync',
+    step: '02',
+    name: 'ATLOB Sync v2.0',
+    tagline: 'Descarga y validación masiva de propuestas SIRE (RVIE/RCE), bóveda XML/PDF/CDR, cruce SPOT y Pre-Liquidación PDT 621.',
+    pricingMode: 'subscription',
+    subscriptionTiers: [
+      {
+        id: 'independiente',
+        label: 'Independiente',
+        capacity: 'Hasta 15 RUCs · 1 PC',
+        monthlyPrice: 69,
+        annualPrice: 690,
+      },
+      {
+        id: 'estudio',
+        label: 'Estudio',
+        capacity: 'Hasta 60 RUCs · 2 PCs',
+        monthlyPrice: 139,
+        annualPrice: 1390,
+      },
+      {
+        id: 'estudio-pro',
+        label: 'Estudio Pro',
+        capacity: 'Hasta 150 RUCs · 5 PCs',
+        monthlyPrice: 230,
+        annualPrice: 2300,
+      },
+    ],
+    footerNote: 'Excedente de RUCs negociable para estudios de mayor volumen.',
+  },
+  {
+    id: 'panel',
+    step: '03',
+    name: 'ATLOB Panel',
+    tagline: 'Centro de mando para estudios contables: carga laboral, vencimientos por dígito RUC, KPIs del equipo, biblioteca y CRM.',
+    pricingMode: 'subscription',
+    subscriptionTiers: [
+      {
+        id: 'estudio-base',
+        label: 'Estudio Base',
+        capacity: 'Hasta 3 usuarios · 40 clientes',
+        monthlyPrice: 99,
+        annualPrice: 990,
+      },
+      {
+        id: 'estudio-pro',
+        label: 'Estudio Pro',
+        capacity: 'Hasta 8 usuarios · 120 clientes',
+        monthlyPrice: 179,
+        annualPrice: 1790,
+      },
+      {
+        id: 'corporativo',
+        label: 'Corporativo',
+        capacity: 'Hasta 15 usuarios · 250 clientes',
+        monthlyPrice: 289,
+        annualPrice: 2890,
+      },
+    ],
+  },
+  {
+    id: 'planillas',
+    step: '04',
+    name: 'ATLOB Planillas',
+    tagline: 'Gestión integral de planillas multiempresa con Tabla 22 editable, 4ta Categoría TXT, boletas D.S. 001-98-TR y exportación PLAME.',
+    pricingMode: 'subscription',
+    subscriptionTiers: [
+      {
+        id: 'independiente',
+        label: 'Independiente',
+        capacity: 'Hasta 5 empresas · 50 trabajadores',
+        monthlyPrice: 79,
+        annualPrice: 790,
+      },
+      {
+        id: 'estudio',
+        label: 'Estudio',
+        capacity: 'Hasta 25 empresas · 250 trabajadores',
+        monthlyPrice: 159,
+        annualPrice: 1590,
+      },
+      {
+        id: 'estudio-pro',
+        label: 'Estudio Pro',
+        capacity: 'Hasta 80 empresas · 800 trabajadores',
+        monthlyPrice: 259,
+        annualPrice: 2590,
+      },
+    ],
+  },
+  {
+    id: 'erp',
+    step: '05',
+    name: 'ATLOB ERP',
+    badge: 'ERP 2026',
+    tagline: 'Sistema contable y tributario de alta densidad: PCGE, Compras/Ventas SIRE 8.4/14.4 conciliadas con Libro Diario y EEFF NIIF.',
+    pricingMode: 'subscription',
+    subscriptionTiers: [
+      {
+        id: 'empresa',
+        label: 'Empresa',
+        capacity: '1 RUC · 2 usuarios',
+        monthlyPrice: 119,
+        annualPrice: 1190,
+      },
+      {
+        id: 'estudio',
+        label: 'Estudio',
+        capacity: 'Hasta 30 RUCs · 4 usuarios',
+        monthlyPrice: 229,
+        annualPrice: 2290,
+      },
+      {
+        id: 'multi-equipo',
+        label: 'Multi-equipo',
+        capacity: 'Hasta 100 RUCs · 8 usuarios',
+        monthlyPrice: 349,
+        annualPrice: 3490,
+      },
+    ],
+  },
+  {
+    id: 'a-medida',
+    step: '06',
+    name: 'Sistemas a Medida',
+    badge: 'Cotización cerrada tras diagnóstico',
+    tagline: 'Desarrollo exclusivo conectado a tus reglas tributarias, bancos, puntos de venta y ERP.',
+    pricingMode: 'project',
+    projectOptions: [
+      {
+        id: 'automatizacion-conector',
+        label: 'Automatización / Conector API',
+        pricePrefix: 'Desde',
+        priceAmount: 450,
+        priceSuffix: 'pago único',
+        scopeDetail: 'Utilitarios SUNAT/Excel, conectores API y automatizaciones operativas',
+      },
+      {
+        id: 'app-exclusiva',
+        label: 'App Web o Escritorio Exclusiva',
+        pricePrefix: 'Desde',
+        priceAmount: 1500,
+        priceSuffix: 'cotización cerrada tras diagnóstico',
+        scopeDetail: 'Sistema web privado, app de escritorio o tablero BI conectado a tu operación',
+      },
+    ],
+    footerNote: 'Evaluación técnica inicial y cotización cerrada tras diagnóstico.',
+  },
+];
+
+
+
 

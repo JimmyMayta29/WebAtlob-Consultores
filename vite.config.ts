@@ -6,9 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    // Default to relative './' so the built bundle works on any GitHub Pages
-    // repository URL (/<repo>/), custom domain (/), or AI Studio preview without a blank screen.
-    base: process.env.VITE_BASE_PATH || './',
+    // Default to '/' for Cloud Run & local SSR so deep routes (/revista/:slug) resolve assets from root;
+    // GitHub Actions passes VITE_BASE_PATH="/<repo>/" automatically during Pages build.
+    base: process.env.VITE_BASE_PATH || '/',
     plugins: [
       react(),
       tailwindcss(),

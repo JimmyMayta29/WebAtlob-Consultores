@@ -32,15 +32,21 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build static frontend for GitHub Pages (dynamic repository base path)
-        env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
-        run: npx vite build --base="/${{ github.event.repository.name }}/"
+      - name: Build static frontend (root base for atlobconsultores.com CNAME, or repo subpath fallback)
+        run: |
+          if [ -s public/CNAME ]; then
+            echo "Custom domain detected in public/CNAME ($(cat public/CNAME)) -> building with base '/'"
+            VITE_BASE_PATH="/" npx vite build --base="/"
+          else
+            echo "No custom CNAME -> building with repository base '/${{ github.event.repository.name }}/'"
+            VITE_BASE_PATH="/${{ github.event.repository.name }}/" npx vite build --base="/${{ github.event.repository.name }}/"
+          fi
 
-      - name: Ensure 404.html SPA fallback and .nojekyll exist
+      - name: Ensure 404.html SPA fallback, CNAME and .nojekyll exist
         run: |
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
+          if [ -s public/CNAME ]; then cp public/CNAME dist/CNAME; fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

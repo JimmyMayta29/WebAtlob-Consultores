@@ -29,7 +29,7 @@ export function RevistaArticleView({ article, onNavigate }: RevistaArticleViewPr
   const { scrollYProgress } = useScroll();
   const [copiedLink, setCopiedLink] = useState(false);
   const [currentUrl, setCurrentUrl] = useState(
-    `https://atlobconsultores.pe/revista/${article.slug}`
+    `https://atlobconsultores.com/revista/${article.slug}`
   );
 
   useEffect(() => {

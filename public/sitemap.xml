@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://atlobconsultores.pe/</loc>
+    <loc>https://atlobconsultores.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://atlobconsultores.pe/diagnosticos</loc>
+    <loc>https://atlobconsultores.com/diagnosticos</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlobconsultores.pe/servicios</loc>
+    <loc>https://atlobconsultores.com/servicios</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlobconsultores.pe/revista</loc>
+    <loc>https://atlobconsultores.com/revista</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlobconsultores.pe/revista/devoluciones-ventas-niif-15-pcge</loc>
+    <loc>https://atlobconsultores.com/revista/devoluciones-ventas-niif-15-pcge</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlobconsultores.pe/revista/reparos-sunat-depreciacion-activo-fijo</loc>
+    <loc>https://atlobconsultores.com/revista/reparos-sunat-depreciacion-activo-fijo</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlobconsultores.pe/revista/provision-gratificaciones-cts-plame</loc>
+    <loc>https://atlobconsultores.com/revista/provision-gratificaciones-cts-plame</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://atlobconsultores.pe/panel</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://atlobconsultores.pe/metodologia</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://atlobconsultores.pe/cotizacion</loc>
+    <loc>https://atlobconsultores.com/software</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://atlobconsultores.pe/libro-de-reclamaciones</loc>
+    <loc>https://atlobconsultores.com/metodologia</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atlobconsultores.com/cotizacion</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://atlobconsultores.com/libro-de-reclamaciones</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://atlobconsultores.pe/terminos-y-condiciones</loc>
+    <loc>https://atlobconsultores.com/terminos-y-condiciones</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://atlobconsultores.pe/politica-de-privacidad</loc>
+    <loc>https://atlobconsultores.com/politica-de-privacidad</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

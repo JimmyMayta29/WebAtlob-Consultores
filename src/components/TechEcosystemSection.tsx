@@ -227,13 +227,11 @@ export function TechEcosystemSection({
           <button
             type="button"
             onClick={() =>
-              onRequestQuoteForNeed
-                ? onRequestQuoteForNeed('panel')
-                : onNavigate?.('/panel')
+              onNavigate ? onNavigate('/software') : onRequestQuoteForNeed?.('panel')
             }
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B2B4C] hover:text-[#1E6B9E] transition-colors cursor-pointer self-start lg:self-auto"
           >
-            <span>Explorar Panel Ejecutivo BI</span>
+            <span>Explorar ATLOB Software</span>
             <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>
         </motion.div>

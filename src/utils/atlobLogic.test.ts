@@ -23,10 +23,34 @@ import {
   buildRouteHref,
   extractRevistaSlug,
   getRouteMeta,
+  isLegacyPanelPath,
   NAV_ROUTES,
   normalizeRoutePath,
 } from './routes';
-import { LEGAL_ENTITY, PRIVACY_SECTIONS, SERVICES_FAQS, SOCIAL_LINKS, TERMS_SECTIONS } from '../data/atlobData';
+import {
+  LEGAL_ENTITY,
+  PRIVACY_SECTIONS,
+  SERVICES_FAQS,
+  SOCIAL_LINKS,
+  SOFTWARE_CATALOG,
+  SOFTWARE_INDIVIDUAL_PLANS,
+  SOFTWARE_PACKS,
+  TERMS_SECTIONS,
+} from '../data/atlobData';
+import {
+  buildGuidedDemoWhatsAppUrl,
+  buildIndividualPlanWhatsAppUrl,
+  buildMultiIndividualWhatsAppUrl,
+  buildPackWhatsAppUrl,
+  buildStationWhatsAppUrl,
+  computeIndividualBundleSummary,
+  computeIndividualSubscriptionPricing,
+  computePackPricing,
+  computeSyncSimulationState,
+  findSoftwareStationIndex,
+  resolveSwipeStationTransition,
+  resolveWheelStationTransition,
+} from './softwareLogic';
 import { REVISTA_ARTICLES } from '../data/revistaData';
 import { filterServiceFaqs, toggleAccordionId } from './faqLogic';
 import { cycleShowcaseIndex, formatShowcaseCounter } from './showcaseLogic';
@@ -217,7 +241,12 @@ test('Route normalizer resolves all 7 main routes, /revista/:slug, legal Peru ro
     '/revista/reparos-sunat-depreciacion-activo-fijo'
   );
   assert.equal(normalizeRoutePath('/revista/articulo-inexistente'), '/404');
-  assert.equal(normalizeRoutePath('/panel'), '/panel');
+  assert.ok(NAV_ROUTES.some((r) => r.path === '/software' && r.navLabel === 'Software'));
+  assert.equal(normalizeRoutePath('/software'), '/software');
+  assert.equal(normalizeRoutePath('/panel'), '/software');
+  assert.equal(isLegacyPanelPath('/panel'), true);
+  assert.equal(isLegacyPanelPath('/WebAtlob-Consultores/panel/'), true);
+  assert.equal(isLegacyPanelPath('/software'), false);
   assert.equal(normalizeRoutePath('/metodologia'), '/metodologia');
   assert.equal(normalizeRoutePath('/cotizacion'), '/cotizacion');
   assert.equal(normalizeRoutePath('/politica-de-privacidad'), '/politica-de-privacidad');
@@ -333,3 +362,144 @@ test('Services FAQ filter, showcase cycler, and Direct Contact + Social links wo
   const fb = SOCIAL_LINKS.find((s) => s.id === 'facebook');
   assert.equal(fb?.url, 'https://www.facebook.com/Altoconsultores');
 });
+
+test('SOFTWARE_CATALOG contains 6 ordered stations with video chapters and Sistemas a Medida closure', () => {
+  assert.equal(SOFTWARE_CATALOG.length, 6);
+  assert.deepEqual(
+    SOFTWARE_CATALOG.map((s) => s.id),
+    ['buzon', 'sync', 'panel', 'planillas', 'erp', 'a-medida']
+  );
+  assert.deepEqual(
+    SOFTWARE_CATALOG.map((s) => s.step),
+    ['01', '02', '03', '04', '05', '06']
+  );
+  assert.ok(
+    SOFTWARE_CATALOG.every(
+      (s) => !s.name.toLowerCase().includes('sanciones') && !s.name.toLowerCase().includes('fiscal ai')
+    )
+  );
+  assert.equal(findSoftwareStationIndex('panel'), 2);
+  assert.equal(findSoftwareStationIndex('panel-bi'), 2);
+  assert.equal(SOFTWARE_CATALOG[0].videoFile, 'videos/atlob-buzon.mp4');
+  assert.equal(SOFTWARE_CATALOG[4].videoFile, 'videos/atlob-erp.mp4');
+  assert.ok(SOFTWARE_CATALOG[5].accessUrl.startsWith('https://wa.me/51940781298?text='));
+});
+
+test('Software Hub wheel & swipe navigation switches smoothly and never traps scroll at boundaries 01 and 06', () => {
+  // Scrolling up at station 01 must release native page scroll
+  const topBoundary = resolveWheelStationTransition(0, 6, -40, 1000);
+  assert.equal(topBoundary.changed, false);
+  assert.equal(topBoundary.shouldPreventScroll, false);
+
+  // Scrolling down at station 06 must release native page scroll
+  const bottomBoundary = resolveWheelStationTransition(5, 6, 40, 1000);
+  assert.equal(bottomBoundary.changed, false);
+  assert.equal(bottomBoundary.shouldPreventScroll, false);
+
+  // Scrolling down at station 01 advances to 02 and prevents page jump
+  const advance = resolveWheelStationTransition(0, 6, 45, 600);
+  assert.equal(advance.changed, true);
+  assert.equal(advance.nextIndex, 1);
+  assert.equal(advance.direction, 1);
+  assert.equal(advance.shouldPreventScroll, true);
+
+  // Cooldown prevents accidental multi-station jumps
+  const cooled = resolveWheelStationTransition(1, 6, 45, 120, 450);
+  assert.equal(cooled.changed, false);
+  assert.equal(cooled.shouldPreventScroll, true);
+
+  // Mobile horizontal swipe
+  const swipeNext = resolveSwipeStationTransition(1, 6, -80, 12);
+  assert.equal(swipeNext.changed, true);
+  assert.equal(swipeNext.nextIndex, 2);
+});
+
+test('ATLOB Sync simulator and Sistemas a Medida WhatsApp URL customizer work accurately', () => {
+  const base = computeSyncSimulationState(0);
+  const run1 = computeSyncSimulationState(1);
+  const run3 = computeSyncSimulationState(3);
+
+  assert.ok(run1.validatedCpe > base.validatedCpe);
+  assert.equal(run1.spotMatchPct, 100);
+  assert.equal(run3.pdtProgressPct, 100);
+
+  const customStation = SOFTWARE_CATALOG[5];
+  const apiQuoteUrl = buildStationWhatsAppUrl(customStation, 'integracion-api');
+  assert.ok(apiQuoteUrl.startsWith('https://wa.me/51940781298?text='));
+  assert.ok(decodeURIComponent(apiQuoteUrl).includes('Integración API / Facturación'));
+});
+
+test('Software Pricing packs & 6 individual plans compute exact revalued IGV-included rates, 10x annual discounts, and WhatsApp URLs', () => {
+  assert.equal(SOFTWARE_PACKS.length, 3);
+  assert.equal(SOFTWARE_INDIVIDUAL_PLANS.length, 6);
+
+  // Pack Estudio Operativo (Estudio): S/ 429/mes vs S/ 576 -> Ahorras S/ 147/mes
+  const estudioPack = SOFTWARE_PACKS.find((p) => p.id === 'estudio-operativo');
+  assert.ok(estudioPack);
+  assert.equal(estudioPack.featured, true);
+
+  const estudioMonthly = computePackPricing(estudioPack, 'estudio', 'monthly');
+  assert.equal(estudioMonthly.price, 429);
+  assert.equal(estudioMonthly.referencePrice, 576);
+  assert.equal(estudioMonthly.savingsAmount, 147);
+  assert.equal(estudioMonthly.savingsLabel, 'Ahorras S/ 147/mes');
+
+  const estudioAnnual = computePackPricing(estudioPack, 'estudio', 'annual');
+  assert.equal(estudioAnnual.price, 4290);
+  assert.equal(estudioAnnual.periodSuffix, '/año');
+
+  const packWaUrl = buildPackWhatsAppUrl(estudioPack, 'estudio', 'annual');
+  assert.ok(packWaUrl.startsWith('https://wa.me/51940781298?text='));
+  assert.ok(decodeURIComponent(packWaUrl).includes('Pack Estudio Operativo'));
+  assert.ok(decodeURIComponent(packWaUrl).includes('Estudio'));
+  assert.ok(decodeURIComponent(packWaUrl).includes('Anual'));
+
+  // Individual subscription: 10x annual rule
+  const syncPlan = SOFTWARE_INDIVIDUAL_PLANS.find((p) => p.id === 'sync');
+  assert.ok(syncPlan);
+  const syncProAnnual = computeIndividualSubscriptionPricing(syncPlan, 'estudio-pro', 'annual');
+  assert.ok(syncProAnnual);
+  assert.equal(syncProAnnual.price, 2300);
+  assert.equal(syncProAnnual.referencePrice, 230 * 12);
+
+  // Panel subscription plan (Estudio Base = S/ 99/mes)
+  const panelPlan = SOFTWARE_INDIVIDUAL_PLANS.find((p) => p.id === 'panel');
+  assert.ok(panelPlan);
+  const panelWa = buildIndividualPlanWhatsAppUrl(panelPlan, 'estudio-base', 'monthly');
+  assert.ok(decodeURIComponent(panelWa).includes('ATLOB Panel'));
+  assert.ok(decodeURIComponent(panelWa).includes('99'));
+
+  // Project plan (Sistemas a Medida)
+  const customPlan = SOFTWARE_INDIVIDUAL_PLANS.find((p) => p.id === 'a-medida');
+  assert.ok(customPlan);
+  const customWa = buildIndividualPlanWhatsAppUrl(customPlan, 'automatizacion-conector', 'monthly');
+  assert.ok(decodeURIComponent(customWa).includes('Sistemas a Medida'));
+  assert.ok(decodeURIComponent(customWa).includes('450'));
+
+  const demoWa = buildGuidedDemoWhatsAppUrl();
+  assert.ok(demoWa.startsWith('https://wa.me/51940781298?text='));
+  assert.ok(decodeURIComponent(demoWa).includes('15 minutos'));
+
+  // Multi-app individual bundle estimator recommends Pack Dúo SUNAT & encodes combined quote
+  const duoBundle = computeIndividualBundleSummary(
+    ['buzon', 'sync'],
+    { buzon: 'independiente', sync: 'independiente' },
+    'monthly'
+  );
+  assert.equal(duoBundle.count, 2);
+  assert.equal(duoBundle.subscriptionTotal, 49 + 69);
+  assert.equal(duoBundle.suggestedPackName, 'Pack Dúo SUNAT');
+
+  const multiWa = buildMultiIndividualWhatsAppUrl(
+    ['buzon', 'sync'],
+    { buzon: 'estudio', sync: 'estudio' },
+    'annual'
+  );
+  assert.ok(multiWa.startsWith('https://wa.me/51940781298?text='));
+  assert.ok(decodeURIComponent(multiWa).includes('ATLOB Buzón'));
+  assert.ok(decodeURIComponent(multiWa).includes('ATLOB Sync v2.0'));
+  assert.ok(decodeURIComponent(multiWa).includes('Anual'));
+});
+
+
+
