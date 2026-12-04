@@ -1,0 +1,7 @@
+# Excluir artefactos no públicos del despliegue en Cloudflare Workers Static Assets
+server/
+404.html
+.nojekyll
+CNAME
+assets/aistudio/index_4497e98a.html
+*.map

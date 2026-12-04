@@ -1,3 +1,10 @@
-# Redirección SPA para Cloudflare Pages (rutas limpias /software, /revista/:slug, /diagnosticos, etc.)
-/panel  /software  301
-/*      /index.html  200
+# Redirecciones limpias para Cloudflare Workers Static Assets
+/panel /software 301
+/panel/ /software 301
+/reclamaciones /libro-de-reclamaciones 301
+/reclamaciones/ /libro-de-reclamaciones 301
+/privacidad /politica-de-privacidad 301
+/privacidad/ /politica-de-privacidad 301
+/terminos /terminos-y-condiciones 301
+/terminos/ /terminos-y-condiciones 301
+/app/* /software 302

@@ -108,20 +108,6 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
     description: 'Novedades, alertas tributarias y contacto',
     url: 'https://www.facebook.com/Altoconsultores',
   },
-  {
-    id: 'tiktok',
-    name: 'TikTok',
-    handle: '@atlobconsultores',
-    description: 'Tips diarios, casos prácticos y cultura ATLOB',
-    url: 'https://www.tiktok.com/@atlobconsultores',
-  },
-  {
-    id: 'youtube',
-    name: 'YouTube',
-    handle: '@atlobconsultores',
-    description: 'Guías paso a paso y demostraciones de nuestro ecosistema',
-    url: 'https://www.youtube.com/@atlobconsultores',
-  },
 ];
 
 export const DIRECT_CONTACT_TOPICS: DirectContactTopic[] = [
@@ -544,7 +530,7 @@ export const LEGAL_ENTITY: LegalEntityInfo = {
   fiscalAddress: 'Huancayo, Junín – Atención presencial previa coordinación y remota a nivel nacional',
   city: 'Huancayo – Junín',
   country: 'Perú',
-  email: 'contacto@atlobconsultores.com',
+  email: 'atlobconsultores@gmail.com',
   phoneDisplay: '+51 940 781 298',
   whatsappNumber: '51940781298',
   responseDaysBusiness: 15,
@@ -565,7 +551,7 @@ export const PRIVACY_SECTIONS = [
   },
   {
     title: '4. Flujo transfronterizo de datos y servicios de infraestructura en la nube',
-    body: 'En cumplimiento del deber de transparencia del D.S. N.° 016-2024-JUS, informamos que este sitio web utiliza infraestructura de alojamiento web estático y distribución de contenidos en la nube (GitHub Pages / servidores internacionales con estándares ISO/IEC 27001), lo que puede implicar flujo transfronterizo técnico de metadatos de navegación únicamente para garantizar la disponibilidad, seguridad y entrega del portal.',
+    body: 'En cumplimiento del deber de transparencia del D.S. N.° 016-2024-JUS, informamos que este sitio web utiliza infraestructura de alojamiento web estático, seguridad perimetral y distribución de contenidos en la nube a través de Cloudflare, Inc. (servidores internacionales con cifrado HTTPS/TLS y estándares ISO/IEC 27001), lo que puede implicar flujo transfronterizo técnico de metadatos de navegación únicamente para garantizar la disponibilidad, seguridad y entrega del portal.',
   },
   {
     title: '5. Gestión y notificación de incidentes de seguridad (Plazo 48 horas)',
@@ -573,7 +559,7 @@ export const PRIVACY_SECTIONS = [
   },
   {
     title: '6. Ejercicio gratuito de Derechos ARCO y portabilidad',
-    body: 'Como titular de tus datos personales, puedes ejercer de forma totalmente gratuita tus derechos de Acceso, Rectificación, Cancelación, Oposición (ARCO) y portabilidad, así como revocar tu consentimiento en cualquier momento, enviando tu solicitud a contacto@atlobconsultores.com o a nuestro canal oficial de WhatsApp +51 940 781 298.',
+    body: 'Como titular de tus datos personales, puedes ejercer de forma totalmente gratuita tus derechos de Acceso, Rectificación, Cancelación, Oposición (ARCO) y portabilidad, así como revocar tu consentimiento en cualquier momento, enviando tu solicitud a atlobconsultores@gmail.com o a nuestro canal oficial de WhatsApp +51 940 781 298. Atendemos dentro de los plazos legales (8 días hábiles para información, 20 días hábiles para acceso y 10 días hábiles para rectificación, cancelación u oposición); de no ser atendido debidamente, puedes acudir ante la Autoridad Nacional de Protección de Datos Personales (ANPDP — MINJUSDH).',
   },
 ];
 
@@ -782,8 +768,8 @@ export const SOFTWARE_CATALOG: SoftwareStation[] = [
     summary:
       'Monitoreo diario masivo de Buzón SOL (SUNAT) con clasificación de actos críticos, vista previa PDF integrada y descarga estructurada en ZIP.',
     // ACTUALIZAR AQUÍ EL ENLACE REAL DE ATLOB BUZÓN
-    accessUrl: 'https://atlobconsultores.pe/app/buzon',
-    accessDisplayLabel: 'atlobconsultores.pe/app/buzon',
+    accessUrl: 'https://atlobconsultores.com/app/buzon',
+    accessDisplayLabel: 'atlobconsultores.com/app/buzon',
     ctaLabel: 'Acceder a ATLOB Buzón',
     whatsappPrompt:
       'Hola ATLOB Consultores, quisiera conocer más sobre ATLOB Buzón para monitoreo masivo de Buzón SOL.',
@@ -827,8 +813,8 @@ export const SOFTWARE_CATALOG: SoftwareStation[] = [
     summary:
       'Descarga y validación masiva de propuestas SIRE (RVIE/RCE), bóveda XML/PDF/CDR, cruce de Detracciones SPOT y Pre-Liquidación PDT 621.',
     // ACTUALIZAR AQUÍ EL ENLACE REAL / INSTALADOR DE ATLOB SYNC
-    accessUrl: 'https://atlobconsultores.pe/app/sync',
-    accessDisplayLabel: 'atlobconsultores.pe/app/sync',
+    accessUrl: 'https://atlobconsultores.com/app/sync',
+    accessDisplayLabel: 'atlobconsultores.com/app/sync',
     ctaLabel: 'Acceder a ATLOB Sync',
     whatsappPrompt:
       'Hola ATLOB Consultores, deseo información sobre ATLOB Sync para SIRE, Detracciones SPOT y PDT 621.',
@@ -872,8 +858,8 @@ export const SOFTWARE_CATALOG: SoftwareStation[] = [
     summary:
       'Centro de mando para estudios contables: distribución de carga laboral, vencimientos por dígito RUC, KPIs del equipo, biblioteca documental y pipeline comercial.',
     // ACTUALIZAR AQUÍ EL ENLACE REAL DE ATLOB PANEL
-    accessUrl: 'https://atlobconsultores.pe/app/panel',
-    accessDisplayLabel: 'atlobconsultores.pe/app/panel',
+    accessUrl: 'https://atlobconsultores.com/app/panel',
+    accessDisplayLabel: 'atlobconsultores.com/app/panel',
     ctaLabel: 'Acceder a ATLOB Panel',
     whatsappPrompt:
       'Hola ATLOB Consultores, me interesa conocer ATLOB Panel para controlar mi estudio contable y cartera de clientes.',
@@ -917,8 +903,8 @@ export const SOFTWARE_CATALOG: SoftwareStation[] = [
     summary:
       'Gestión integral de planillas multiempresa con Tabla 22 editable, importador TXT de 4ta Categoría, boletas oficiales D.S. 001-98-TR y exportación PLAME/T-Registro.',
     // ACTUALIZAR AQUÍ EL ENLACE REAL DE ATLOB PLANILLAS
-    accessUrl: 'https://atlobconsultores.pe/app/planillas',
-    accessDisplayLabel: 'atlobconsultores.pe/app/planillas',
+    accessUrl: 'https://atlobconsultores.com/app/planillas',
+    accessDisplayLabel: 'atlobconsultores.com/app/planillas',
     ctaLabel: 'Acceder a ATLOB Planillas',
     whatsappPrompt:
       'Hola ATLOB Consultores, quisiera información sobre ATLOB Planillas multiempresa y exportación PLAME.',
@@ -962,8 +948,8 @@ export const SOFTWARE_CATALOG: SoftwareStation[] = [
     summary:
       'Sistema contable y tributario de alta densidad: alta guiada de empresas, registros de compras y ventas conciliados con Libro Diario y Estados Financieros comparativos.',
     // ACTUALIZAR AQUÍ EL ENLACE REAL DE ATLOB ERP
-    accessUrl: 'https://atlobconsultores.pe/app/erp',
-    accessDisplayLabel: 'atlobconsultores.pe/app/erp',
+    accessUrl: 'https://atlobconsultores.com/app/erp',
+    accessDisplayLabel: 'atlobconsultores.com/app/erp',
     ctaLabel: 'Acceder a ATLOB ERP',
     whatsappPrompt:
       'Hola ATLOB Consultores, deseo conocer más sobre ATLOB ERP 2026 para mi operación contable.',
