@@ -5,10 +5,10 @@ const ASSET_BASE =
   (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
 
 export const BRAND_ASSETS = {
-  isotipoColor: `${ASSET_BASE}assets/aistudio/Isotipo_b792a1ec.jpg`,
-  logoHorizontal: `${ASSET_BASE}assets/aistudio/Logo_Formato_1_4101a807.jpg`,
-  logoVertical: `${ASSET_BASE}assets/aistudio/Logo_formato_2_e92584ae.jpg`,
-  logoAppDark: `${ASSET_BASE}assets/aistudio/Logo_app_ee68f09d.jpg`,
+  isotipoColor: `${ASSET_BASE}assets/aistudio/Isotipo_b792a1ec.webp`,
+  logoHorizontal: `${ASSET_BASE}assets/aistudio/Logo_Formato_1_4101a807.webp`,
+  logoVertical: `${ASSET_BASE}assets/aistudio/Logo_formato_2_e92584ae.webp`,
+  logoAppDark: `${ASSET_BASE}assets/aistudio/Logo_app_ee68f09d.webp`,
 } as const;
 
 interface AtlobMarkSvgProps {
@@ -126,7 +126,8 @@ export function AtlobHorizontalLogo({
     <img
       src={BRAND_ASSETS.logoHorizontal}
       alt="Logotipo institucional de ATLOB Consultores"
-      loading="lazy"
+      loading="eager"
+      fetchPriority="high"
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setImgFailed(true)}
@@ -189,6 +190,7 @@ export function AtlobColorIsotipo({
       alt={decorative ? 'Isotipo decorativo ATLOB Consultores' : alt}
       aria-hidden={decorative ? 'true' : undefined}
       loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setImgFailed(true)}

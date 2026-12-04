@@ -257,9 +257,6 @@ export function HeroSection({
               {/* Protagonist Architectural Visual Stage */}
               <motion.div
                 style={{ x: sceneX, y: sceneY }}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="relative h-[400px] sm:h-[440px] w-full rounded-[32px] overflow-hidden shadow-[0_28px_70px_rgba(11,43,76,0.18)] bg-gradient-to-br from-[#08243E] to-[#1E6B9E]"
               >
                 {/* Continuous gentle Ken Burns zoom loop on architectural navy & warm gold photography */}
@@ -267,7 +264,8 @@ export function HeroSection({
                   <motion.img
                     src={EDITORIAL_PHOTOS.heroNavyGoldArchitecture}
                     alt="Arquitectura corporativa moderna en tonos azul marino y luz cálida dorada"
-                    loading="lazy"
+                    loading="eager"
+                    fetchPriority="high"
                     decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setPhotoFailed(true)}

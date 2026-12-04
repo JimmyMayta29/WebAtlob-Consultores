@@ -584,6 +584,10 @@ export const TERMS_SECTIONS = [
     title: '5. Condiciones de contratación, confidencialidad y jurisdicción',
     body: 'Toda prestación de servicios recurrentes o especializados se formaliza mediante propuesta aprobada y acuerdo escrito que detalla entregables, cronograma, responsabilidades de entrega de información por parte del cliente y honorarios. Cualquier controversia derivada del uso de este portal se rige por las leyes de la República del Perú y la competencia de las autoridades y tribunales correspondientes.',
   },
+  {
+    title: '6. Propiedad industrial, marcas de terceros y no afiliación institucional',
+    body: 'ATLOB Consultores (de Joseph Jimmy Mayta Carhuancho, RUC 10722364002) es una firma privada independiente y no mantiene vínculo, representación ni afiliación oficial con SUNAT, SUNAFIL, INDECOPI ni ninguna entidad del Estado peruano. Las menciones a entidades públicas, normas oficiales (PCGE, NIIF/IFRS, PLAME, SIRE) y marcas o plataformas de terceros (WhatsApp, Facebook, Windows, Excel, entre otras) se realizan únicamente con fines informativos, descriptivos y de compatibilidad técnica conforme al artículo 157° de la Decisión 486 y al Decreto Legislativo N.° 822; todos los signos distintivos pertenecen a sus respectivos titulares.',
+  },
 ];
 
 export const SERVICES_FAQS: ServiceFaqItem[] = [
@@ -774,7 +778,7 @@ export const SOFTWARE_CATALOG: SoftwareStation[] = [
     whatsappPrompt:
       'Hola ATLOB Consultores, quisiera conocer más sobre ATLOB Buzón para monitoreo masivo de Buzón SOL.',
     videoFile: 'videos/atlob-buzon.mp4',
-    posterFile: 'posters/atlob-buzon.jpg',
+    posterFile: 'posters/atlob-buzon.webp',
     chapters: [
       {
         time: 0,
@@ -819,7 +823,7 @@ export const SOFTWARE_CATALOG: SoftwareStation[] = [
     whatsappPrompt:
       'Hola ATLOB Consultores, deseo información sobre ATLOB Sync para SIRE, Detracciones SPOT y PDT 621.',
     videoFile: 'videos/atlob-sync.mp4',
-    posterFile: 'posters/atlob-sync.jpg',
+    posterFile: 'posters/atlob-sync.webp',
     chapters: [
       {
         time: 0,
@@ -864,7 +868,7 @@ export const SOFTWARE_CATALOG: SoftwareStation[] = [
     whatsappPrompt:
       'Hola ATLOB Consultores, me interesa conocer ATLOB Panel para controlar mi estudio contable y cartera de clientes.',
     videoFile: 'videos/atlob-panel.mp4',
-    posterFile: 'posters/atlob-panel.jpg',
+    posterFile: 'posters/atlob-panel.webp',
     chapters: [
       {
         time: 0,
@@ -909,7 +913,7 @@ export const SOFTWARE_CATALOG: SoftwareStation[] = [
     whatsappPrompt:
       'Hola ATLOB Consultores, quisiera información sobre ATLOB Planillas multiempresa y exportación PLAME.',
     videoFile: 'videos/atlob-planillas.mp4',
-    posterFile: 'posters/atlob-planillas.jpg',
+    posterFile: 'posters/atlob-planillas.webp',
     chapters: [
       {
         time: 0,
@@ -954,7 +958,7 @@ export const SOFTWARE_CATALOG: SoftwareStation[] = [
     whatsappPrompt:
       'Hola ATLOB Consultores, deseo conocer más sobre ATLOB ERP 2026 para mi operación contable.',
     videoFile: 'videos/atlob-erp.mp4',
-    posterFile: 'posters/atlob-erp.jpg',
+    posterFile: 'posters/atlob-erp.webp',
     chapters: [
       {
         time: 0,

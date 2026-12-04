@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
@@ -6,21 +6,42 @@ import { HeroSection } from './components/HeroSection';
 import { ValuePropSection } from './components/ValuePropSection';
 import { DiagnosticsSection } from './components/DiagnosticsSection';
 import { TechEcosystemSection } from './components/TechEcosystemSection';
-import { ServicesSection } from './components/ServicesSection';
-import { ServicesFaqSection } from './components/ServicesFaqSection';
-import { SoftwareHubSection } from './components/SoftwareHubSection';
 import { MethodologySection } from './components/MethodologySection';
-import { QuickQuoteSection } from './components/QuickQuoteSection';
-import { RevistaSection } from './components/RevistaSection';
-import { RevistaArticleView } from './components/RevistaArticleView';
-import { ComplaintsBookView } from './components/ComplaintsBookView';
-import { TermsView } from './components/TermsView';
-import { PrivacyPolicyView } from './components/PrivacyPolicyView';
-import { NotFoundView } from './components/NotFoundView';
 import { CookieBanner } from './components/CookieBanner';
 import { EditorialImage } from './components/EditorialImage';
 import { Footer } from './components/Footer';
 import { AtlobColorIsotipo } from './components/AtlobLogo';
+
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
+);
+const ServicesFaqSection = lazy(() =>
+  import('./components/ServicesFaqSection').then((m) => ({ default: m.ServicesFaqSection }))
+);
+const SoftwareHubSection = lazy(() =>
+  import('./components/SoftwareHubSection').then((m) => ({ default: m.SoftwareHubSection }))
+);
+const QuickQuoteSection = lazy(() =>
+  import('./components/QuickQuoteSection').then((m) => ({ default: m.QuickQuoteSection }))
+);
+const RevistaSection = lazy(() =>
+  import('./components/RevistaSection').then((m) => ({ default: m.RevistaSection }))
+);
+const RevistaArticleView = lazy(() =>
+  import('./components/RevistaArticleView').then((m) => ({ default: m.RevistaArticleView }))
+);
+const ComplaintsBookView = lazy(() =>
+  import('./components/ComplaintsBookView').then((m) => ({ default: m.ComplaintsBookView }))
+);
+const TermsView = lazy(() =>
+  import('./components/TermsView').then((m) => ({ default: m.TermsView }))
+);
+const PrivacyPolicyView = lazy(() =>
+  import('./components/PrivacyPolicyView').then((m) => ({ default: m.PrivacyPolicyView }))
+);
+const NotFoundView = lazy(() =>
+  import('./components/NotFoundView').then((m) => ({ default: m.NotFoundView }))
+);
 import { WHATSAPP_DISPLAY, type SoftwareStationId } from './data/atlobData';
 import { REVISTA_ARTICLES } from './data/revistaData';
 import { buildGeneralOrientationUrl } from './utils/atlobLogic';
@@ -116,7 +137,7 @@ export default function App({ initialPath = '/' }: AppProps) {
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-    window.setTimeout(() => setRouteTransitioning(false), 280);
+    window.setTimeout(() => setRouteTransitioning(false), 150);
   };
 
   const handleRequestQuoteForNeed = (needId: string) => {
@@ -398,17 +419,28 @@ export default function App({ initialPath = '/' }: AppProps) {
           )}
         </AnimatePresence>
 
-        {/* Independent Route Views with AnimatePresence Cross-Fade + Vertical Displacement (280ms) */}
+        {/* Independent Route Views with Instant Initial Paint & Fast Cross-Fade (150ms) */}
         <main className="flex-1 pt-[72px] print:pt-0">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentRoute}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
-              {renderRouteContent()}
+              <Suspense
+                fallback={
+                  <div
+                    className="min-h-[60vh] flex items-center justify-center bg-white"
+                    aria-busy="true"
+                  >
+                    <AtlobColorIsotipo className="w-7 h-7 animate-pulse" decorative />
+                  </div>
+                }
+              >
+                {renderRouteContent()}
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>

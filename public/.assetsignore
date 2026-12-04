@@ -1,7 +1,16 @@
-# Excluir artefactos no públicos del despliegue en Cloudflare Workers Static Assets
+# Excluir artefactos no públicos, respaldos y duplicados pesados del despliegue en Cloudflare
 server/
 404.html
 .nojekyll
 CNAME
 assets/aistudio/index_4497e98a.html
+assets/aistudio/image_6fe087bd.png
+assets/aistudio/atlob-*.mp4
+assets/aistudio/atlob-*.jpg
+assets/aistudio/Isotipo_b792a1ec.jpg
+assets/aistudio/Logo_Formato_1_4101a807.jpg
+assets/aistudio/Logo_formato_2_e92584ae.jpg
+assets/aistudio/Logo_app_ee68f09d.jpg
+posters/*.jpg
+src/assets/images/*.jpg
 *.map
